@@ -405,7 +405,7 @@ function ItemSheet({
             <p className="hint">No se vende en Mercadona</p>
           )}
           {f.note && <p className="hint">{f.note}</p>}
-          {f.estimated && <p className="hint">Valores estimados por 100 g, sin contrastar con la etiqueta.</p>}
+          {f.estimated && <p className="hint">Valores estimados: este producto no tiene etiqueta nutricional en la web de Mercadona.</p>}
           {alts.length > 0 && (
             <>
               <h3 className="section-label">Cambiar por</h3>

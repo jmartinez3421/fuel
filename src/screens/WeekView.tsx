@@ -99,7 +99,7 @@ export function WeekView({ plans, onOpen }: { plans: Record<string, DayPlan>; on
             </ul>
           </section>
         ))}
-        <p className="hint shop-hint">Productos y formatos de Mercadona. Los valores nutricionales son estimados, pendientes de contrastar con la etiqueta.</p>
+        <p className="hint shop-hint">Productos y formatos de Mercadona. Fruta, verdura y carne fresca usan valores estimados.</p>
       </BottomSheet>
     </div>
   );

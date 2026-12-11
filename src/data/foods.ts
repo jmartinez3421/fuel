@@ -98,6 +98,7 @@ export const SHOP_SECTIONS = [
   'Charcutería y quesos',
   'Huevos, leche y mantequilla',
   'Postres y yogures',
+  'Pizzas y platos preparados',
   'Cereales y galletas',
   'Arroz, legumbres y pasta',
   'Conservas, caldos y cremas',
