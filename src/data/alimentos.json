@@ -1,0 +1,3188 @@
+{
+ "version": 2,
+ "fecha": "2026-12-11",
+ "descripcion": "Base inicial de alimentos para el generador de dietas. Valores por 100 g en crudo salvo indicación; aproximados, a contrastar con BEDCA antes de producción.",
+ "niveles": {
+  "apto": "Se puede usar sin límite especial",
+  "limitado": "Solo hasta racion_max_g por comida",
+  "no_apto": "Excluido si el usuario marca esa intolerancia"
+ },
+ "reglas_lactosa_por_grado_g_por_comida": {
+  "leve": 12,
+  "moderada": 6,
+  "estricta": 1
+ },
+ "etiquetas_filtro": {
+  "sorbitol": "Se excluye por defecto si se marca fructosa",
+  "fructanos": "Se excluye solo si se marca la opción fructanos/FODMAP",
+  "gos": "Se excluye con la opción FODMAP"
+ },
+ "alimentos": [
+  {
+   "id": "pollo_pechuga",
+   "nombre": "Pechuga de pollo",
+   "grupo": "carnes",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 110,
+    "proteina_g": 23,
+    "carbohidratos_g": 0,
+    "grasa_g": 1.5,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "carne_blanca",
+    "ave"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "omnivoro"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "pavo_pechuga",
+   "nombre": "Pechuga de pavo",
+   "grupo": "carnes",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 105,
+    "proteina_g": 24,
+    "carbohidratos_g": 0,
+    "grasa_g": 1,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "carne_blanca",
+    "ave"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "omnivoro"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "ternera_magra",
+   "nombre": "Ternera magra",
+   "grupo": "carnes",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 130,
+    "proteina_g": 21,
+    "carbohidratos_g": 0,
+    "grasa_g": 5,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "carne_roja"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "omnivoro"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "cerdo_lomo",
+   "nombre": "Lomo de cerdo",
+   "grupo": "carnes",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 140,
+    "proteina_g": 21,
+    "carbohidratos_g": 0,
+    "grasa_g": 6,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "carne_roja",
+    "cerdo"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "omnivoro"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "jamon_serrano",
+   "nombre": "Jamón serrano",
+   "grupo": "carnes",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 240,
+    "proteina_g": 30,
+    "carbohidratos_g": 0,
+    "grasa_g": 13,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 40,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "cerdo",
+    "embutido"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "omnivoro"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ],
+   "nota": "Comprobar etiqueta: algunos curados llevan lactosa o dextrosa"
+  },
+  {
+   "id": "salmon",
+   "nombre": "Salmón",
+   "grupo": "pescados",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 200,
+    "proteina_g": 20,
+    "carbohidratos_g": 0,
+    "grasa_g": 13,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "pescado_azul"
+   ],
+   "alergenos": [
+    "pescado"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "merluza",
+   "nombre": "Merluza",
+   "grupo": "pescados",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 75,
+    "proteina_g": 17,
+    "carbohidratos_g": 0,
+    "grasa_g": 0.9,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 180,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "pescado_blanco"
+   ],
+   "alergenos": [
+    "pescado"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "atun_lata_natural",
+   "nombre": "Atún en lata al natural",
+   "grupo": "pescados",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 110,
+    "proteina_g": 25,
+    "carbohidratos_g": 0,
+    "grasa_g": 1,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 80,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "pescado_azul",
+    "conserva"
+   ],
+   "alergenos": [
+    "pescado"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "comida",
+    "cena",
+    "snack"
+   ]
+  },
+  {
+   "id": "gambas",
+   "nombre": "Gambas",
+   "grupo": "pescados",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 85,
+    "proteina_g": 18,
+    "carbohidratos_g": 0,
+    "grasa_g": 1,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "marisco"
+   ],
+   "alergenos": [
+    "crustaceos"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "huevo",
+   "nombre": "Huevo",
+   "grupo": "huevos",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 143,
+    "proteina_g": 12.6,
+    "carbohidratos_g": 0.7,
+    "grasa_g": 9.5,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 50,
+   "unidad": {
+    "nombre": "huevo",
+    "g": 50
+   },
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "huevo"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano",
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "comida",
+    "cena",
+    "snack"
+   ]
+  },
+  {
+   "id": "claras_huevo",
+   "nombre": "Claras de huevo",
+   "grupo": "huevos",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 52,
+    "proteina_g": 11,
+    "carbohidratos_g": 0.7,
+    "grasa_g": 0.2,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "huevo"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano",
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "comida",
+    "cena",
+    "snack"
+   ]
+  },
+  {
+   "id": "tofu_firme",
+   "nombre": "Tofu firme",
+   "grupo": "proteina_vegetal",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 120,
+    "proteina_g": 13,
+    "carbohidratos_g": 2,
+    "grasa_g": 7,
+    "fibra_g": 1
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "soja"
+   ],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ],
+   "nota": "El tofu firme es bajo en FODMAP; el tofu sedoso no"
+  },
+  {
+   "id": "tempeh",
+   "nombre": "Tempeh",
+   "grupo": "proteina_vegetal",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 190,
+    "proteina_g": 19,
+    "carbohidratos_g": 9,
+    "grasa_g": 11,
+    "fibra_g": 5
+   },
+   "racion_tipica_g": 100,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "soja"
+   ],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "whey_aislada",
+   "nombre": "Proteína whey aislada",
+   "grupo": "suplementos",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 370,
+    "proteina_g": 88,
+    "carbohidratos_g": 2,
+    "grasa_g": 1,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 30,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 1
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano",
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "comida",
+    "cena",
+    "snack"
+   ],
+   "nota": "La whey concentrada tiene más lactosa (no apta); revisar etiqueta"
+  },
+  {
+   "id": "lentejas_cocidas",
+   "nombre": "Lentejas cocidas",
+   "grupo": "legumbres",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 116,
+    "proteina_g": 9,
+    "carbohidratos_g": 20,
+    "grasa_g": 0.4,
+    "fibra_g": 8
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "legumbre",
+    "fructanos",
+    "gos"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ],
+   "nota": "Ricas en GOS/fructanos; no en fructosa"
+  },
+  {
+   "id": "garbanzos_cocidos",
+   "nombre": "Garbanzos cocidos",
+   "grupo": "legumbres",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 140,
+    "proteina_g": 7,
+    "carbohidratos_g": 18,
+    "grasa_g": 2.5,
+    "fibra_g": 7
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "legumbre",
+    "fructanos",
+    "gos"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ],
+   "nota": "Ricos en GOS/fructanos; no en fructosa"
+  },
+  {
+   "id": "leche_sin_lactosa",
+   "nombre": "Leche semidesnatada sin lactosa",
+   "grupo": "lacteos",
+   "rol": "lacteo",
+   "por100g": {
+    "kcal": 46,
+    "proteina_g": 3.2,
+    "carbohidratos_g": 4.8,
+    "grasa_g": 1.6,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 250,
+   "unidad": {
+    "nombre": "vaso",
+    "g": 250
+   },
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0.05
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano",
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ],
+   "nota": "Sin lactosa no es sin proteína de leche: excluir en alergia a la leche"
+  },
+  {
+   "id": "yogur_sin_lactosa",
+   "nombre": "Yogur natural sin lactosa",
+   "grupo": "lacteos",
+   "rol": "lacteo",
+   "por100g": {
+    "kcal": 60,
+    "proteina_g": 3.5,
+    "carbohidratos_g": 5,
+    "grasa_g": 3,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 125,
+   "unidad": {
+    "nombre": "yogur",
+    "g": 125
+   },
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0.05
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano",
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "yogur_natural",
+   "nombre": "Yogur natural",
+   "grupo": "lacteos",
+   "rol": "lacteo",
+   "por100g": {
+    "kcal": 60,
+    "proteina_g": 3.5,
+    "carbohidratos_g": 4.7,
+    "grasa_g": 3.2,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 125,
+   "unidad": {
+    "nombre": "yogur",
+    "g": 125
+   },
+   "lactosa": {
+    "nivel": "limitado",
+    "g_por_100g": 4
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "racion_max_g": 125,
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano",
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "yogur_griego",
+   "nombre": "Yogur griego natural",
+   "grupo": "lacteos",
+   "rol": "lacteo",
+   "por100g": {
+    "kcal": 120,
+    "proteina_g": 6,
+    "carbohidratos_g": 4,
+    "grasa_g": 10,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 125,
+   "lactosa": {
+    "nivel": "limitado",
+    "g_por_100g": 3
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "racion_max_g": 125,
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano",
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "skyr",
+   "nombre": "Skyr natural",
+   "grupo": "lacteos",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 63,
+    "proteina_g": 11,
+    "carbohidratos_g": 4,
+    "grasa_g": 0.2,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "limitado",
+    "g_por_100g": 3.5
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "racion_max_g": 150,
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano",
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "kefir",
+   "nombre": "Kéfir",
+   "grupo": "lacteos",
+   "rol": "lacteo",
+   "por100g": {
+    "kcal": 60,
+    "proteina_g": 3.3,
+    "carbohidratos_g": 4,
+    "grasa_g": 3.5,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 200,
+   "lactosa": {
+    "nivel": "limitado",
+    "g_por_100g": 3
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "racion_max_g": 150,
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano",
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "leche_entera",
+   "nombre": "Leche entera",
+   "grupo": "lacteos",
+   "rol": "lacteo",
+   "por100g": {
+    "kcal": 63,
+    "proteina_g": 3.2,
+    "carbohidratos_g": 4.7,
+    "grasa_g": 3.6,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 250,
+   "lactosa": {
+    "nivel": "no_apto",
+    "g_por_100g": 4.7
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano",
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "queso_curado",
+   "nombre": "Queso curado (manchego)",
+   "grupo": "lacteos",
+   "rol": "grasa",
+   "por100g": {
+    "kcal": 400,
+    "proteina_g": 26,
+    "carbohidratos_g": 0.5,
+    "grasa_g": 33,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 30,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0.1
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano",
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "comida",
+    "cena",
+    "snack"
+   ]
+  },
+  {
+   "id": "parmesano",
+   "nombre": "Parmesano",
+   "grupo": "lacteos",
+   "rol": "grasa",
+   "por100g": {
+    "kcal": 390,
+    "proteina_g": 33,
+    "carbohidratos_g": 0,
+    "grasa_g": 28,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 15,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0.1
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano",
+    "vegetariano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "mozzarella",
+   "nombre": "Mozzarella",
+   "grupo": "lacteos",
+   "rol": "grasa",
+   "por100g": {
+    "kcal": 250,
+    "proteina_g": 18,
+    "carbohidratos_g": 2,
+    "grasa_g": 19,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 60,
+   "lactosa": {
+    "nivel": "limitado",
+    "g_por_100g": 1
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "racion_max_g": 60,
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano",
+    "vegetariano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "queso_fresco",
+   "nombre": "Queso fresco tipo Burgos",
+   "grupo": "lacteos",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 180,
+    "proteina_g": 12,
+    "carbohidratos_g": 3,
+    "grasa_g": 14,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 60,
+   "lactosa": {
+    "nivel": "no_apto",
+    "g_por_100g": 3
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano",
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "comida",
+    "cena",
+    "snack"
+   ]
+  },
+  {
+   "id": "requeson",
+   "nombre": "Requesón / cottage",
+   "grupo": "lacteos",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 98,
+    "proteina_g": 11,
+    "carbohidratos_g": 3.4,
+    "grasa_g": 4.3,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 100,
+   "lactosa": {
+    "nivel": "no_apto",
+    "g_por_100g": 3
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano",
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "comida",
+    "cena",
+    "snack"
+   ]
+  },
+  {
+   "id": "mantequilla",
+   "nombre": "Mantequilla",
+   "grupo": "grasas",
+   "rol": "grasa",
+   "por100g": {
+    "kcal": 717,
+    "proteina_g": 0.9,
+    "carbohidratos_g": 0.1,
+    "grasa_g": 81,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 10,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0.6
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano",
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "comida",
+    "cena",
+    "snack"
+   ]
+  },
+  {
+   "id": "bebida_almendra",
+   "nombre": "Bebida de almendra sin azúcar",
+   "grupo": "bebidas_vegetales",
+   "rol": "lacteo",
+   "por100g": {
+    "kcal": 15,
+    "proteina_g": 0.5,
+    "carbohidratos_g": 0.3,
+    "grasa_g": 1.1,
+    "fibra_g": 0.3
+   },
+   "racion_tipica_g": 250,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "frutos_cascara"
+   ],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "bebida_soja_proteina",
+   "nombre": "Bebida de soja (de proteína de soja)",
+   "grupo": "bebidas_vegetales",
+   "rol": "lacteo",
+   "por100g": {
+    "kcal": 35,
+    "proteina_g": 3,
+    "carbohidratos_g": 1,
+    "grasa_g": 1.8,
+    "fibra_g": 0.5
+   },
+   "racion_tipica_g": 250,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "soja"
+   ],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ],
+   "nota": "La hecha con haba entera es rica en GOS"
+  },
+  {
+   "id": "arroz_blanco",
+   "nombre": "Arroz blanco (crudo)",
+   "grupo": "cereales",
+   "rol": "carbohidrato",
+   "por100g": {
+    "kcal": 355,
+    "proteina_g": 7,
+    "carbohidratos_g": 79,
+    "grasa_g": 0.6,
+    "fibra_g": 1.3
+   },
+   "racion_tipica_g": 80,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "arroz_integral",
+   "nombre": "Arroz integral (crudo)",
+   "grupo": "cereales",
+   "rol": "carbohidrato",
+   "por100g": {
+    "kcal": 350,
+    "proteina_g": 7.5,
+    "carbohidratos_g": 74,
+    "grasa_g": 2.7,
+    "fibra_g": 3.5
+   },
+   "racion_tipica_g": 80,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "avena",
+   "nombre": "Copos de avena",
+   "grupo": "cereales",
+   "rol": "carbohidrato",
+   "por100g": {
+    "kcal": 380,
+    "proteina_g": 13,
+    "carbohidratos_g": 60,
+    "grasa_g": 7,
+    "fibra_g": 10
+   },
+   "racion_tipica_g": 50,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ],
+   "nota": "Baja en FODMAP hasta ~50 g por toma"
+  },
+  {
+   "id": "quinoa",
+   "nombre": "Quinoa (cruda)",
+   "grupo": "cereales",
+   "rol": "carbohidrato",
+   "por100g": {
+    "kcal": 370,
+    "proteina_g": 14,
+    "carbohidratos_g": 64,
+    "grasa_g": 6,
+    "fibra_g": 7
+   },
+   "racion_tipica_g": 70,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "pasta_trigo",
+   "nombre": "Pasta de trigo (cruda)",
+   "grupo": "cereales",
+   "rol": "carbohidrato",
+   "por100g": {
+    "kcal": 355,
+    "proteina_g": 12.5,
+    "carbohidratos_g": 71,
+    "grasa_g": 1.5,
+    "fibra_g": 3
+   },
+   "racion_tipica_g": 80,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "trigo",
+    "fructanos"
+   ],
+   "alergenos": [
+    "gluten"
+   ],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "pasta_sin_gluten",
+   "nombre": "Pasta de arroz o maíz (cruda)",
+   "grupo": "cereales",
+   "rol": "carbohidrato",
+   "por100g": {
+    "kcal": 355,
+    "proteina_g": 7,
+    "carbohidratos_g": 78,
+    "grasa_g": 1.5,
+    "fibra_g": 2
+   },
+   "racion_tipica_g": 80,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "pan_trigo",
+   "nombre": "Pan de trigo",
+   "grupo": "cereales",
+   "rol": "carbohidrato",
+   "por100g": {
+    "kcal": 260,
+    "proteina_g": 9,
+    "carbohidratos_g": 49,
+    "grasa_g": 3.2,
+    "fibra_g": 3
+   },
+   "racion_tipica_g": 80,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "trigo",
+    "fructanos"
+   ],
+   "alergenos": [
+    "gluten"
+   ],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "comida",
+    "cena",
+    "snack"
+   ],
+   "nota": "El pan de molde suele llevar leche o azúcares añadidos"
+  },
+  {
+   "id": "pan_masa_madre_espelta",
+   "nombre": "Pan de masa madre de espelta",
+   "grupo": "cereales",
+   "rol": "carbohidrato",
+   "por100g": {
+    "kcal": 250,
+    "proteina_g": 9,
+    "carbohidratos_g": 47,
+    "grasa_g": 2,
+    "fibra_g": 4
+   },
+   "racion_tipica_g": 80,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "gluten"
+   ],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "comida",
+    "cena",
+    "snack"
+   ],
+   "nota": "Fermentación larga reduce fructanos"
+  },
+  {
+   "id": "tortitas_arroz",
+   "nombre": "Tortitas de arroz",
+   "grupo": "cereales",
+   "rol": "carbohidrato",
+   "por100g": {
+    "kcal": 385,
+    "proteina_g": 8,
+    "carbohidratos_g": 81,
+    "grasa_g": 2.8,
+    "fibra_g": 3
+   },
+   "racion_tipica_g": 20,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "patata",
+   "nombre": "Patata",
+   "grupo": "tuberculos",
+   "rol": "carbohidrato",
+   "por100g": {
+    "kcal": 77,
+    "proteina_g": 2,
+    "carbohidratos_g": 17,
+    "grasa_g": 0.1,
+    "fibra_g": 2
+   },
+   "racion_tipica_g": 250,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "boniato",
+   "nombre": "Boniato",
+   "grupo": "tuberculos",
+   "rol": "carbohidrato",
+   "por100g": {
+    "kcal": 86,
+    "proteina_g": 1.6,
+    "carbohidratos_g": 20,
+    "grasa_g": 0.1,
+    "fibra_g": 3
+   },
+   "racion_tipica_g": 200,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ],
+   "nota": "Rico en manitol en raciones grandes"
+  },
+  {
+   "id": "platano",
+   "nombre": "Plátano (firme)",
+   "grupo": "frutas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 89,
+    "proteina_g": 1.1,
+    "carbohidratos_g": 20,
+    "grasa_g": 0.3,
+    "fibra_g": 2.6
+   },
+   "racion_tipica_g": 120,
+   "unidad": {
+    "nombre": "plátano",
+    "g": 120
+   },
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ],
+   "nota": "Maduro: más fructanos; usar firme si hay FODMAP"
+  },
+  {
+   "id": "arandanos",
+   "nombre": "Arándanos",
+   "grupo": "frutas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 57,
+    "proteina_g": 0.7,
+    "carbohidratos_g": 14,
+    "grasa_g": 0.3,
+    "fibra_g": 2.4
+   },
+   "racion_tipica_g": 100,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "fresas",
+   "nombre": "Fresas",
+   "grupo": "frutas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 32,
+    "proteina_g": 0.7,
+    "carbohidratos_g": 6,
+    "grasa_g": 0.3,
+    "fibra_g": 2
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "frambuesas",
+   "nombre": "Frambuesas",
+   "grupo": "frutas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 52,
+    "proteina_g": 1.2,
+    "carbohidratos_g": 5.4,
+    "grasa_g": 0.7,
+    "fibra_g": 6.5
+   },
+   "racion_tipica_g": 60,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "kiwi",
+   "nombre": "Kiwi",
+   "grupo": "frutas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 61,
+    "proteina_g": 1.1,
+    "carbohidratos_g": 12,
+    "grasa_g": 0.5,
+    "fibra_g": 3
+   },
+   "racion_tipica_g": 80,
+   "unidad": {
+    "nombre": "kiwi",
+    "g": 80
+   },
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "naranja",
+   "nombre": "Naranja",
+   "grupo": "frutas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 47,
+    "proteina_g": 0.9,
+    "carbohidratos_g": 10,
+    "grasa_g": 0.1,
+    "fibra_g": 2.4
+   },
+   "racion_tipica_g": 150,
+   "unidad": {
+    "nombre": "naranja",
+    "g": 150
+   },
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "mandarina",
+   "nombre": "Mandarina",
+   "grupo": "frutas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 53,
+    "proteina_g": 0.8,
+    "carbohidratos_g": 12,
+    "grasa_g": 0.3,
+    "fibra_g": 1.8
+   },
+   "racion_tipica_g": 80,
+   "unidad": {
+    "nombre": "mandarina",
+    "g": 80
+   },
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "pina",
+   "nombre": "Piña",
+   "grupo": "frutas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 50,
+    "proteina_g": 0.5,
+    "carbohidratos_g": 12,
+    "grasa_g": 0.1,
+    "fibra_g": 1.4
+   },
+   "racion_tipica_g": 140,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "melon_cantalupo",
+   "nombre": "Melón cantalupo",
+   "grupo": "frutas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 34,
+    "proteina_g": 0.8,
+    "carbohidratos_g": 8,
+    "grasa_g": 0.2,
+    "fibra_g": 0.9
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "papaya",
+   "nombre": "Papaya",
+   "grupo": "frutas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 43,
+    "proteina_g": 0.5,
+    "carbohidratos_g": 9.8,
+    "grasa_g": 0.3,
+    "fibra_g": 1.7
+   },
+   "racion_tipica_g": 140,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "uva",
+   "nombre": "Uva",
+   "grupo": "frutas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 69,
+    "proteina_g": 0.7,
+    "carbohidratos_g": 17,
+    "grasa_g": 0.2,
+    "fibra_g": 0.9
+   },
+   "racion_tipica_g": 100,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "aguacate",
+   "nombre": "Aguacate",
+   "grupo": "frutas",
+   "rol": "grasa",
+   "por100g": {
+    "kcal": 160,
+    "proteina_g": 2,
+    "carbohidratos_g": 1.8,
+    "grasa_g": 15,
+    "fibra_g": 6.7
+   },
+   "racion_tipica_g": 30,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "limitado"
+   },
+   "racion_max_g": 30,
+   "etiquetas": [
+    "sorbitol"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "comida",
+    "cena",
+    "snack"
+   ]
+  },
+  {
+   "id": "manzana",
+   "nombre": "Manzana",
+   "grupo": "frutas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 52,
+    "proteina_g": 0.3,
+    "carbohidratos_g": 12,
+    "grasa_g": 0.2,
+    "fibra_g": 2.4
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "no_apto"
+   },
+   "etiquetas": [
+    "sorbitol"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "pera",
+   "nombre": "Pera",
+   "grupo": "frutas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 57,
+    "proteina_g": 0.4,
+    "carbohidratos_g": 12,
+    "grasa_g": 0.1,
+    "fibra_g": 3.1
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "no_apto"
+   },
+   "etiquetas": [
+    "sorbitol"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "mango",
+   "nombre": "Mango",
+   "grupo": "frutas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 60,
+    "proteina_g": 0.8,
+    "carbohidratos_g": 14,
+    "grasa_g": 0.4,
+    "fibra_g": 1.6
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "no_apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "sandia",
+   "nombre": "Sandía",
+   "grupo": "frutas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 30,
+    "proteina_g": 0.6,
+    "carbohidratos_g": 7.5,
+    "grasa_g": 0.2,
+    "fibra_g": 0.4
+   },
+   "racion_tipica_g": 200,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "no_apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "cerezas",
+   "nombre": "Cerezas",
+   "grupo": "frutas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 63,
+    "proteina_g": 1.1,
+    "carbohidratos_g": 16,
+    "grasa_g": 0.2,
+    "fibra_g": 2.1
+   },
+   "racion_tipica_g": 100,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "no_apto"
+   },
+   "etiquetas": [
+    "sorbitol"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "melocoton",
+   "nombre": "Melocotón",
+   "grupo": "frutas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 39,
+    "proteina_g": 0.9,
+    "carbohidratos_g": 9.5,
+    "grasa_g": 0.3,
+    "fibra_g": 1.5
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "sorbitol"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ],
+   "nota": "Problema principal: sorbitol"
+  },
+  {
+   "id": "datiles",
+   "nombre": "Dátiles",
+   "grupo": "frutas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 280,
+    "proteina_g": 2.5,
+    "carbohidratos_g": 66,
+    "grasa_g": 0.4,
+    "fibra_g": 8
+   },
+   "racion_tipica_g": 30,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "no_apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "zanahoria",
+   "nombre": "Zanahoria",
+   "grupo": "verduras",
+   "rol": "verdura",
+   "por100g": {
+    "kcal": 41,
+    "proteina_g": 0.9,
+    "carbohidratos_g": 7,
+    "grasa_g": 0.2,
+    "fibra_g": 2.8
+   },
+   "racion_tipica_g": 100,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "calabacin",
+   "nombre": "Calabacín",
+   "grupo": "verduras",
+   "rol": "verdura",
+   "por100g": {
+    "kcal": 17,
+    "proteina_g": 1.2,
+    "carbohidratos_g": 2.2,
+    "grasa_g": 0.3,
+    "fibra_g": 1
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "pepino",
+   "nombre": "Pepino",
+   "grupo": "verduras",
+   "rol": "verdura",
+   "por100g": {
+    "kcal": 15,
+    "proteina_g": 0.7,
+    "carbohidratos_g": 2.2,
+    "grasa_g": 0.1,
+    "fibra_g": 0.5
+   },
+   "racion_tipica_g": 100,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "lechuga",
+   "nombre": "Lechuga",
+   "grupo": "verduras",
+   "rol": "verdura",
+   "por100g": {
+    "kcal": 15,
+    "proteina_g": 1.4,
+    "carbohidratos_g": 1.5,
+    "grasa_g": 0.2,
+    "fibra_g": 1.3
+   },
+   "racion_tipica_g": 80,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "espinaca",
+   "nombre": "Espinaca",
+   "grupo": "verduras",
+   "rol": "verdura",
+   "por100g": {
+    "kcal": 23,
+    "proteina_g": 2.9,
+    "carbohidratos_g": 1.4,
+    "grasa_g": 0.4,
+    "fibra_g": 2.2
+   },
+   "racion_tipica_g": 100,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "berenjena",
+   "nombre": "Berenjena",
+   "grupo": "verduras",
+   "rol": "verdura",
+   "por100g": {
+    "kcal": 25,
+    "proteina_g": 1,
+    "carbohidratos_g": 3,
+    "grasa_g": 0.2,
+    "fibra_g": 3
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "judia_verde",
+   "nombre": "Judía verde",
+   "grupo": "verduras",
+   "rol": "verdura",
+   "por100g": {
+    "kcal": 31,
+    "proteina_g": 1.8,
+    "carbohidratos_g": 4.5,
+    "grasa_g": 0.2,
+    "fibra_g": 3
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "pimiento_verde",
+   "nombre": "Pimiento verde",
+   "grupo": "verduras",
+   "rol": "verdura",
+   "por100g": {
+    "kcal": 20,
+    "proteina_g": 0.9,
+    "carbohidratos_g": 3,
+    "grasa_g": 0.2,
+    "fibra_g": 1.7
+   },
+   "racion_tipica_g": 100,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "tomate",
+   "nombre": "Tomate",
+   "grupo": "verduras",
+   "rol": "verdura",
+   "por100g": {
+    "kcal": 18,
+    "proteina_g": 0.9,
+    "carbohidratos_g": 2.7,
+    "grasa_g": 0.2,
+    "fibra_g": 1.2
+   },
+   "racion_tipica_g": 100,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "calabaza",
+   "nombre": "Calabaza",
+   "grupo": "verduras",
+   "rol": "verdura",
+   "por100g": {
+    "kcal": 26,
+    "proteina_g": 1,
+    "carbohidratos_g": 5,
+    "grasa_g": 0.1,
+    "fibra_g": 0.5
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "pimiento_rojo",
+   "nombre": "Pimiento rojo",
+   "grupo": "verduras",
+   "rol": "verdura",
+   "por100g": {
+    "kcal": 31,
+    "proteina_g": 1,
+    "carbohidratos_g": 4.7,
+    "grasa_g": 0.3,
+    "fibra_g": 2.1
+   },
+   "racion_tipica_g": 40,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "limitado"
+   },
+   "racion_max_g": 40,
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "brocoli",
+   "nombre": "Brócoli",
+   "grupo": "verduras",
+   "rol": "verdura",
+   "por100g": {
+    "kcal": 34,
+    "proteina_g": 2.8,
+    "carbohidratos_g": 4,
+    "grasa_g": 0.4,
+    "fibra_g": 2.6
+   },
+   "racion_tipica_g": 75,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "limitado"
+   },
+   "racion_max_g": 75,
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ],
+   "nota": "Los tallos toleran mejor que las cabezas"
+  },
+  {
+   "id": "esparrago",
+   "nombre": "Espárrago",
+   "grupo": "verduras",
+   "rol": "verdura",
+   "por100g": {
+    "kcal": 20,
+    "proteina_g": 2.2,
+    "carbohidratos_g": 2,
+    "grasa_g": 0.1,
+    "fibra_g": 2.1
+   },
+   "racion_tipica_g": 100,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "no_apto"
+   },
+   "etiquetas": [
+    "fructanos"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "alcachofa",
+   "nombre": "Alcachofa",
+   "grupo": "verduras",
+   "rol": "verdura",
+   "por100g": {
+    "kcal": 47,
+    "proteina_g": 3.3,
+    "carbohidratos_g": 5,
+    "grasa_g": 0.2,
+    "fibra_g": 5.4
+   },
+   "racion_tipica_g": 100,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "no_apto"
+   },
+   "etiquetas": [
+    "fructanos"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ]
+  },
+  {
+   "id": "cebolla",
+   "nombre": "Cebolla",
+   "grupo": "verduras",
+   "rol": "verdura",
+   "por100g": {
+    "kcal": 40,
+    "proteina_g": 1.1,
+    "carbohidratos_g": 7.6,
+    "grasa_g": 0.1,
+    "fibra_g": 1.7
+   },
+   "racion_tipica_g": 50,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "fructanos"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ],
+   "nota": "Rica en fructanos, no en fructosa"
+  },
+  {
+   "id": "ajo",
+   "nombre": "Ajo",
+   "grupo": "verduras",
+   "rol": "condimento",
+   "por100g": {
+    "kcal": 149,
+    "proteina_g": 6.4,
+    "carbohidratos_g": 30,
+    "grasa_g": 0.5,
+    "fibra_g": 2.1
+   },
+   "racion_tipica_g": 5,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "fructanos"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ],
+   "nota": "Alternativa: aceite infusionado con ajo"
+  },
+  {
+   "id": "aceite_oliva",
+   "nombre": "Aceite de oliva virgen extra",
+   "grupo": "grasas",
+   "rol": "grasa",
+   "por100g": {
+    "kcal": 884,
+    "proteina_g": 0,
+    "carbohidratos_g": 0,
+    "grasa_g": 100,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 10,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "comida",
+    "cena",
+    "snack"
+   ]
+  },
+  {
+   "id": "nueces",
+   "nombre": "Nueces",
+   "grupo": "frutos_secos",
+   "rol": "grasa",
+   "por100g": {
+    "kcal": 654,
+    "proteina_g": 15,
+    "carbohidratos_g": 7,
+    "grasa_g": 65,
+    "fibra_g": 6.7
+   },
+   "racion_tipica_g": 20,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "frutos_cascara"
+   ],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "comida",
+    "cena",
+    "snack"
+   ]
+  },
+  {
+   "id": "almendras",
+   "nombre": "Almendras",
+   "grupo": "frutos_secos",
+   "rol": "grasa",
+   "por100g": {
+    "kcal": 579,
+    "proteina_g": 21,
+    "carbohidratos_g": 10,
+    "grasa_g": 50,
+    "fibra_g": 12
+   },
+   "racion_tipica_g": 15,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "racion_max_g": 12,
+   "etiquetas": [],
+   "alergenos": [
+    "frutos_cascara"
+   ],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "comida",
+    "cena",
+    "snack"
+   ],
+   "nota": "Más de ~12 g por toma: GOS"
+  },
+  {
+   "id": "crema_cacahuete",
+   "nombre": "Crema de cacahuete 100 %",
+   "grupo": "frutos_secos",
+   "rol": "grasa",
+   "por100g": {
+    "kcal": 588,
+    "proteina_g": 25,
+    "carbohidratos_g": 16,
+    "grasa_g": 50,
+    "fibra_g": 6
+   },
+   "racion_tipica_g": 20,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "cacahuete"
+   ],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "chocolate_negro_85",
+   "nombre": "Chocolate negro 85 %",
+   "grupo": "dulces",
+   "rol": "grasa",
+   "por100g": {
+    "kcal": 600,
+    "proteina_g": 10,
+    "carbohidratos_g": 20,
+    "grasa_g": 50,
+    "fibra_g": 11
+   },
+   "racion_tipica_g": 20,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0.5
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "snack"
+   ],
+   "nota": "El chocolate con leche no es apto para lactosa"
+  },
+  {
+   "id": "miel",
+   "nombre": "Miel",
+   "grupo": "endulzantes",
+   "rol": "endulzante",
+   "por100g": {
+    "kcal": 304,
+    "proteina_g": 0.3,
+    "carbohidratos_g": 82,
+    "grasa_g": 0,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 15,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "no_apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano",
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "sirope_arce",
+   "nombre": "Sirope de arce",
+   "grupo": "endulzantes",
+   "rol": "endulzante",
+   "por100g": {
+    "kcal": 260,
+    "proteina_g": 0,
+    "carbohidratos_g": 67,
+    "grasa_g": 0,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 20,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "racion_max_g": 40,
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ]
+  },
+  {
+   "id": "azucar",
+   "nombre": "Azúcar de mesa",
+   "grupo": "endulzantes",
+   "rol": "endulzante",
+   "por100g": {
+    "kcal": 400,
+    "proteina_g": 0,
+    "carbohidratos_g": 100,
+    "grasa_g": 0,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 5,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "racion_max_g": 10,
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ],
+   "nota": "Sacarosa 50/50: tolerable en poca cantidad"
+  },
+  {
+   "id": "zumo_naranja",
+   "nombre": "Zumo de naranja natural",
+   "grupo": "bebidas",
+   "rol": "fruta",
+   "por100g": {
+    "kcal": 45,
+    "proteina_g": 0.7,
+    "carbohidratos_g": 10,
+    "grasa_g": 0.2,
+    "fibra_g": 0.2
+   },
+   "racion_tipica_g": 125,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "racion_max_g": 125,
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno"
+   ]
+  },
+  {
+   "id": "helado",
+   "nombre": "Helado de nata",
+   "grupo": "dulces",
+   "rol": "dulce",
+   "por100g": {
+    "kcal": 207,
+    "proteina_g": 3.5,
+    "carbohidratos_g": 24,
+    "grasa_g": 11,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 100,
+   "lactosa": {
+    "nivel": "no_apto",
+    "g_por_100g": 5
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "omnivoro",
+    "pescetariano",
+    "vegetariano"
+   ],
+   "momentos": [
+    "snack"
+   ]
+  }
+ ],
+ "plantillas": [
+  {
+   "id": "desayuno_avena",
+   "nombre": "Desayuno de avena",
+   "momentos": [
+    "desayuno"
+   ],
+   "huecos": [
+    {
+     "rol": "lacteo",
+     "obligatorio": true
+    },
+    {
+     "rol": "carbohidrato",
+     "solo_ids": [
+      "avena"
+     ],
+     "obligatorio": true
+    },
+    {
+     "rol": "fruta",
+     "obligatorio": true
+    },
+    {
+     "rol": "grasa",
+     "grupos": [
+      "frutos_secos"
+     ],
+     "obligatorio": false
+    }
+   ]
+  },
+  {
+   "id": "desayuno_salado",
+   "nombre": "Desayuno salado",
+   "momentos": [
+    "desayuno"
+   ],
+   "huecos": [
+    {
+     "rol": "carbohidrato",
+     "grupos": [
+      "cereales"
+     ],
+     "solo_ids": [
+      "pan_trigo",
+      "pan_masa_madre_espelta",
+      "tortitas_arroz"
+     ],
+     "obligatorio": true
+    },
+    {
+     "rol": "proteina",
+     "solo_ids": [
+      "huevo",
+      "claras_huevo",
+      "jamon_serrano",
+      "atun_lata_natural",
+      "pavo_pechuga"
+     ],
+     "obligatorio": true
+    },
+    {
+     "rol": "verdura",
+     "solo_ids": [
+      "tomate",
+      "pepino",
+      "lechuga",
+      "espinaca"
+     ],
+     "obligatorio": false
+    },
+    {
+     "rol": "grasa",
+     "solo_ids": [
+      "aceite_oliva",
+      "aguacate",
+      "queso_curado",
+      "mantequilla"
+     ],
+     "obligatorio": false
+    }
+   ]
+  },
+  {
+   "id": "bowl_yogur",
+   "nombre": "Bowl de yogur",
+   "momentos": [
+    "desayuno",
+    "snack"
+   ],
+   "huecos": [
+    {
+     "rol": [
+      "lacteo",
+      "proteina"
+     ],
+     "grupos": [
+      "lacteos"
+     ],
+     "obligatorio": true
+    },
+    {
+     "rol": "fruta",
+     "obligatorio": true
+    },
+    {
+     "rol": [
+      "carbohidrato",
+      "grasa"
+     ],
+     "solo_ids": [
+      "avena",
+      "nueces",
+      "almendras",
+      "crema_cacahuete"
+     ],
+     "obligatorio": false
+    }
+   ]
+  },
+  {
+   "id": "plato_sarten",
+   "nombre": "Plato de sartén",
+   "momentos": [
+    "comida",
+    "cena"
+   ],
+   "huecos": [
+    {
+     "rol": "proteina",
+     "obligatorio": true
+    },
+    {
+     "rol": "carbohidrato",
+     "grupos": [
+      "cereales",
+      "tuberculos"
+     ],
+     "obligatorio": true
+    },
+    {
+     "rol": "verdura",
+     "min": 1,
+     "max": 2,
+     "obligatorio": true
+    },
+    {
+     "rol": "grasa",
+     "solo_ids": [
+      "aceite_oliva"
+     ],
+     "obligatorio": true
+    }
+   ]
+  },
+  {
+   "id": "plato_horno",
+   "nombre": "Plato de horno",
+   "momentos": [
+    "comida",
+    "cena"
+   ],
+   "huecos": [
+    {
+     "rol": "proteina",
+     "grupos": [
+      "carnes",
+      "pescados"
+     ],
+     "obligatorio": true
+    },
+    {
+     "rol": "carbohidrato",
+     "solo_ids": [
+      "patata",
+      "boniato"
+     ],
+     "obligatorio": true
+    },
+    {
+     "rol": "verdura",
+     "solo_ids": [
+      "calabacin",
+      "berenjena",
+      "pimiento_verde",
+      "pimiento_rojo",
+      "zanahoria",
+      "calabaza",
+      "tomate",
+      "brocoli"
+     ],
+     "min": 1,
+     "max": 2,
+     "obligatorio": true
+    },
+    {
+     "rol": "grasa",
+     "solo_ids": [
+      "aceite_oliva"
+     ],
+     "obligatorio": true
+    }
+   ]
+  },
+  {
+   "id": "ensalada_completa",
+   "nombre": "Ensalada completa",
+   "momentos": [
+    "comida",
+    "cena"
+   ],
+   "huecos": [
+    {
+     "rol": "verdura",
+     "solo_ids": [
+      "lechuga",
+      "espinaca",
+      "tomate",
+      "pepino",
+      "zanahoria",
+      "pimiento_verde"
+     ],
+     "min": 1,
+     "max": 3,
+     "obligatorio": true
+    },
+    {
+     "rol": "proteina",
+     "solo_ids": [
+      "pollo_pechuga",
+      "atun_lata_natural",
+      "huevo",
+      "salmon",
+      "gambas",
+      "tofu_firme",
+      "garbanzos_cocidos",
+      "lentejas_cocidas"
+     ],
+     "obligatorio": true
+    },
+    {
+     "rol": "carbohidrato",
+     "solo_ids": [
+      "arroz_blanco",
+      "arroz_integral",
+      "quinoa",
+      "patata",
+      "pasta_trigo",
+      "pasta_sin_gluten"
+     ],
+     "obligatorio": true
+    },
+    {
+     "rol": "grasa",
+     "solo_ids": [
+      "aceite_oliva",
+      "aguacate",
+      "queso_curado",
+      "mozzarella",
+      "nueces"
+     ],
+     "obligatorio": true
+    }
+   ]
+  },
+  {
+   "id": "snack_rapido",
+   "nombre": "Snack rápido",
+   "momentos": [
+    "snack",
+    "pre_entreno",
+    "post_entreno"
+   ],
+   "huecos": [
+    {
+     "rol": [
+      "fruta",
+      "carbohidrato"
+     ],
+     "solo_ids": [
+      "platano",
+      "kiwi",
+      "mandarina",
+      "naranja",
+      "uva",
+      "tortitas_arroz",
+      "arandanos"
+     ],
+     "obligatorio": true
+    },
+    {
+     "rol": "proteina",
+     "solo_ids": [
+      "whey_aislada",
+      "skyr",
+      "jamon_serrano",
+      "yogur_sin_lactosa",
+      "pavo_pechuga"
+     ],
+     "obligatorio": true
+    }
+   ]
+  }
+ ],
+ "reglas_combinacion": [
+  "Un hueco solo acepta alimentos de su rol y momento",
+  "Una proteína principal y un carbohidrato principal por comida",
+  "Al cambiar un alimento, solo alternativas del mismo hueco",
+  "Pre-entreno: snack_rapido o plato con poca verdura y grasa"
+ ]
+}

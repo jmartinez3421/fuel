@@ -1,0 +1,142 @@
+export type Sex = 'hombre' | 'mujer';
+export type Goal = 'perder' | 'recomp' | 'mantener' | 'ganar';
+export type Pace = 'suave' | 'normal' | 'rapido';
+export type WorkType = 'sentado' | 'de_pie' | 'fisico';
+export type TrainingType = 'fuerza' | 'cardio' | 'mixto' | 'deporte';
+export type TrainingTime = 'manana' | 'mediodia' | 'tarde' | 'noche';
+export type DietStyle = 'omnivoro' | 'sin_cerdo' | 'pescetariano' | 'vegetariano' | 'vegano';
+export type Grade = 'leve' | 'moderada' | 'estricta';
+export type Allergen = 'leche' | 'huevo' | 'pescado' | 'crustaceos' | 'frutos_cascara' | 'cacahuete' | 'soja' | 'gluten';
+
+export type Freq = 'no' | 'aveces' | 'si';
+
+/** Respuestas sencillas del paso de intolerancias (spec, "Preguntas de tolerancia"). */
+export interface ToleranceAnswers {
+  yogur: 'bien' | 'aveces' | 'mal';
+  quesoCurado: 'bien' | 'mal';
+  vasoLeche: 'si' | 'no';
+  ajoCebolla: Freq;
+  trigo: Freq;
+  legumbres: Freq;
+  sinAzucar: 'no' | 'si' | 'nose';
+}
+
+/** Preferencia de un alimento concreto. */
+export type FoodPref = 'favorito' | 'no_gusta' | 'sienta_mal';
+
+export type WeekdayIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6; // 0 = lunes
+
+export interface Profile {
+  name: string;
+  sex: Sex;
+  age: number;
+  heightCm: number;
+  weightKg: number;
+  bodyFatPct: number | null;
+  goal: Goal;
+  pace: Pace;
+  workType: WorkType;
+  trainingDays: WeekdayIndex[];
+  trainingTypes: TrainingType[];
+  trainingTime: TrainingTime;
+  proteinPowder: boolean;
+  mealsPerDay: number[]; // índice 0 = lunes
+  hasLactoseIntolerance: boolean;
+  hasFructoseIntolerance: boolean;
+  fructose: Grade;
+  answers: ToleranceAnswers;
+  allergies: Allergen[];
+  dietStyle: DietStyle;
+  foodPrefs: Record<string, FoodPref>;
+  /** Ajuste acumulado de kcal/día que proponen las revisiones semanales. */
+  kcalAdjust: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type Level = 'apto' | 'limitado' | 'no_apto';
+export type FoodRole =
+  | 'proteina'
+  | 'carbohidrato'
+  | 'verdura'
+  | 'grasa'
+  | 'fruta'
+  | 'lacteo'
+  | 'endulzante'
+  | 'condimento'
+  | 'dulce';
+export type Moment = 'desayuno' | 'comida' | 'cena' | 'snack';
+
+/** Alimento tal y como viene de nutricion/alimentos.json, normalizado. */
+export interface Food {
+  id: string;
+  name: string;
+  group: string;
+  role: FoodRole;
+  kcal: number;
+  p: number;
+  c: number;
+  f: number;
+  fiber: number;
+  typical: number;
+  maxServing: number | null;
+  lactoseG: number; // por 100 g
+  lactose: Level;
+  fructose: Level;
+  tags: string[];
+  allergens: string[];
+  styles: string[];
+  moments: Moment[];
+  unit: { name: string; g: number } | null;
+  note: string | null;
+  // derivados para el generador
+  min: number;
+  max: number;
+}
+
+export type MealSlot = 'desayuno' | 'media_manana' | 'comida' | 'merienda' | 'cena' | 'recena';
+export type Role = 'p' | 'c' | 'f' | 'fixed';
+
+export interface PlanItem {
+  foodId: string;
+  grams: number;
+  role: Role;
+  /** índice del hueco de la plantilla (para ofrecer alternativas del mismo hueco) */
+  hole?: number;
+}
+
+export interface Macros {
+  kcal: number;
+  p: number;
+  c: number;
+  f: number;
+}
+
+export interface Meal {
+  slot: MealSlot;
+  templateId?: string;
+  /** marcada como comida hecha (para el progreso del día) */
+  done?: boolean;
+  items: PlanItem[];
+  target: Macros;
+}
+
+export interface DayPlan {
+  date: string; // YYYY-MM-DD
+  training: boolean;
+  target: Macros;
+  meals: Meal[];
+  /** generado = se puede rehacer solo; editado = el usuario lo tocó y nunca se rehace solo */
+  edited: boolean;
+  generatedAt: string;
+}
+
+export interface CheckIn {
+  date: string;
+  weightKg: number;
+  adherence: 'casi_todas' | 'mayoria' | 'pocas';
+  energy: number; // 1-5
+  hunger: number; // 1-5
+  badFoods: string[];
+  kcalChange: number;
+}

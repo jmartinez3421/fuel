@@ -1,0 +1,52 @@
+const base = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+
+export const IconDay = () => (
+  <svg {...base}>
+    <circle cx="12" cy="12" r="8" />
+    <path d="M12 8v4l2.5 2.5" />
+  </svg>
+);
+export const IconWeek = () => (
+  <svg {...base}>
+    <rect x="4" y="5" width="16" height="15" rx="3" />
+    <path d="M4 10h16M9 3v4M15 3v4" />
+  </svg>
+);
+export const IconTrend = () => (
+  <svg {...base}>
+    <path d="M4 17l5-5 4 3 7-7" />
+    <path d="M15 8h5v5" />
+  </svg>
+);
+export const IconUser = () => (
+  <svg {...base}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" />
+  </svg>
+);
+export const IconPlus = () => (
+  <svg {...base}>
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
+export const IconShuffle = () => (
+  <svg {...base}>
+    <path d="M4 7h3c4 0 6 10 10 10h3M4 17h3c1.5 0 2.7-1.4 3.8-3.2M14 9.6C15 8.2 16 7 17 7h3M18 4l3 3-3 3M18 14l3 3-3 3" />
+  </svg>
+);
+export const IconCheck = () => (
+  <svg {...base}>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </svg>
+);
+export const IconLock = ({ open }: { open?: boolean }) => (
+  <svg {...base}>
+    <rect x="5" y="11" width="14" height="9" rx="2.5" />
+    <path d={open ? 'M8 11V8a4 4 0 0 1 7.5-2' : 'M8 11V8a4 4 0 0 1 8 0v3'} />
+  </svg>
+);
+export const IconChevron = () => (
+  <svg {...base} width={20} height={20}>
+    <path d="M9 6l6 6-6 6" />
+  </svg>
+);
