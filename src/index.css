@@ -15,12 +15,17 @@ body {
   font-size: var(--fs-md);
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
   overscroll-behavior-y: none;
   -webkit-text-size-adjust: 100%;
 }
 
+/*
+ * Bloquear el desbordamiento horizontal solo en body y con "clip": con
+ * "overflow-x: hidden" en html y body el documento deja de hacer scroll
+ * vertical con el dedo en el WebView del móvil.
+ */
 body {
+  overflow-x: clip;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
