@@ -16,7 +16,8 @@ import { success, tap } from '../lib/haptics';
 import type { DayPlan, Food, Meal, PlanItem, Profile } from '../types';
 import { AnimatedNumber } from '../components/ui/AnimatedNumber';
 import { BottomSheet } from '../components/ui/BottomSheet';
-import { IconCheck, IconLock, IconPlus, IconShuffle } from '../components/ui/Icons';
+import { IconCheck, IconLock, IconPlus, IconRecipe, IconShuffle } from '../components/ui/Icons';
+import { RecipeSheet } from '../components/RecipeSheet';
 import { MacroBar, MacroPills } from '../components/ui/MacroBar';
 import { PullToRefresh } from '../components/ui/PullToRefresh';
 import { Ring } from '../components/ui/Ring';
@@ -50,6 +51,7 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay }: Props
   const [adding, setAdding] = useState<number | null>(null);
   const [moving, setMoving] = useState<{ meal: number; item: number } | null>(null);
   const [detail, setDetail] = useState(false);
+  const [recipeOf, setRecipeOf] = useState<number | null>(null);
   const today = new Date();
   const days = Array.from({ length: 7 }, (_, i) => toISO(addDays(today, i)));
 
@@ -219,6 +221,17 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay }: Props
               )}
 
               <div className="meal-actions">
+                {meal.items.length > 0 && (
+                  <button
+                    className="btn ghost pressable recipe-btn"
+                    onClick={() => {
+                      tap();
+                      setRecipeOf(mi);
+                    }}
+                  >
+                    <IconRecipe /> Receta
+                  </button>
+                )}
                 <button
                   className="btn ghost pressable"
                   onClick={() => {
@@ -278,6 +291,13 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay }: Props
           removeItem(editing.meal, editing.item);
           setEditing(null);
         }}
+      />
+
+      <RecipeSheet
+        profile={profile}
+        meal={recipeOf !== null ? day.meals[recipeOf] : undefined}
+        onClose={() => setRecipeOf(null)}
+        onToggleDone={() => recipeOf !== null && toggleDone(recipeOf)}
       />
 
       <AddSheet

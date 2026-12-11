@@ -67,3 +67,14 @@ export const IconBack = () => (
     <path d="M15 6l-6 6 6 6" />
   </svg>
 );
+export const IconRecipe = () => (
+  <svg {...base}>
+    <path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4zM6 18a2 2 0 0 1 2-2h10M10 8h5M10 11h4" />
+  </svg>
+);
+export const IconClock = () => (
+  <svg {...base}>
+    <circle cx="12" cy="12" r="8" />
+    <path d="M12 8v4l2.5 2" />
+  </svg>
+);
