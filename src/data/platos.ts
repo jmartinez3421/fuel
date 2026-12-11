@@ -1,8 +1,10 @@
 /**
- * Platos base del generador. No son recetas con pasos: cada plato es una
+ * Platos base del generador. No son recetas fijas: cada plato es una
  * combinación que se puede cocinar de verdad (salteado, pasta, plancha, horno,
  * ensalada, guiso, tortilla…) y cada hueco solo admite los alimentos que tienen
  * sentido en él. Así, junte lo que junte el generador, sale algo cocinable.
+ * Los pasos de la receta se generan aparte (src/lib/recipe.ts) a partir de los
+ * alimentos y gramos reales de cada comida.
  *
  * - `cocina`: base de cocina (el aceite). Siempre está, con poca cantidad, y
  *   así el aceite del día queda repartido entre los platos cocinados.
