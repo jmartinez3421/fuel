@@ -1,8 +1,9 @@
 import { FOOD_BY_ID, FOODS } from '../data/foods';
 import raw from '../data/alimentos.json';
+import { PLATOS, type Hole, type MealTemplate } from '../data/platos';
 import type { DayPlan, Food, Macros, Meal, MealSlot, Moment, PlanItem, Profile, Role } from '../types';
 import { allowedFoods, maxGrams } from './foodFilter';
-import { LACTOSE_MAX_PER_MEAL, SLOTS_BY_COUNT, TRAINING_DAY_CARB_BOOST } from './nutritionConfig';
+import { BIG_MEAL, COOKING_OIL, LACTOSE_MAX_PER_MEAL, SLOTS_BY_COUNT, TRAINING_DAY_CARB_BOOST } from './nutritionConfig';
 import { dayTargets, ZERO } from './nutrition';
 import { sessionsOn } from './training';
 import type { TrainingTime } from '../types';
@@ -10,28 +11,20 @@ import { lactoseGrade } from './tolerance';
 import { addDays, toISO, weekdayIndex } from './dates';
 
 /* ------------------------------------------------------------------ */
-/* Plantillas de comida (spec v2: "Combinaciones con sentido")         */
+/* Platos (combinaciones cocinables, ver data/platos.ts)               */
 /* ------------------------------------------------------------------ */
 
-export interface Hole {
-  rol: string | string[];
-  grupos?: string[];
-  solo_ids?: string[];
-  min?: number;
-  max?: number;
-  obligatorio: boolean;
-}
-export interface MealTemplate {
-  id: string;
-  nombre: string;
-  momentos: string[];
-  huecos: Hole[];
-}
+export type { Hole, MealTemplate };
 
-export const TEMPLATES: MealTemplate[] = (raw as unknown as { plantillas: MealTemplate[] }).plantillas;
-export const TEMPLATE_BY_ID: Record<string, MealTemplate> = Object.fromEntries(TEMPLATES.map((t) => [t.id, t]));
+/** Platos que usa el generador. */
+export const TEMPLATES: MealTemplate[] = PLATOS;
+/** Las plantillas antiguas siguen aquí para mostrar el nombre de planes ya guardados. */
+const LEGACY_TEMPLATES = (raw as unknown as { plantillas: MealTemplate[] }).plantillas;
+export const TEMPLATE_BY_ID: Record<string, MealTemplate> = Object.fromEntries(
+  [...LEGACY_TEMPLATES, ...PLATOS].map((t) => [t.id, t]),
+);
 
-const SLOT_MOMENT: Record<MealSlot, Moment> = {
+export const SLOT_MOMENT: Record<MealSlot, Moment> = {
   desayuno: 'desayuno',
   media_manana: 'snack',
   comida: 'comida',
@@ -40,10 +33,12 @@ const SLOT_MOMENT: Record<MealSlot, Moment> = {
   recena: 'snack',
 };
 
+const ALL_SLOTS: MealSlot[] = ['desayuno', 'media_manana', 'comida', 'merienda', 'cena', 'recena'];
+
 /** ¿Encaja este alimento en el hueco? solo_ids manda; si no, rol + grupo + momento. */
 export function fitsHole(f: Food, h: Hole, moment: Moment): boolean {
   if (h.solo_ids) return h.solo_ids.includes(f.id);
-  const roles = Array.isArray(h.rol) ? h.rol : [h.rol];
+  const roles = h.rol === undefined ? [f.role] : Array.isArray(h.rol) ? h.rol : [h.rol];
   if (!roles.includes(f.role)) return false;
   if (h.grupos && !h.grupos.includes(f.group)) return false;
   return f.moments.includes(moment);
@@ -54,6 +49,8 @@ export function fitsHole(f: Food, h: Hole, moment: Moment): boolean {
 /* ------------------------------------------------------------------ */
 
 export type Usage = Record<string, number>;
+/** Dieta básica: hidrato base fijo para cada toma (id del alimento). */
+export type CarbBase = Partial<Record<MealSlot, string>>;
 
 interface Ctx {
   profile: Profile;
@@ -61,6 +58,19 @@ interface Ctx {
   /** usos de proteína principal en la semana */
   weekly: Usage;
   usedToday: Set<string>;
+  base?: CarbBase;
+}
+
+function weightedPick<T>(list: T[], weight: (x: T) => number): T | undefined {
+  if (!list.length) return undefined;
+  const weights = list.map(weight);
+  const total = weights.reduce((a, b) => a + b, 0);
+  let r = Math.random() * total;
+  for (let i = 0; i < list.length; i++) {
+    r -= weights[i];
+    if (r <= 0) return list[i];
+  }
+  return list[list.length - 1];
 }
 
 function pick(list: Food[], ctx: Ctx, mainProtein: boolean): Food | undefined {
@@ -73,19 +83,11 @@ function pick(list: Food[], ctx: Ctx, mainProtein: boolean): Food | undefined {
     const filtered = pool.filter((f) => !ctx.usedToday.has(f.id));
     if (filtered.length) pool = filtered;
   }
-  if (!pool.length) return undefined;
-  const weights = pool.map((f) => {
+  return weightedPick(pool, (f) => {
     let w = 1 / (1 + (ctx.weekly[f.id] ?? 0));
     if (ctx.profile.foodPrefs[f.id] === 'favorito') w *= 3;
     return w;
   });
-  const total = weights.reduce((a, b) => a + b, 0);
-  let r = Math.random() * total;
-  for (let i = 0; i < pool.length; i++) {
-    r -= weights[i];
-    if (r <= 0) return pool[i];
-  }
-  return pool[pool.length - 1];
 }
 
 /* ------------------------------------------------------------------ */
@@ -120,29 +122,111 @@ export function roundGrams(food: Food, g: number, max = food.max): number {
   return Math.min(max, Math.max(food.min, r));
 }
 
-/** Ajusta gramos: proteína → P, hidrato → H, grasa → G; lo fijo queda en su ración típica. */
+const isOil = (id: string) => id === COOKING_OIL.id;
+/** Mínimo que no se quita nunca: el aceite de cocinar. */
+const floorOf = (f: Food) => (isOil(f.id) ? COOKING_OIL.minG : 0);
+
+type Key = 'p' | 'c' | 'f' | 'kcal';
+
+/**
+ * Comidas muy grandes (pocas tomas al día con muchas kcal): las raciones
+ * realistas crecen un poco, hasta un 30 %, pero nunca el aceite ni el arroz o la pasta.
+ */
+export function portionScale(mealKcal: number): number {
+  return Math.min(BIG_MEAL.maxScale, Math.max(1, mealKcal / BIG_MEAL.kcal));
+}
+
+/** Tope de un alimento en una comida (el realista, o el propio del plato si es menor). */
+function capOf(it: PlanItem, p: Profile, scale = 1): number {
+  const f = FOOD_BY_ID[it.foodId];
+  const scalable = !isOil(f.id) && !BIG_MEAL.fixedGroups.includes(f.group);
+  return Math.min(maxGrams(f, p, scalable ? scale : 1), it.maxG ?? Infinity);
+}
+
+/** Tope en gramos que impone un hueco con `escala` (unidades enteras si las hay). */
+function holeCap(f: Food, h: Hole | undefined): number | undefined {
+  if (!h?.escala) return undefined;
+  const g = f.typical * h.escala;
+  return f.unit ? Math.max(f.unit.g, Math.floor(g / f.unit.g) * f.unit.g) : Math.max(f.min, Math.round(g / 5) * 5);
+}
+
+/**
+ * Reparte `need` (gramos de un macro, o kcal) entre varios alimentos en
+ * proporción a su ración típica y sin pasar de su tope realista. Así, si hay
+ * arroz y pan, sube un poco cada uno en lugar de disparar el arroz.
+ */
+function waterFill(group: PlanItem[], need: number, key: Key, p: Profile, scale = 1): void {
+  const per = (it: PlanItem) => FOOD_BY_ID[it.foodId][key] / 100;
+  const usable = group.filter((it) => per(it) > 0);
+  const settled = new Map<PlanItem, number>();
+  let settledAmount = 0;
+  for (let guard = 0; guard <= usable.length; guard++) {
+    const active = usable.filter((it) => !settled.has(it));
+    if (!active.length) break;
+    const denom = active.reduce((a, it) => a + FOOD_BY_ID[it.foodId].typical * per(it), 0);
+    const s = Math.max(0, (need - settledAmount) / denom);
+    let clipped = false;
+    for (const it of active) {
+      const f = FOOD_BY_ID[it.foodId];
+      const g = s * f.typical;
+      const cap = capOf(it, p, scale);
+      const lo = floorOf(f);
+      if (g > cap || g < lo) {
+        const v = g > cap ? cap : lo;
+        settled.set(it, v);
+        settledAmount += v * per(it);
+        clipped = true;
+      }
+    }
+    if (!clipped || guard === usable.length) {
+      for (const it of active) if (!settled.has(it)) it.grams = s * FOOD_BY_ID[it.foodId].typical;
+      break;
+    }
+  }
+  for (const [it, v] of settled) it.grams = v;
+}
+
+/**
+ * Ajusta gramos: proteínas → P, hidratos → H, grasas → G (si hay varios del
+ * mismo papel, se reparten); lo fijo queda en su ración típica. Nada pasa de su
+ * ración máxima realista.
+ */
 export function solveQuantities(items: PlanItem[], target: Macros, p: Profile): PlanItem[] {
   const out = items.map((i) => ({ ...i }));
+  const food = (it: PlanItem) => FOOD_BY_ID[it.foodId];
+  const scale = portionScale(target.kcal);
   for (const it of out) {
-    if (it.role === 'fixed' && it.grams === 0) {
-      const f = FOOD_BY_ID[it.foodId];
-      it.grams = roundGrams(f, f.unit?.g ?? f.typical, maxGrams(f, p));
-    }
+    if (it.role === 'fixed' && it.grams === 0) it.grams = roundGrams(food(it), food(it).unit?.g ?? food(it).typical, capOf(it, p));
   }
-  for (let iter = 0; iter < 8; iter++) {
+  for (let iter = 0; iter < 10; iter++) {
     for (const role of ['p', 'c', 'f'] as const) {
-      const it = out.find((x) => x.role === role);
-      if (!it) continue;
-      const food = FOOD_BY_ID[it.foodId];
-      const per = food[role] / 100;
-      if (per <= 0) continue;
-      const others = sumItems(out.filter((x) => x !== it));
-      it.grams = Math.min(maxGrams(food, p), Math.max(0, (target[role] - others[role]) / per));
+      const group = out.filter((x) => x.role === role);
+      if (!group.length) continue;
+      const others = sumItems(out.filter((x) => x.role !== role));
+      waterFill(group, target[role] - others[role], role, p, scale);
     }
   }
+  // Si los topes o lo fijo dejan la comida corta o larga de kcal: primero hidratos
+  // (o grasa si sobra) y nunca se quita proteína.
+  const diff0 = target.kcal - sumItems(out).kcal;
+  const order: Role[] = diff0 > 0 ? ['c', 'f', 'p'] : ['f', 'c'];
+  for (const role of order) {
+    const diff = target.kcal - sumItems(out).kcal;
+    if (Math.abs(diff) < target.kcal * 0.03) break;
+    const group = out.filter((x) => x.role === role);
+    if (!group.length) continue;
+    waterFill(group, sumItems(group).kcal + diff, 'kcal', p, scale);
+  }
+
+  const tiny = (it: PlanItem) => it.grams < food(it).min * 0.6;
   let res = out
-    .filter((it) => !(it.role === 'f' && it.grams < FOOD_BY_ID[it.foodId].min * 0.6))
-    .map((it) => ({ ...it, grams: roundGrams(FOOD_BY_ID[it.foodId], it.grams, maxGrams(FOOD_BY_ID[it.foodId], p)) }));
+    .filter((it) => {
+      if (it.role === 'fixed' || isOil(it.foodId) || !tiny(it)) return true;
+      // una grasa que ya no hace falta, o un segundo alimento del mismo papel casi a cero, sobra
+      if (it.role === 'f') return false;
+      return !out.some((o) => o !== it && o.role === it.role && !tiny(o));
+    })
+    .map((it) => ({ ...it, grams: roundGrams(food(it), it.grams, capOf(it, p, scale)) }));
 
   // Límite de lactosa por comida según grado
   const grade = lactoseGrade(p);
@@ -231,37 +315,76 @@ export function splitTargets(day: Macros, slots: Array<[MealSlot, number]>, sess
 
 const isMainSlot = (slot: MealSlot) => slot === 'comida' || slot === 'cena';
 
-/** Papel de cada alimento en el cálculo de gramos: una proteína, un hidrato y una grasa ajustables. */
+/** Papel de cada alimento en el cálculo de gramos. */
 function assignRoles(foods: Food[]): Role[] {
-  const roles: Role[] = foods.map(() => 'fixed');
-  const first = (pred: (f: Food) => boolean) => foods.findIndex(pred);
-  let ip = first((f) => f.role === 'proteina');
-  if (ip < 0) ip = first((f) => f.role === 'lacteo');
-  if (ip >= 0) roles[ip] = 'p';
-  let ic = first((f, ) => f.role === 'carbohidrato');
-  if (ic < 0) ic = foods.findIndex((f, i) => f.role === 'fruta' && roles[i] === 'fixed');
-  if (ic >= 0 && roles[ic] === 'fixed') roles[ic] = 'c';
-  const iF = foods.findIndex((f, i) => f.role === 'grasa' && roles[i] === 'fixed');
-  if (iF >= 0) roles[iF] = 'f';
-  return roles;
+  const hasProt = foods.some((f) => f.role === 'proteina');
+  const hasCarb = foods.some((f) => f.role === 'carbohidrato');
+  return foods.map((f) => {
+    switch (f.role) {
+      case 'proteina':
+        return 'p';
+      case 'lacteo':
+        return hasProt ? 'fixed' : 'p';
+      case 'carbohidrato':
+        return 'c';
+      case 'fruta':
+        return hasCarb ? 'fixed' : 'c';
+      case 'grasa':
+        return 'f';
+      default:
+        return 'fixed';
+    }
+  });
 }
 
 function holeCandidates(h: Hole, moment: Moment, ctx: Ctx, exclude: Set<string>): Food[] {
   return ctx.allowed.filter((f) => fitsHole(f, h, moment) && !exclude.has(f.id));
 }
 
+function buildItems(foods: Food[], holes: number[], tpl?: MealTemplate): PlanItem[] {
+  const roles = assignRoles(foods);
+  return foods.map((f, i) => {
+    const h = tpl?.huecos[holes[i]];
+    const it: PlanItem = { foodId: f.id, grams: 0, role: roles[i], hole: holes[i] };
+    if (h?.extra) it.extra = true;
+    const cap = holeCap(f, h);
+    if (cap !== undefined) it.maxG = cap;
+    return it;
+  });
+}
+
+/** ¿Le falta a la comida energía o proteína para su objetivo? */
+function shortOf(items: PlanItem[], target: Macros): { kcal: boolean; p: boolean } {
+  const t = sumItems(items);
+  return { kcal: t.kcal < target.kcal * 0.95, p: t.p < target.p * 0.88 };
+}
+
+const isProteinFood = (f: Food) => f.role === 'proteina' || f.role === 'lacteo';
+
+/** Índice del hueco donde va el hidrato base de la dieta básica (-1 si el plato no lo admite). */
+function baseHoleIndex(tpl: MealTemplate, baseId: string | undefined, moment: Moment): number {
+  if (!baseId || !FOOD_BY_ID[baseId]) return -1;
+  return tpl.huecos.findIndex((h) => !h.extra && fitsHole(FOOD_BY_ID[baseId], h, moment));
+}
+
 function tryTemplate(tpl: MealTemplate, slot: MealSlot, target: Macros, ctx: Ctx, includeOptional: boolean): Meal | null {
   const moment = SLOT_MOMENT[slot];
+  const baseId = ctx.base?.[slot];
+  const baseHole = ctx.allowed.some((f) => f.id === baseId) ? baseHoleIndex(tpl, baseId, moment) : -1;
   const foods: Food[] = [];
   const holes: number[] = [];
   for (let hi = 0; hi < tpl.huecos.length; hi++) {
     const h = tpl.huecos[hi];
-    if (!h.obligatorio && !includeOptional) continue;
+    if (h.extra) continue;
+    if (!h.obligatorio && !includeOptional && hi !== baseHole) continue;
     const lo = h.min ?? 1;
     const count = h.max ? lo + Math.floor(Math.random() * (h.max - lo + 1)) : 1;
     for (let k = 0; k < count; k++) {
-      const isMainP = isMainSlot(slot) && (Array.isArray(h.rol) ? h.rol.includes('proteina') : h.rol === 'proteina');
-      const food = pick(holeCandidates(h, moment, ctx, new Set(foods.map((f) => f.id))), ctx, isMainP);
+      const isMainP = isMainSlot(slot) && k === 0 && foods.every((f) => f.role !== 'proteina');
+      const food =
+        hi === baseHole && k === 0
+          ? FOOD_BY_ID[baseId!]
+          : pick(holeCandidates(h, moment, ctx, new Set(foods.map((f) => f.id))), ctx, isMainP);
       if (!food) {
         if (h.obligatorio && k < lo) return null;
         break;
@@ -270,34 +393,70 @@ function tryTemplate(tpl: MealTemplate, slot: MealSlot, target: Macros, ctx: Ctx
       holes.push(hi);
     }
   }
-  const roles = assignRoles(foods);
-  const items: PlanItem[] = foods.map((f, i) => ({ foodId: f.id, grams: 0, role: roles[i], hole: holes[i] }));
-  return { slot, templateId: tpl.id, items: solveQuantities(items, target, ctx.profile), target };
+  let items = solveQuantities(buildItems(foods, holes, tpl), target, ctx.profile);
+
+  // Si con raciones normales no llega, se añade un acompañamiento en vez de inflar gramos.
+  for (let hi = 0; hi < tpl.huecos.length; hi++) {
+    const h = tpl.huecos[hi];
+    if (!h.extra) continue;
+    const short = shortOf(items, target);
+    if (!short.kcal && !short.p) break;
+    if (foods.some((f) => fitsHole(f, h, moment))) continue;
+    const cands = holeCandidates(h, moment, ctx, new Set(foods.map((f) => f.id))).filter((f) =>
+      isProteinFood(f) ? short.p : short.kcal,
+    );
+    const food = pick(cands, ctx, false);
+    if (!food) continue;
+    foods.push(food);
+    holes.push(hi);
+    items = solveQuantities(buildItems(foods, holes, tpl), target, ctx.profile);
+  }
+  return { slot, templateId: tpl.id, items, target };
 }
 
-/** Error de una propuesta frente a su objetivo (kcal y proteína pesan más). */
+/** Error de una propuesta frente a su objetivo (kcal y proteína pesan más; los platos enormes penalizan). */
 function mealError(m: Meal): number {
   const t = sumItems(m.items);
   const k = Math.abs(t.kcal - m.target.kcal) / Math.max(1, m.target.kcal);
   const p = Math.abs(t.p - m.target.p) / Math.max(1, m.target.p);
   const c = Math.abs(t.c - m.target.c) / Math.max(1, m.target.c);
-  return k + 0.5 * p + 0.3 * c;
+  const f = Math.abs(t.f - m.target.f) / Math.max(1, m.target.f);
+  const volume = m.items.filter((i) => FOOD_BY_ID[i.foodId].role !== 'verdura').reduce((a, i) => a + i.grams, 0);
+  return k + 0.5 * p + 0.3 * c + 0.15 * f + 0.01 * (volume / 100) + 0.02 * m.items.length;
 }
 
-/**
- * Rellena plantillas (spec v2). Prueba varias combinaciones posibles y se queda
- * con una de las que mejor encajan con el objetivo, con algo de azar para variar.
- */
-export function buildMeal(slot: MealSlot, target: Macros, ctx: Ctx, forceTemplate?: string): Meal {
+/** Platos posibles para una toma; en dieta básica, solo los que admiten su hidrato base. */
+function templatesFor(slot: MealSlot, ctx: Ctx, forceTemplate?: string): MealTemplate[] {
   const moment = SLOT_MOMENT[slot];
   let templates = TEMPLATES.filter((t) => t.momentos.includes(moment));
   if (forceTemplate) templates = templates.filter((t) => t.id === forceTemplate);
+  const baseId = ctx.base?.[slot];
+  if (baseId && ctx.allowed.some((f) => f.id === baseId)) {
+    const withBase = templates.filter((t) => baseHoleIndex(t, baseId, moment) >= 0);
+    if (withBase.length) templates = withBase;
+  }
+  return templates;
+}
+
+/**
+ * Rellena platos. Prueba varias combinaciones posibles y se queda con una de
+ * las que mejor encajan con el objetivo, con algo de azar para variar.
+ */
+export function buildMeal(slot: MealSlot, target: Macros, ctx: Ctx, forceTemplate?: string): Meal {
+  const templates = templatesFor(slot, ctx, forceTemplate);
   const candidates: Meal[] = [];
-  for (let attempt = 0; attempt < 16; attempt++) {
+  for (let attempt = 0; attempt < 24; attempt++) {
     const tpl = templates[Math.floor(Math.random() * templates.length)];
     if (!tpl) break;
     const m = tryTemplate(tpl, slot, target, ctx, attempt % 3 !== 2);
     if (m && m.items.length) candidates.push(m);
+  }
+  if (!candidates.length) {
+    // último recurso: todos los platos de ese momento con sus huecos opcionales
+    for (const tpl of TEMPLATES.filter((t) => t.momentos.includes(SLOT_MOMENT[slot]))) {
+      const m = tryTemplate(tpl, slot, target, { ...ctx, base: undefined }, true);
+      if (m && m.items.length) candidates.push(m);
+    }
   }
   if (!candidates.length) return { slot, items: [], target };
   const scored = candidates.map((m) => ({ m, e: mealError(m) })).sort((a, b) => a.e - b.e);
@@ -312,77 +471,172 @@ export function buildMeal(slot: MealSlot, target: Macros, ctx: Ctx, forceTemplat
 
 /**
  * Ajuste final del día: lo que falte o sobre de cada macro se reparte entre
- * los alimentos ajustables de todas las comidas (dentro de sus máximos), dando
- * más peso a comida y cena.
+ * los alimentos ajustables de todas las comidas (dentro de sus topes
+ * realistas), dando más peso a comida y cena.
  */
 function balanceDay(p: Profile, meals: Meal[], target: Macros): Meal[] {
   const out = meals.map((m) => ({ ...m, items: m.items.map((i) => ({ ...i })) }));
+  // Lo que falta se reparte según el margen que le queda a cada alimento hasta su
+  // tope; lo que sobra, en proporción a lo que aporta cada uno. Así ninguna
+  // comida se vacía ni se dispara.
+  const scaleOf = new Map<PlanItem, number>();
+  for (const m of out) for (const i of m.items) scaleOf.set(i, portionScale(m.target.kcal));
+  const cap = (i: PlanItem) => capOf(i, p, scaleOf.get(i));
+  const adjust = (key: Key, roles: Role[], amount: number) => {
+    const list = out.flatMap((m) => m.items.filter((i) => roles.includes(i.role)));
+    const per = (i: PlanItem) => FOOD_BY_ID[i.foodId][key] / 100;
+    const room = (i: PlanItem) => {
+      const f = FOOD_BY_ID[i.foodId];
+      const g = amount > 0 ? cap(i) - i.grams : i.grams - Math.max(f.min, floorOf(f));
+      return Math.max(0, g) * per(i);
+    };
+    const total = list.reduce((a, i) => a + room(i), 0);
+    if (total <= 0) return;
+    const share = Math.min(1, Math.abs(amount) / total);
+    for (const i of list) {
+      const r = room(i);
+      if (r <= 0) continue;
+      const f = FOOD_BY_ID[i.foodId];
+      i.grams = roundGrams(f, i.grams + (Math.sign(amount) * r * share) / per(i), cap(i));
+    }
+  };
   for (let round = 0; round < 3; round++) {
     for (const role of ['p', 'c', 'f'] as const) {
-      for (let pass = 0; pass < 4; pass++) {
-        const total = sumItems(out.flatMap((m) => m.items));
-        let diff = target[role] - total[role];
-        if (Math.abs(diff) < target[role] * 0.03) break;
-        const adjustable = out.flatMap((m) =>
-          m.items
-            .filter((i) => i.role === role)
-            .filter((i) => {
-              const f = FOOD_BY_ID[i.foodId];
-              return diff > 0 ? i.grams < maxGrams(f, p) : i.grams > f.min;
-            })
-            .map((i) => ({ i, w: isMainSlot(m.slot) ? 2 : 1 })),
-        );
-        if (!adjustable.length) break;
-        const wsum = adjustable.reduce((a, x) => a + x.w, 0);
-        for (const { i, w } of adjustable) {
-          const f = FOOD_BY_ID[i.foodId];
-          const per = f[role] / 100;
-          if (per <= 0) continue;
-          const next = roundGrams(f, i.grams + (diff * w) / wsum / per, maxGrams(f, p));
-          i.grams = next;
-        }
-        diff = target[role] - sumItems(out.flatMap((m) => m.items))[role];
-      }
+      const diff = target[role] - sumItems(out.flatMap((m) => m.items))[role];
+      if (Math.abs(diff) >= target[role] * 0.03) adjust(role, [role], diff);
     }
   }
-  // Si las grasas de alimentos fijos (salmón, quesos…) desvían las kcal, se corrige con hidratos y grasas ajustables.
-  for (const role of ['c', 'f'] as const) {
-    const diff = target.kcal - sumItems(out.flatMap((m) => m.items)).kcal;
-    if (Math.abs(diff) < target.kcal * 0.05) break;
-    const adjustable = out.flatMap((m) =>
-      m.items
-        .filter((i) => i.role === role)
-        .filter((i) => {
-          const f = FOOD_BY_ID[i.foodId];
-          return diff > 0 ? i.grams < maxGrams(f, p) : i.grams > f.min;
-        })
-        .map((i) => ({ i, w: isMainSlot(m.slot) ? 2 : 1 })),
+  // Si las grasas de alimentos fijos (salmón, quesos…) desvían las kcal, se corrige
+  // con hidratos y grasas; solo lo que pasa del 4 %, para no desbalancear los macros.
+  const diff = target.kcal - sumItems(out.flatMap((m) => m.items)).kcal;
+  if (Math.abs(diff) >= target.kcal * 0.05) adjust('kcal', ['c', 'f'], diff - Math.sign(diff) * target.kcal * 0.04);
+  return out;
+}
+
+/**
+ * Si con los topes realistas el día se queda corto, se añade un acompañamiento
+ * del propio plato (pan, fruta de postre, un yogur…) a la toma que más lejos
+ * esté de su objetivo, y se vuelve a ajustar.
+ */
+function topUpDay(p: Profile, meals: Meal[], target: Macros, ctx: Ctx): Meal[] {
+  let out = meals;
+  for (let guard = 0; guard < 4; guard++) {
+    const total = sumItems(out.flatMap((m) => m.items));
+    const shortKcal = total.kcal < target.kcal * 0.95;
+    const shortP = total.p < target.p * 0.92;
+    if (!shortKcal && !shortP) break;
+    const order = out
+      .map((m, i) => ({ i, gap: m.target.kcal - sumItems(m.items).kcal }))
+      .sort((a, b) => b.gap - a.gap);
+    let added = false;
+    for (const { i } of order) {
+      const m = out[i];
+      const tpl = m.templateId ? TEMPLATE_BY_ID[m.templateId] : undefined;
+      if (!tpl || !TEMPLATES.includes(tpl)) continue;
+      const moment = SLOT_MOMENT[m.slot];
+      const present = m.items.map((it) => FOOD_BY_ID[it.foodId]);
+      const hi = tpl.huecos.findIndex(
+        (h) =>
+          h.extra &&
+          !present.some((f) => fitsHole(f, h, moment)) &&
+          holeCandidates(h, moment, ctx, new Set()).some((f) => (isProteinFood(f) ? shortP : shortKcal)),
+      );
+      if (hi < 0) continue;
+      const cands = holeCandidates(tpl.huecos[hi], moment, ctx, new Set(m.items.map((it) => it.foodId))).filter((f) =>
+        isProteinFood(f) ? shortP : shortKcal,
+      );
+      const food = pick(cands, ctx, false);
+      if (!food) continue;
+      const foods = [...present, food];
+      const holes = [...m.items.map((it) => it.hole ?? -1), hi];
+      const items = solveQuantities(buildItems(foods, holes, tpl), m.target, p);
+      out = out.map((x, j) => (j === i ? { ...m, items } : x));
+      added = true;
+      break;
+    }
+    if (!added) break;
+    out = balanceDay(p, out, target);
+  }
+  return out;
+}
+
+function makeCtx(p: Profile, weekly: Usage, usedToday = new Set<string>(), base?: CarbBase): Ctx {
+  const allowed = allowedFoods(p).filter((f) => p.proteinPowder || f.group !== 'suplementos');
+  return { profile: p, allowed, weekly, usedToday, base };
+}
+
+/* ------------------------------------------------------------------ */
+/* Dieta básica                                                        */
+/* ------------------------------------------------------------------ */
+
+/** Hidrato principal de una comida (el primero con papel de hidrato). */
+export function mainCarb(meal: Meal): string | undefined {
+  return meal.items.find((it) => it.role === 'c' && FOOD_BY_ID[it.foodId]?.role === 'carbohidrato')?.foodId;
+}
+
+const BASE_STAPLES: Record<Moment, string[]> = {
+  desayuno: ['avena', 'pan_trigo', 'pan_masa_madre_espelta'],
+  comida: ['arroz_blanco', 'arroz_basmati', 'pasta_trigo', 'patata', 'pasta_sin_gluten', 'arroz_integral', 'boniato'],
+  cena: ['patata', 'arroz_blanco', 'arroz_basmati', 'boniato', 'pasta_trigo', 'pasta_sin_gluten', 'arroz_integral'],
+  snack: ['pan_trigo', 'pan_masa_madre_espelta', 'avena', 'tortitas_maiz', 'tortitas_arroz'],
+};
+
+/**
+ * Dieta básica: cada toma lleva siempre el mismo hidrato (p. ej. avena en el
+ * desayuno, arroz en la comida, patata en la cena) y lo que varía son las
+ * proteínas y las grasas. Se respeta lo que ya hay en los días que se conservan.
+ */
+export function chooseCarbBase(p: Profile, keep: DayPlan[] = []): CarbBase {
+  const ctx = makeCtx(p, {});
+  const allowedIds = new Set(ctx.allowed.map((f) => f.id));
+  const out: CarbBase = {};
+  const taken = new Set<string>();
+  for (const slot of ALL_SLOTS) {
+    const counts: Record<string, number> = {};
+    for (const d of keep)
+      for (const m of d.meals)
+        if (m.slot === slot) {
+          const c = mainCarb(m);
+          if (c && allowedIds.has(c)) counts[c] = (counts[c] ?? 0) + 1;
+        }
+    const known = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0];
+    if (known) {
+      out[slot] = known;
+      taken.add(known);
+      continue;
+    }
+    const moment = SLOT_MOMENT[slot];
+    const cands = ctx.allowed.filter(
+      (f) =>
+        f.role === 'carbohidrato' &&
+        TEMPLATES.some((t) => t.momentos.includes(moment) && t.huecos.some((h) => !h.extra && h.obligatorio && fitsHole(f, h, moment))),
     );
-    const wsum = adjustable.reduce((a, x) => a + x.w, 0);
-    // solo se corrige lo que pasa del 4 %, para no desbalancear los macros
-    const fix = diff - Math.sign(diff) * target.kcal * 0.04;
-    for (const { i, w } of adjustable) {
-      const f = FOOD_BY_ID[i.foodId];
-      if (f.kcal <= 0) continue;
-      i.grams = roundGrams(f, i.grams + (fix * w) / wsum / (f.kcal / 100), maxGrams(f, p));
+    // se prefieren los hidratos de toda la vida para esa toma (avena o pan en el desayuno, arroz o pasta en la comida…)
+    const staples = BASE_STAPLES[moment];
+    const preferred = cands.filter((f) => staples.includes(f.id) && !taken.has(f.id));
+    const fresh = cands.filter((f) => !taken.has(f.id));
+    const pool = preferred.length ? preferred : fresh.length ? fresh : cands;
+    const chosen = weightedPick(pool, (f) => {
+      const i = staples.indexOf(f.id);
+      return (i >= 0 ? staples.length - i : 1) * (p.foodPrefs[f.id] === 'favorito' ? 3 : 1);
+    });
+    if (chosen) {
+      out[slot] = chosen.id;
+      taken.add(chosen.id);
     }
   }
   return out;
 }
 
-function makeCtx(p: Profile, weekly: Usage, usedToday = new Set<string>()): Ctx {
-  const allowed = allowedFoods(p).filter((f) => p.proteinPowder || f.group !== 'suplementos');
-  return { profile: p, allowed, weekly, usedToday };
-}
-
-export function generateDay(p: Profile, date: Date, weekly: Usage = {}): DayPlan {
+export function generateDay(p: Profile, date: Date, weekly: Usage = {}, base?: CarbBase): DayPlan {
   const sessions = sessionsForDay(p, date);
   const training = sessions.length > 0;
   const target = dayTargets(p, sessions.length);
   const slots = slotsForDay(p, date);
   const targets = splitTargets(target, slots, sessions);
-  const ctx = makeCtx(p, weekly);
-  const meals = balanceDay(p, slots.map(([s], i) => buildMeal(s, targets[i], ctx)), target);
+  const ctx = makeCtx(p, weekly, new Set(), p.simpleDiet ? base ?? chooseCarbBase(p) : undefined);
+  const built = slots.map(([s], i) => buildMeal(s, targets[i], ctx));
+  const meals = topUpDay(p, balanceDay(p, built, target), target, ctx);
   return { date: toISO(date), training, sessions: sessions.length, target, meals, edited: false, generatedAt: new Date().toISOString() };
 }
 
@@ -392,7 +646,10 @@ export function regenerateMeal(p: Profile, day: DayPlan, index: number): DayPlan
   const weekly: Usage = {};
   for (const it of day.meals[index].items) weekly[it.foodId] = 5; // evita repetir lo mismo
   const meals = day.meals.slice();
-  meals[index] = buildMeal(day.meals[index].slot, day.meals[index].target, makeCtx(p, weekly, used));
+  const slot = day.meals[index].slot;
+  // en dieta básica se mantiene el hidrato base y cambian proteína y grasa
+  const carb = p.simpleDiet ? mainCarb(day.meals[index]) : undefined;
+  meals[index] = buildMeal(slot, day.meals[index].target, makeCtx(p, weekly, used, carb ? { [slot]: carb } : undefined));
   return { ...day, meals, edited: true };
 }
 
@@ -419,9 +676,10 @@ export function ensureWeek(
     if (next[k] && !toCreate.includes(k))
       for (const m of next[k].meals) for (const it of m.items) if (it.role === 'p') weekly[it.foodId] = (weekly[it.foodId] ?? 0) + 1;
 
+  const base = p.simpleDiet ? chooseCarbBase(p, keys.filter((k) => next[k] && !toCreate.includes(k)).map((k) => next[k])) : undefined;
   for (const k of toCreate) {
     const i = keys.indexOf(k);
-    next[k] = generateDay(p, addDays(today, i), weekly);
+    next[k] = generateDay(p, addDays(today, i), weekly, base);
   }
   return { plans: next, created: toCreate.length };
 }
@@ -457,7 +715,9 @@ export function swapItem(p: Profile, item: PlanItem, newFoodId: string): PlanIte
   const amount = (oldF[key] * item.grams) / 100;
   const per = newF[key] / 100;
   const grams = per > 0 ? roundGrams(newF, amount / per, maxGrams(newF, p)) : roundGrams(newF, newF.typical);
-  return { ...item, foodId: newFoodId, grams };
+  const { maxG: _cap, ...rest } = item; // el tope propio era del alimento anterior
+  void _cap;
+  return { ...rest, foodId: newFoodId, grams };
 }
 
 export function addableFoods(p: Profile): Food[] {

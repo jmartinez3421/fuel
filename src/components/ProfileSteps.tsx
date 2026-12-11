@@ -229,7 +229,15 @@ export function ActivityStep({ value: p, onChange }: StepProps) {
 }
 
 /* 4. Comidas */
+const VARIETY_LABEL = { variada: 'Variadas', basica: 'Básicas' } as const;
+/** Por encima de esto una comida ya no cabe en raciones normales. */
+const MAX_KCAL_PER_MEAL = 1100;
+
 export function MealsStep({ value: p, onChange }: StepProps) {
+  const kcal = computeTargets(p).avg.kcal;
+  const fewest = Math.min(...p.mealsPerDay);
+  const recommended = Math.ceil(kcal / MAX_KCAL_PER_MEAL);
+  const tooFew = Number.isFinite(kcal) && fewest < recommended;
   const set = (i: number, n: number) => {
     const mealsPerDay = p.mealsPerDay.slice();
     mealsPerDay[i] = Math.min(6, Math.max(2, n));
@@ -252,6 +260,23 @@ export function MealsStep({ value: p, onChange }: StepProps) {
       <button className="btn text pressable" onClick={() => onChange({ ...p, mealsPerDay: Array(7).fill(p.mealsPerDay[0]) })}>
         Aplicar lo del lunes a todos los días
       </button>
+      {tooFew && (
+        <p className="hint-box warn">
+          Con {fewest} comidas, cada una tendría unas <span className="num">{Math.round(kcal / fewest)}</span> kcal y no cabe en
+          raciones normales. Te recomendamos al menos {recommended} comidas.
+        </p>
+      )}
+      <Question
+        title="¿Cómo de variadas quieres las comidas?"
+        hint="En «Básicas» cada comida lleva siempre el mismo hidrato (p. ej. avena en el desayuno y arroz en la comida) y solo cambian las proteínas y las grasas."
+      >
+        <Options
+          row
+          options={VARIETY_LABEL}
+          value={p.simpleDiet ? 'basica' : 'variada'}
+          onChange={(v) => onChange({ ...p, simpleDiet: v === 'basica' })}
+        />
+      </Question>
     </>
   );
 }
@@ -510,6 +535,7 @@ export function defaultProfile(): Profile {
     allergies: [],
     dietStyle: 'omnivoro',
     foodPrefs: {},
+    simpleDiet: false,
     kcalAdjust: 0,
     createdAt: now,
     updatedAt: now,

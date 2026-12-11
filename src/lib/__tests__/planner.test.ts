@@ -3,7 +3,8 @@ import { defaultProfile } from '../../components/ProfileSteps';
 import { FOOD_BY_ID } from '../../data/foods';
 import { checkFood } from '../foodFilter';
 import { computeTargets } from '../nutrition';
-import { ensureWeek, mealLactose, sumItems } from '../planner';
+import { COOKING_OIL } from '../nutritionConfig';
+import { ensureWeek, fitsHole, generateDay, mainCarb, mealLactose, regenerateMeal, SLOT_MOMENT, solveQuantities, sumItems, swapItem, TEMPLATE_BY_ID } from '../planner';
 import type { Profile } from '../../types';
 
 const jordi = (): Profile => ({
@@ -86,7 +87,8 @@ describe('perfiles variados', () => {
           expect(d.meals.length).toBe(n);
           for (const m of d.meals) expect(m.items.length, `${dietStyle} ${n} ${m.slot}`).toBeGreaterThan(0);
           const t = sumItems(d.meals.flatMap((m) => m.items));
-          expect(Math.abs(t.kcal - d.target.kcal) / d.target.kcal, `${dietStyle} ${n}`).toBeLessThan(n === 2 ? 0.22 : 0.12);
+          // con 2 comidas (≈1.400 kcal cada una) no se llega con raciones realistas: la app avisa al elegirlo
+          expect(Math.abs(t.kcal - d.target.kcal) / d.target.kcal, `${dietStyle} ${n}`).toBeLessThan(n === 2 ? 0.2 : 0.12);
         }
       }
   });
@@ -106,5 +108,128 @@ describe('doble sesión', () => {
     const lunes = Object.values(plans).find((d) => d.sessions === 2);
     expect(lunes).toBeTruthy();
     expect(lunes!.target.c).toBe(c2);
+  });
+});
+
+describe('cantidades realistas', () => {
+  const allMeals = (p: Profile, weeks: number) =>
+    Array.from({ length: weeks }, () => Object.values(ensureWeek(p, {}).plans)).flat().flatMap((d) => d.meals);
+
+  it('caso real: arroz + filete + zanahoria + aceite para ~1.000 kcal no pone 224 g de arroz ni 30 g de aceite', () => {
+    const items = [
+      { foodId: 'ternera_magra', grams: 0, role: 'p' as const },
+      { foodId: 'arroz_blanco', grams: 0, role: 'c' as const },
+      { foodId: 'zanahoria', grams: 0, role: 'fixed' as const },
+      { foodId: 'aceite_oliva', grams: 0, role: 'f' as const },
+    ];
+    const res = solveQuantities(items, { kcal: 1000, p: 45, c: 135, f: 30 }, jordi());
+    const g = Object.fromEntries(res.map((i) => [i.foodId, i.grams]));
+    expect(g.arroz_blanco).toBeLessThanOrEqual(175);
+    expect(g.aceite_oliva).toBeLessThanOrEqual(COOKING_OIL.maxG);
+    expect(g.ternera_magra).toBeLessThanOrEqual(200);
+  });
+
+  it('ningún alimento pasa de su ración máxima por comida', () => {
+    for (const m of allMeals(jordi(), 15))
+      for (const it of m.items) {
+        const f = FOOD_BY_ID[it.foodId];
+        expect(it.grams, `${m.slot} ${it.foodId}`).toBeLessThanOrEqual(f.max);
+        if (/^(arroz|pasta)/.test(f.id)) expect(it.grams, it.foodId).toBeLessThanOrEqual(175);
+      }
+  });
+
+  it('el aceite se reparte: cada plato cocinado lleva 5–15 g y ninguna comida lo concentra', () => {
+    const p = jordi();
+    for (let run = 0; run < 15; run++) {
+      for (const d of Object.values(ensureWeek(p, {}).plans)) {
+        const oil = d.meals.map((m) => m.items.filter((i) => i.foodId === COOKING_OIL.id).reduce((a, i) => a + i.grams, 0));
+        for (const g of oil) if (g > 0) expect(g).toBeGreaterThanOrEqual(COOKING_OIL.minG);
+        for (const g of oil) expect(g).toBeLessThanOrEqual(COOKING_OIL.maxG);
+        for (const m of d.meals) {
+          const tpl = m.templateId ? TEMPLATE_BY_ID[m.templateId] : undefined;
+          const needsOil = tpl?.huecos.some((h) => h.cocina && h.solo_ids?.length === 1);
+          if (needsOil) expect(m.items.some((i) => i.foodId === COOKING_OIL.id), `${m.templateId} sin aceite`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('si no llega con raciones normales, añade acompañamiento o alimentos más calóricos (y aun así cuadra el día)', () => {
+    // 95 kg, volumen: ~3.500 kcal en 4 comidas
+    const p: Profile = { ...jordi(), weightKg: 95, heightCm: 188, goal: 'ganar', pace: 'rapido' };
+    for (let run = 0; run < 10; run++)
+      for (const d of Object.values(ensureWeek(p, {}).plans)) {
+        const t = sumItems(d.meals.flatMap((m) => m.items));
+        expect(Math.abs(t.kcal - d.target.kcal) / d.target.kcal, `${d.date} ${t.kcal} / ${d.target.kcal}`).toBeLessThan(0.12);
+        // comidas de más de 1.000 kcal: la ración máxima crece como mucho un 30 %
+        for (const m of d.meals)
+          for (const it of m.items) {
+            const f = FOOD_BY_ID[it.foodId];
+            expect(it.grams).toBeLessThanOrEqual(f.group === 'cereales' ? f.max : f.max * 1.3 + 5);
+          }
+      }
+  });
+
+  it('las comidas son platos cocinables: cada alimento está en un hueco de su plato', () => {
+    for (const m of allMeals(jordi(), 10)) {
+      const tpl = TEMPLATE_BY_ID[m.templateId!];
+      expect(tpl, m.templateId).toBeTruthy();
+      for (const it of m.items) {
+        const h = tpl.huecos[it.hole!];
+        expect(h && fitsHole(FOOD_BY_ID[it.foodId], h, SLOT_MOMENT[m.slot]), `${tpl.id}: ${it.foodId}`).toBe(true);
+      }
+      // una sola proteína principal de carne/pescado por plato
+      const animal = m.items.filter((i) => ['carnes', 'pescados'].includes(FOOD_BY_ID[i.foodId].group) && !FOOD_BY_ID[i.foodId].tags.includes('embutido'));
+      expect(animal.length, `${tpl.id}: ${m.items.map((i) => i.foodId)}`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('al cambiar un alimento no arrastra el tope del anterior', () => {
+    const it = swapItem(jordi(), { foodId: 'pan_trigo', grams: 60, role: 'c', extra: true, maxG: 60 }, 'arroz_blanco');
+    expect(it.maxG).toBeUndefined();
+  });
+});
+
+describe('dieta básica', () => {
+  const basic = (): Profile => ({ ...jordi(), simpleDiet: true });
+
+  it('cada toma lleva el mismo hidrato base toda la semana y varían las proteínas', () => {
+    for (let run = 0; run < 10; run++) {
+      const days = Object.values(ensureWeek(basic(), {}).plans);
+      for (const slot of ['desayuno', 'comida', 'merienda', 'cena'] as const) {
+        const carbs = new Set(days.map((d) => mainCarb(d.meals.find((m) => m.slot === slot)!)));
+        expect(carbs.size, `${slot}: ${[...carbs]}`).toBe(1);
+      }
+      const proteins = new Set(
+        days.flatMap((d) => d.meals.filter((m) => m.slot === 'comida' || m.slot === 'cena')).flatMap((m) => m.items.filter((i) => i.role === 'p').map((i) => i.foodId)),
+      );
+      expect(proteins.size).toBeGreaterThanOrEqual(4);
+      for (const d of days) {
+        const t = sumItems(d.meals.flatMap((m) => m.items));
+        expect(Math.abs(t.kcal - d.target.kcal) / d.target.kcal).toBeLessThan(0.1);
+      }
+    }
+  });
+
+  it('respeta el hidrato de los días que se conservan', () => {
+    const { plans } = ensureWeek(basic(), {});
+    const first = Object.keys(plans).sort()[0];
+    plans[first] = { ...plans[first], edited: true };
+    const comida = mainCarb(plans[first].meals.find((m) => m.slot === 'comida')!);
+    const { plans: again } = ensureWeek(basic(), plans, { regenerateGenerated: true });
+    for (const d of Object.values(again)) expect(mainCarb(d.meals.find((m) => m.slot === 'comida')!)).toBe(comida);
+  });
+
+  it('«Otra opción» mantiene el hidrato y cambia el resto', () => {
+    const p = basic();
+    const day = generateDay(p, new Date());
+    const i = day.meals.findIndex((m) => m.slot === 'comida');
+    const carb = mainCarb(day.meals[i]);
+    for (let k = 0; k < 10; k++) expect(mainCarb(regenerateMeal(p, day, i).meals[i])).toBe(carb);
+  });
+
+  it('sin la opción, los hidratos de la comida varían', () => {
+    const carbs = new Set(Object.values(ensureWeek(jordi(), {}).plans).map((d) => mainCarb(d.meals.find((m) => m.slot === 'comida')!)));
+    expect(carbs.size).toBeGreaterThan(1);
   });
 });
