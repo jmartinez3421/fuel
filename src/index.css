@@ -1297,3 +1297,22 @@ input:focus {
   font-weight: 650;
   box-shadow: var(--shadow);
 }
+
+/* ---------- Lista de la compra ---------- */
+.shop-row {
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+}
+.shop-name {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+}
+.shop-name small {
+  font-size: var(--fs-sm);
+  color: var(--text-3);
+}
+.shop-hint {
+  margin-top: var(--s-4);
+}

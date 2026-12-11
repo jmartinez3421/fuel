@@ -397,7 +397,15 @@ function ItemSheet({
             <span className="num">{Math.round(m.kcal)}</span> kcal
             <MacroPills p={m.p} c={m.c} f={m.f} />
           </div>
+          {f.shop ? (
+            <p className="hint">
+              Mercadona: {f.shop.product} · {f.shop.format}
+            </p>
+          ) : (
+            <p className="hint">No se vende en Mercadona</p>
+          )}
           {f.note && <p className="hint">{f.note}</p>}
+          {f.estimated && <p className="hint">Valores estimados: este producto no tiene etiqueta nutricional en la web de Mercadona.</p>}
           {alts.length > 0 && (
             <>
               <h3 className="section-label">Cambiar por</h3>
@@ -418,7 +426,10 @@ function ItemSheet({
 
 function AddSheet({ open, profile, onAdd, onClose }: { open: boolean; profile: Profile; onAdd: (f: Food) => void; onClose: () => void }) {
   const [q, setQ] = useState('');
-  const foods = addableFoods(profile).filter((f) => f.name.toLowerCase().includes(q.trim().toLowerCase()));
+  const needle = q.trim().toLowerCase();
+  const foods = addableFoods(profile).filter(
+    (f) => f.name.toLowerCase().includes(needle) || (f.shop?.product.toLowerCase().includes(needle) ?? false),
+  );
   return (
     <BottomSheet open={open} onClose={onClose} title="Añadir alimento" tall>
       <input className="search" placeholder="Buscar alimento" value={q} onChange={(e) => setQ(e.target.value)} enterKeyHint="search" />

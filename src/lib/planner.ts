@@ -345,6 +345,28 @@ function balanceDay(p: Profile, meals: Meal[], target: Macros): Meal[] {
       }
     }
   }
+  // Si las grasas de alimentos fijos (salmón, quesos…) desvían las kcal, se corrige con hidratos y grasas ajustables.
+  for (const role of ['c', 'f'] as const) {
+    const diff = target.kcal - sumItems(out.flatMap((m) => m.items)).kcal;
+    if (Math.abs(diff) < target.kcal * 0.05) break;
+    const adjustable = out.flatMap((m) =>
+      m.items
+        .filter((i) => i.role === role)
+        .filter((i) => {
+          const f = FOOD_BY_ID[i.foodId];
+          return diff > 0 ? i.grams < maxGrams(f, p) : i.grams > f.min;
+        })
+        .map((i) => ({ i, w: isMainSlot(m.slot) ? 2 : 1 })),
+    );
+    const wsum = adjustable.reduce((a, x) => a + x.w, 0);
+    // solo se corrige lo que pasa del 4 %, para no desbalancear los macros
+    const fix = diff - Math.sign(diff) * target.kcal * 0.04;
+    for (const { i, w } of adjustable) {
+      const f = FOOD_BY_ID[i.foodId];
+      if (f.kcal <= 0) continue;
+      i.grams = roundGrams(f, i.grams + (fix * w) / wsum / (f.kcal / 100), maxGrams(f, p));
+    }
+  }
   return out;
 }
 

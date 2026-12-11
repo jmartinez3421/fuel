@@ -2,8 +2,8 @@ import raw from './alimentos.json';
 import type { Food, FoodRole, Level, Moment } from '../types';
 
 /**
- * Base de alimentos de la especificación nutricional (nutricion/alimentos.json).
- * Valores aproximados por 100 g en crudo, a contrastar con BEDCA.
+ * Base de alimentos de la especificación nutricional, adaptada al catálogo de Mercadona.
+ * Valores por 100 g en crudo; `estimated` marca los que no se han contrastado con la etiqueta.
  */
 interface RawFood {
   id: string;
@@ -21,6 +21,8 @@ interface RawFood {
   momentos: string[];
   unidad?: { nombre: string; g: number };
   nota?: string;
+  mercadona?: { producto: string; formato: string; envase_g: number | null; seccion: string } | null;
+  valores?: 'estimado' | 'etiqueta';
 }
 
 function normalize(r: RawFood): Food {
@@ -53,6 +55,10 @@ function normalize(r: RawFood): Food {
     moments: r.momentos as Moment[],
     unit: r.unidad ? { name: r.unidad.nombre, g: r.unidad.g } : null,
     note: r.nota ?? null,
+    shop: r.mercadona
+      ? { product: r.mercadona.producto, format: r.mercadona.formato, packG: r.mercadona.envase_g, section: r.mercadona.seccion }
+      : null,
+    estimated: r.valores !== 'etiqueta',
     min,
     max: Math.max(min, max),
   };
@@ -82,3 +88,24 @@ export const GROUP_LABEL: Record<string, string> = {
 };
 
 export const GROUP_ORDER = Object.keys(GROUP_LABEL);
+
+/** Secciones de Mercadona en el orden de un recorrido típico por la tienda. */
+export const SHOP_SECTIONS = [
+  'Fruta y verdura',
+  'Panadería y pastelería',
+  'Carne',
+  'Marisco y pescado',
+  'Charcutería y quesos',
+  'Huevos, leche y mantequilla',
+  'Postres y yogures',
+  'Pizzas y platos preparados',
+  'Cereales y galletas',
+  'Arroz, legumbres y pasta',
+  'Conservas, caldos y cremas',
+  'Aceite, especias y salsas',
+  'Aperitivos',
+  'Azúcar, caramelos y chocolate',
+  'Zumos',
+  'Congelados',
+];
+export const OTHER_SHOPS = 'Otras tiendas';
