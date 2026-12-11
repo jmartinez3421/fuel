@@ -48,6 +48,8 @@ export interface Profile {
   allergies: Allergen[];
   dietStyle: DietStyle;
   foodPrefs: Record<string, FoodPref>;
+  /** Dieta básica: mismo hidrato base en cada toma todos los días; varían proteínas y grasas. */
+  simpleDiet?: boolean;
   /** Ajuste acumulado de kcal/día que proponen las revisiones semanales. */
   kcalAdjust: number;
   createdAt: string;
@@ -115,6 +117,10 @@ export interface PlanItem {
   role: Role;
   /** índice del hueco de la plantilla (para ofrecer alternativas del mismo hueco) */
   hole?: number;
+  /** acompañamiento añadido para llegar al objetivo (pan, fruta…) */
+  extra?: boolean;
+  /** tope propio en este plato (p. ej. el arroz de un guiso o el pan de acompañamiento) */
+  maxG?: number;
 }
 
 export interface Macros {

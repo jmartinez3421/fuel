@@ -1,5 +1,6 @@
 import raw from './alimentos.json';
 import type { Food, FoodRole, Level, Moment } from '../types';
+import { MEAL_MAX_BY_GROUP, MEAL_MAX_BY_ID } from '../lib/nutritionConfig';
 
 /**
  * Base de alimentos de la especificación nutricional, adaptada al catálogo de Mercadona.
@@ -28,11 +29,8 @@ interface RawFood {
 function normalize(r: RawFood): Food {
   const typical = r.racion_tipica_g;
   const maxServing = r.racion_max_g ?? null;
-  // rango que puede usar el generador alrededor de la ración típica
-  const span = r.rol === 'carbohidrato' ? 2.8 : r.rol === 'proteina' ? 2.2 : r.rol === 'grasa' ? 3 : 1.5;
-  let max = Math.round(typical * span);
-  if (r.rol === 'lacteo') max = Math.round(typical * 2);
-  if (r.grupo === 'tuberculos' || (r.rol === 'carbohidrato' && r.momentos.includes('desayuno'))) max = Math.round(typical * 2);
+  // tope realista por comida (ver nutritionConfig)
+  const max = MEAL_MAX_BY_ID[r.id] ?? MEAL_MAX_BY_GROUP[r.grupo] ?? Math.round(typical * 2);
   const min = r.unidad ? r.unidad.g : Math.max(5, Math.round((typical * 0.4) / 5) * 5);
   return {
     id: r.id,

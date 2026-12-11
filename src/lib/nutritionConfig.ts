@@ -68,3 +68,77 @@ export const CHECKIN = {
   maxAbsAdjust: 600, // PROVISIONAL: tope del ajuste acumulado
   recalcBmrIfWeightChangeKg: 2,
 };
+
+/**
+ * Ración máxima realista por comida (g, en crudo). Antes el tope era un
+ * múltiplo de la ración típica (hasta 224 g de arroz o 30 g de aceite en un
+ * plato). Si con estos topes no se llega al objetivo, el generador añade un
+ * acompañamiento (pan, fruta…) o elige alimentos más calóricos.
+ */
+export const MEAL_MAX_BY_GROUP: Record<string, number> = {
+  carnes: 200,
+  pescados: 220,
+  huevos: 200,
+  proteina_vegetal: 200,
+  legumbres: 300,
+  cereales: 120,
+  tuberculos: 350,
+  verduras: 250,
+  frutas: 250,
+  frutos_secos: 30,
+  grasas: 15,
+  lacteos: 250,
+  bebidas_vegetales: 300,
+  dulces: 30,
+  endulzantes: 20,
+  bebidas: 250,
+  suplementos: 40,
+};
+
+export const MEAL_MAX_BY_ID: Record<string, number> = {
+  avena: 90,
+  pan_trigo: 120,
+  pan_masa_madre_espelta: 120,
+  tortitas_arroz: 40,
+  tortitas_maiz: 48,
+  boniato: 350,
+  merluza: 250,
+  bacalao: 250,
+  atun_lata_natural: 160,
+  caballa_aceite: 125,
+  jamon_serrano: 60,
+  pollo_lonchas: 100,
+  pavo_lonchas: 100,
+  tempeh: 150,
+  claras_huevo: 200,
+  leche_sin_lactosa: 300,
+  leche_entera_sin_lactosa: 300,
+  leche_entera: 300,
+  batido_proteina_sin_lactosa: 330,
+  queso_curado: 40,
+  parmesano: 20,
+  mozzarella: 125,
+  queso_lonchas_sin_lactosa: 40,
+  queso_semicurado_sin_lactosa: 40,
+  queso_burgos_sin_lactosa: 125,
+  postre_proteinas: 120,
+  aguacate: 100,
+  crema_cacahuete: 30,
+  helado: 150,
+  lechuga: 150,
+  canonigos: 100,
+  cebolla: 80,
+  ajo: 10,
+  platano: 240,
+  kiwi: 160,
+  mandarina: 160,
+  naranja: 300,
+  datiles: 40,
+  azucar: 10,
+};
+
+/** Aceite de cocinar: siempre algo en cada plato cocinado y nunca más de este tope por comida. */
+export const COOKING_OIL = { id: 'aceite_oliva', minG: 5, maxG: 15 };
+
+/** Por encima de estas kcal por comida, las raciones máximas crecen en proporción (hasta ×1,3). */
+export const BIG_MEAL = { kcal: 1000, maxScale: 1.3 };

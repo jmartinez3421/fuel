@@ -72,8 +72,13 @@ export function allowedFoods(p: Profile): Food[] {
   return FOODS.filter((f) => checkFood(f, p).ok);
 }
 
-/** Máximo en gramos que el generador puede poner de este alimento en una comida. */
-export function maxGrams(food: Food, p: Profile): number {
+/**
+ * Máximo en gramos que el generador puede poner de este alimento en una comida.
+ * `scale` agranda la ración realista en comidas muy grandes (nunca los límites
+ * por intolerancia).
+ */
+export function maxGrams(food: Food, p: Profile, scale = 1): number {
   const v = checkFood(food, p, true);
-  return Math.min(food.max, v.maxPerMeal ?? Infinity);
+  const max = scale > 1 ? Math.round((food.max * scale) / 5) * 5 : food.max;
+  return Math.min(max, v.maxPerMeal ?? Infinity);
 }
