@@ -134,7 +134,7 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay }: Props
             {date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}
           </h1>
           <div className="tags">
-            <span className={`tag ${day.training ? 'accent' : ''}`}>{day.training ? 'Día de entreno' : 'Descanso'}</span>
+            <span className={`tag ${day.training ? 'accent' : ''}`}>{(day.sessions ?? (day.training ? 1 : 0)) >= 2 ? 'Doble sesión' : day.training ? 'Día de entreno' : 'Descanso'}</span>
             <button
               className={`tag pressable ${day.edited ? 'locked' : ''}`}
               onClick={() => {
@@ -257,7 +257,10 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay }: Props
               >
                 <small>{WEEKDAYS_SHORT[weekdayIndex(d)]}</small>
                 <b className="num">{d.getDate()}</b>
-                <i className={`dot ${plans[iso]?.training ? 'on' : ''}`} />
+                <span className="dots">
+                  <i className={`dot ${plans[iso]?.training ? 'on' : ''}`} />
+                  {(plans[iso]?.sessions ?? 0) >= 2 && <i className="dot on" />}
+                </span>
               </button>
             );
           })}
@@ -328,7 +331,7 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay }: Props
           </div>
         </div>
         <p className="hint">
-          {day.training ? 'Día de entreno: más hidratos antes y después de entrenar.' : 'Día de descanso: algo menos de hidratos.'} Marca
+          {day.training ? 'Día de entreno: más hidratos antes y después de cada sesión.' : 'Día de descanso: algo menos de hidratos.'} Marca
           cada comida con ✓ al hacerla para ver tu progreso.
         </p>
       </BottomSheet>

@@ -566,6 +566,11 @@ button.tag::after {
 .day-chip b {
   font-size: var(--fs-md);
 }
+.day-chip .dots {
+  display: flex;
+  gap: 2px;
+  min-height: 4px;
+}
 .day-chip .dot {
   width: 4px;
   height: 4px;
@@ -1239,4 +1244,51 @@ input:focus {
     animation-duration: 1ms !important;
     transition-duration: 1ms !important;
   }
+}
+
+/* ---------- Sesiones de entreno ---------- */
+.weekdays .day-chip small {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.session-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.session-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.session-day {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: 600;
+}
+.small-tag {
+  min-height: 24px;
+  font-size: var(--fs-xs);
+}
+.seg {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s-1);
+  padding: var(--s-1);
+  border-radius: var(--r-control);
+  background: var(--surface-2);
+}
+.seg-item {
+  min-height: var(--tap);
+  border-radius: var(--r-inner);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-2);
+}
+.seg-item.selected {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 650;
+  box-shadow: var(--shadow);
 }

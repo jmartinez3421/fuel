@@ -6,9 +6,12 @@ import type { Goal, MealSlot, Pace, WorkType } from '../types';
  * como PROVISIONAL son decisiones prácticas pendientes de validar.
  */
 
-/** Factor de actividad según tipo de trabajo y nº de entrenos/semana. */
-export function activityFactor(work: WorkType, trainingDays: number): number {
-  const n = trainingDays;
+/**
+ * Factor de actividad según tipo de trabajo y nº de sesiones/semana
+ * (las sesiones dobles cuentan dos veces: spec, "dos sesiones al día").
+ */
+export function activityFactor(work: WorkType, sessionsPerWeek: number): number {
+  const n = sessionsPerWeek;
   if (work === 'sentado') return n <= 1 ? 1.2 : n <= 3 ? 1.375 : n <= 5 ? 1.55 : 1.725;
   if (work === 'de_pie') return n <= 1 ? 1.375 : n <= 3 ? 1.55 : 1.725;
   return n <= 2 ? 1.55 : n <= 5 ? 1.725 : 1.9;
@@ -39,8 +42,8 @@ export const FAT_MIN_G_PER_KG = 0.6;
 export const KCAL_FLOOR = { hombre: 1500, mujer: 1200 };
 
 /**
- * PROVISIONAL: reparto de carbohidratos entre días de entreno y descanso
- * manteniendo el total semanal (la spec lo plantea como opción avanzada).
+ * PROVISIONAL: cada sesión de entreno suma este % de los hidratos medios a su
+ * día; los días con menos sesiones lo compensan para mantener el total semanal.
  */
 export const TRAINING_DAY_CARB_BOOST = 0.15;
 

@@ -4,6 +4,8 @@ import type { DayPlan, Food, Macros, Meal, MealSlot, Moment, PlanItem, Profile, 
 import { allowedFoods, maxGrams } from './foodFilter';
 import { LACTOSE_MAX_PER_MEAL, SLOTS_BY_COUNT, TRAINING_DAY_CARB_BOOST } from './nutritionConfig';
 import { dayTargets, ZERO } from './nutrition';
+import { sessionsOn } from './training';
+import type { TrainingTime } from '../types';
 import { lactoseGrade } from './tolerance';
 import { addDays, toISO, weekdayIndex } from './dates';
 
@@ -179,12 +181,12 @@ export function slotsForDay(p: Profile, date: Date): Array<[MealSlot, number]> {
   return SLOTS_BY_COUNT[n];
 }
 
-export function isTrainingDay(p: Profile, date: Date): boolean {
-  return p.trainingDays.includes(weekdayIndex(date));
+export function sessionsForDay(p: Profile, date: Date) {
+  return sessionsOn(p, weekdayIndex(date));
 }
 
 /** Objetivo por comida: kcal por %, proteína a partes iguales, hidratos cargados alrededor del entreno. */
-export function splitTargets(p: Profile, day: Macros, slots: Array<[MealSlot, number]>, training: boolean): Macros[] {
+export function splitTargets(day: Macros, slots: Array<[MealSlot, number]>, sessions: TrainingTime[]): Macros[] {
   const n = slots.length;
   // proteína: igual, comidas pequeñas (≤10 %) máx. 20 g y el resto lo compensa
   const prot = slots.map(() => day.p / n);
@@ -203,15 +205,16 @@ export function splitTargets(p: Profile, day: Macros, slots: Array<[MealSlot, nu
 
   const carbW = slots.map(([, w]) => w);
   const fatW = slots.map(([, w]) => w);
-  if (training) {
-    const h = TRAIN_HOUR[p.trainingTime];
+  // Antes y después de cada sesión: más hidratos; la comida previa, menos grasa
+  for (const time of sessions) {
+    const h = TRAIN_HOUR[time];
     const pre = slots.map(([s]) => SLOT_HOUR[s]).reduce((best, hr, i) => (hr <= h - 0.5 && hr >= h - 4 ? i : best), -1);
     const post = slots.findIndex(([s]) => SLOT_HOUR[s] >= h + 0.5);
     const bump = TRAINING_DAY_CARB_BOOST / 2 / 1.5; // ~5 % de los hidratos del día a cada una
-    const totalW = carbW.reduce((a, b) => a + b, 0);
+    const totalW = slots.reduce((a, [, w]) => a + w, 0);
     for (const i of [pre, post]) if (i >= 0) carbW[i] += bump * totalW;
     if (pre >= 0) {
-      const moved = fatW[pre] * 0.4; // comida previa con menos grasa
+      const moved = fatW[pre] * 0.4;
       fatW[pre] -= moved;
       const others = fatW.length - 1 || 1;
       fatW.forEach((_, i) => i !== pre && (fatW[i] += moved / others));
@@ -350,13 +353,14 @@ function makeCtx(p: Profile, weekly: Usage, usedToday = new Set<string>()): Ctx 
 }
 
 export function generateDay(p: Profile, date: Date, weekly: Usage = {}): DayPlan {
-  const training = isTrainingDay(p, date);
-  const target = dayTargets(p, training);
+  const sessions = sessionsForDay(p, date);
+  const training = sessions.length > 0;
+  const target = dayTargets(p, sessions.length);
   const slots = slotsForDay(p, date);
-  const targets = splitTargets(p, target, slots, training);
+  const targets = splitTargets(target, slots, sessions);
   const ctx = makeCtx(p, weekly);
   const meals = balanceDay(p, slots.map(([s], i) => buildMeal(s, targets[i], ctx)), target);
-  return { date: toISO(date), training, target, meals, edited: false, generatedAt: new Date().toISOString() };
+  return { date: toISO(date), training, sessions: sessions.length, target, meals, edited: false, generatedAt: new Date().toISOString() };
 }
 
 /** Rehace una sola toma manteniendo su objetivo (la marca como editada). */

@@ -17,7 +17,9 @@ import { computeTargets, tdee } from '../lib/nutrition';
 import { WEEKLY_RATE_PCT } from '../lib/nutritionConfig';
 import { lactoseGrade } from '../lib/tolerance';
 import { MacroPills } from './ui/MacroBar';
-import type { Allergen, Food, FoodPref, Macros, Profile, TrainingType, WeekdayIndex } from '../types';
+import type { Allergen, Food, FoodPref, Macros, Profile, TrainingTime, TrainingType } from '../types';
+import { sessionsOn, TIME_ORDER, trainingDays, weeklySessions } from '../lib/training';
+import { tap } from '../lib/haptics';
 
 export interface StepProps {
   value: Profile;
@@ -136,50 +138,83 @@ export function GoalStep({ value: p, onChange }: StepProps) {
 
 /* 3. Actividad */
 export function ActivityStep({ value: p, onChange }: StepProps) {
-  const toggleDay = (d: WeekdayIndex) =>
-    onChange({
-      ...p,
-      trainingDays: (p.trainingDays.includes(d) ? p.trainingDays.filter((x) => x !== d) : [...p.trainingDays, d]).sort() as WeekdayIndex[],
-    });
+  const setDay = (d: number, times: TrainingTime[]) => {
+    const sessions = p.sessions.map((x) => x.slice());
+    sessions[d] = TIME_ORDER.filter((t) => times.includes(t));
+    onChange({ ...p, sessions });
+  };
+  const lastTimes = p.sessions.find((s) => s.length) ?? (['tarde'] as TrainingTime[]);
+  const toggleDay = (d: number) => {
+    tap();
+    setDay(d, sessionsOn(p, d).length ? [] : [lastTimes[0]]);
+  };
+  const toggleTime = (d: number, t: TrainingTime) => {
+    tap();
+    const cur = sessionsOn(p, d);
+    if (cur.includes(t)) setDay(d, cur.filter((x) => x !== t));
+    else setDay(d, (cur.length >= 2 ? cur.slice(1) : cur).concat(t));
+  };
   const toggleType = (t: TrainingType) =>
     onChange({
       ...p,
       trainingTypes: p.trainingTypes.includes(t) ? p.trainingTypes.filter((x) => x !== t) : [...p.trainingTypes, t],
     });
+  const days = trainingDays(p);
   return (
     <>
       <h2>Actividad</h2>
       <Question title="¿Cómo es tu trabajo o tu día a día?">
         <Options options={WORK_LABEL} value={p.workType} onChange={(workType) => onChange({ ...p, workType })} />
       </Question>
-      <Question title="¿Qué días entrenas?" hint="Esos días tendrás más hidratos, sobre todo antes y después de entrenar.">
+      <Question title="¿Qué días entrenas?" hint="Esos días tendrás más hidratos, sobre todo antes y después de cada sesión.">
         <div className="weekdays">
           {WEEKDAYS_SHORT.map((d, i) => (
             <button
               key={d}
-              className={`day-chip pressable ${p.trainingDays.includes(i as WeekdayIndex) ? 'selected' : ''}`}
-              onClick={() => toggleDay(i as WeekdayIndex)}
+              className={`day-chip pressable ${sessionsOn(p, i).length ? 'selected' : ''}`}
+              onClick={() => toggleDay(i)}
             >
               {d}
+              {sessionsOn(p, i).length === 2 && <small>×2</small>}
             </button>
           ))}
         </div>
       </Question>
-      {p.trainingDays.length > 0 && (
-        <>
-          <Question title="¿Qué tipo de entrenamiento haces?" hint="Puedes marcar varios.">
-            <div className="options row">
-              {(Object.keys(TRAINING_LABEL) as TrainingType[]).map((t) => (
-                <button key={t} className={`option pressable ${p.trainingTypes.includes(t) ? 'selected' : ''}`} onClick={() => toggleType(t)}>
-                  {TRAINING_LABEL[t]}
-                </button>
-              ))}
-            </div>
-          </Question>
-          <Question title="¿A qué hora sueles entrenar?">
-            <Options row options={TRAINING_TIME_LABEL} value={p.trainingTime} onChange={(trainingTime) => onChange({ ...p, trainingTime })} />
-          </Question>
-        </>
+      {days.length > 0 && (
+        <Question title="¿A qué hora entrenas cada día?" hint="Marca dos horas si ese día haces doble sesión.">
+          <div className="session-list">
+            {days.map((d) => (
+              <div key={d} className="session-row">
+                <span className="session-day">
+                  {WEEKDAYS[d]}
+                  {sessionsOn(p, d).length === 2 && <span className="tag accent small-tag">Doble</span>}
+                </span>
+                <div className="seg">
+                  {TIME_ORDER.map((t) => (
+                    <button
+                      key={t}
+                      className={`seg-item pressable ${sessionsOn(p, d).includes(t) ? 'selected' : ''}`}
+                      onClick={() => toggleTime(d, t)}
+                    >
+                      {TRAINING_TIME_LABEL[t]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </Question>
+      )}
+      {days.length > 0 && (
+        <Question title="¿Qué tipo de entrenamiento haces?" hint="Puedes marcar varios.">
+          <div className="options row">
+            {(Object.keys(TRAINING_LABEL) as TrainingType[]).map((t) => (
+              <button key={t} className={`option pressable ${p.trainingTypes.includes(t) ? 'selected' : ''}`} onClick={() => toggleType(t)}>
+                {TRAINING_LABEL[t]}
+              </button>
+            ))}
+          </div>
+        </Question>
       )}
       <Question title="¿Tomas proteína en polvo?" hint="Si es así, la usaremos a veces para cuadrar la proteína.">
         <Options
@@ -382,16 +417,14 @@ export function SummaryStep({ value: p, onChange }: StepProps) {
         <h3>Media diaria</h3>
         <MacroLine m={t.avg} />
       </div>
-      {p.trainingDays.length > 0 && p.trainingDays.length < 7 && (
+      {weeklySessions(p) > 0 && (
         <div className="summary-grid">
-          <div className="card">
-            <h4>Día de entreno</h4>
-            <MacroLine m={t.training} />
-          </div>
-          <div className="card">
-            <h4>Día de descanso</h4>
-            <MacroLine m={t.rest} />
-          </div>
+          {[...new Set(p.sessions.map((x) => x.length))].sort().map((n) => (
+            <div className="card" key={n}>
+              <h4>{n === 0 ? 'Día de descanso' : n === 1 ? 'Día de entreno' : 'Día de doble sesión'}</h4>
+              <MacroLine m={t.forSessions(n)} />
+            </div>
+          ))}
         </div>
       )}
       {t.warnings.map((w) => (
@@ -442,7 +475,7 @@ export function validStep(id: string, p: Profile): string | null {
     if (!(p.weightKg >= 35 && p.weightKg <= 250)) return 'Indica tu peso en kg.';
     if (p.bodyFatPct !== null && !(p.bodyFatPct >= 3 && p.bodyFatPct <= 60)) return 'El % de grasa debe estar entre 3 y 60.';
   }
-  if (id === 'activity' && p.trainingDays.length > 0 && p.trainingTypes.length === 0) return 'Elige al menos un tipo de entrenamiento.';
+  if (id === 'activity' && weeklySessions(p) > 0 && p.trainingTypes.length === 0) return 'Elige al menos un tipo de entrenamiento.';
   return null;
 }
 
@@ -458,9 +491,8 @@ export function defaultProfile(): Profile {
     goal: 'mantener',
     pace: 'normal',
     workType: 'sentado',
-    trainingDays: [],
+    sessions: [[], [], [], [], [], [], []],
     trainingTypes: ['fuerza'],
-    trainingTime: 'tarde',
     proteinPowder: false,
     mealsPerDay: [4, 4, 4, 4, 4, 4, 4],
     hasLactoseIntolerance: false,

@@ -45,7 +45,7 @@ export function WeekView({ plans, onOpen }: { plans: Record<string, DayPlan>; on
                   )}
                 </span>
                 <span className="meal-sub">
-                  {d.meals.length} comidas · {d.training ? 'entreno' : 'descanso'}
+                  {d.meals.length} comidas · {(d.sessions ?? 0) >= 2 ? 'doble sesión' : d.training ? 'entreno' : 'descanso'}
                 </span>
               </div>
               <div className="week-kcal">

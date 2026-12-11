@@ -1,4 +1,5 @@
 import type { Macros, Profile } from '../types';
+import { trainingDays, weeklySessions } from './training';
 import {
   activityFactor,
   FAT_MIN_G_PER_KG,
@@ -23,13 +24,13 @@ export function bmr(p: Profile): number {
 }
 
 export function tdee(p: Profile): number {
-  return bmr(p) * activityFactor(p.workType, p.trainingDays.length);
+  return bmr(p) * activityFactor(p.workType, weeklySessions(p));
 }
 
 export interface DailyTargets {
   avg: Macros;
-  training: Macros;
-  rest: Macros;
+  /** objetivo para un día con n sesiones */
+  forSessions: (n: number) => Macros;
   warnings: string[];
 }
 
@@ -59,23 +60,23 @@ export function computeTargets(p: Profile): DailyTargets {
 
   const fat = Math.round(Math.max((kcal * FAT_PCT) / 9, FAT_MIN_G_PER_KG * p.weightKg));
   const carbs = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4));
-  if (carbs < 3 * p.weightKg && p.trainingDays.length >= 4)
+  if (carbs < 3 * p.weightKg && weeklySessions(p) >= 4)
     warnings.push('Con 4 o más entrenos por semana, menos de 3 g/kg de hidratos puede limitar tu rendimiento.');
 
   const avg: Macros = { kcal, p: protein, c: carbs, f: fat };
-  const nT = p.trainingDays.length;
-  if (nT === 0 || nT === 7) return { avg, training: avg, rest: avg, warnings };
-
+  // Hidratos por sesión: c_día = media + boost × (sesiones del día − media semanal de sesiones)
+  const meanSessions = weeklySessions(p) / 7;
   const boost = carbs * TRAINING_DAY_CARB_BOOST;
-  const cut = (boost * nT) / (7 - nT);
-  const training = { ...avg, c: Math.round(carbs + boost), kcal: Math.round(kcal + boost * 4) };
-  const rest = { ...avg, c: Math.round(carbs - cut), kcal: Math.round(kcal - cut * 4) };
-  return { avg, training, rest, warnings };
+  const forSessions = (n: number): Macros => {
+    const delta = boost * (n - meanSessions);
+    return { ...avg, c: Math.round(carbs + delta), kcal: Math.round(kcal + delta * 4) };
+  };
+  void trainingDays;
+  return { avg, forSessions, warnings };
 }
 
-export function dayTargets(p: Profile, training: boolean): Macros {
-  const t = computeTargets(p);
-  return training ? t.training : t.rest;
+export function dayTargets(p: Profile, sessions: number): Macros {
+  return computeTargets(p).forSessions(sessions);
 }
 
 export const ZERO: Macros = { kcal: 0, p: 0, c: 0, f: 0 };

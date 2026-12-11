@@ -13,7 +13,7 @@ const jordi = (): Profile => ({
   heightCm: 180,
   weightKg: 80,
   goal: 'mantener',
-  trainingDays: [0, 1, 3, 4],
+  sessions: [['tarde'], ['tarde'], [], ['tarde'], ['tarde'], [], []],
   workType: 'sentado',
   hasLactoseIntolerance: true,
   hasFructoseIntolerance: true,
@@ -89,5 +89,22 @@ describe('perfiles variados', () => {
           expect(Math.abs(t.kcal - d.target.kcal) / d.target.kcal, `${dietStyle} ${n}`).toBeLessThan(n === 2 ? 0.22 : 0.12);
         }
       }
+  });
+});
+
+describe('doble sesión', () => {
+  it('cuenta las sesiones en el gasto y da más hidratos al día doble sin cambiar el total semanal', () => {
+    const base = jordi();
+    const doble: Profile = { ...base, sessions: [['manana', 'tarde'], [], ['manana', 'tarde'], [], ['tarde'], [], []] };
+    const t = computeTargets(doble);
+    const c2 = t.forSessions(2).c, c1 = t.forSessions(1).c, c0 = t.forSessions(0).c;
+    expect(c2).toBeGreaterThan(c1);
+    expect(c1).toBeGreaterThan(c0);
+    const week = 2 * c2 + c1 + 4 * c0;
+    expect(Math.abs(week - 7 * t.avg.c)).toBeLessThan(5);
+    const { plans } = ensureWeek(doble, {});
+    const lunes = Object.values(plans).find((d) => d.sessions === 2);
+    expect(lunes).toBeTruthy();
+    expect(lunes!.target.c).toBe(c2);
   });
 });

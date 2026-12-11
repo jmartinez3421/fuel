@@ -1,5 +1,6 @@
 import { Preferences } from '@capacitor/preferences';
 import type { CheckIn, DayPlan, Profile } from '../types';
+import { migrateProfile } from './training';
 
 /**
  * Todo se guarda en el dispositivo. En el móvil usa el almacenamiento nativo
@@ -22,7 +23,10 @@ async function setJSON(key: string, value: unknown) {
 }
 
 export const storage = {
-  loadProfile: () => getJSON<Profile | null>(KEYS.profile, null),
+  loadProfile: async () => {
+    const p = await getJSON<Profile | null>(KEYS.profile, null);
+    return p ? migrateProfile(p) : null;
+  },
   saveProfile: (p: Profile) => setJSON(KEYS.profile, p),
   loadPlans: () => getJSON<Record<string, DayPlan>>(KEYS.plans, {}),
   savePlans: (p: Record<string, DayPlan>) => setJSON(KEYS.plans, p),

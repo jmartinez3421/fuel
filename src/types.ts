@@ -36,9 +36,9 @@ export interface Profile {
   goal: Goal;
   pace: Pace;
   workType: WorkType;
-  trainingDays: WeekdayIndex[];
+  /** sesiones de entreno por día de la semana (0 = lunes); 2 horas = doble sesión */
+  sessions: TrainingTime[][];
   trainingTypes: TrainingType[];
-  trainingTime: TrainingTime;
   proteinPowder: boolean;
   mealsPerDay: number[]; // índice 0 = lunes
   hasLactoseIntolerance: boolean;
@@ -124,6 +124,8 @@ export interface Meal {
 export interface DayPlan {
   date: string; // YYYY-MM-DD
   training: boolean;
+  /** nº de sesiones de entreno ese día */
+  sessions?: number;
   target: Macros;
   meals: Meal[];
   /** generado = se puede rehacer solo; editado = el usuario lo tocó y nunca se rehace solo */
