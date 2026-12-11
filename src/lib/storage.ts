@@ -1,5 +1,5 @@
 import { Preferences } from '@capacitor/preferences';
-import type { CheckIn, DayPlan, Profile } from '../types';
+import type { CheckIn, DayPlan, FrequentItem, Profile, ShopList } from '../types';
 import { migrateProfile } from './training';
 
 /**
@@ -7,6 +7,8 @@ import { migrateProfile } from './training';
  * de Capacitor; en el navegador cae a localStorage automáticamente.
  */
 const KEYS = { profile: 'dietapp.profile', plans: 'dietapp.plans', checkins: 'dietapp.checkins' };
+/** Las listas de la compra no se borran al reiniciar el perfil. */
+const SHOP_KEYS = { lists: 'fuel.shop.lists', frequent: 'fuel.shop.frequent' };
 
 async function getJSON<T>(key: string, fallback: T): Promise<T> {
   const { value } = await Preferences.get({ key });
@@ -32,6 +34,10 @@ export const storage = {
   savePlans: (p: Record<string, DayPlan>) => setJSON(KEYS.plans, p),
   loadCheckins: () => getJSON<CheckIn[]>(KEYS.checkins, []),
   saveCheckins: (c: CheckIn[]) => setJSON(KEYS.checkins, c),
+  loadLists: () => getJSON<ShopList[]>(SHOP_KEYS.lists, []),
+  saveLists: (l: ShopList[]) => setJSON(SHOP_KEYS.lists, l),
+  loadFrequent: () => getJSON<FrequentItem[]>(SHOP_KEYS.frequent, []),
+  saveFrequent: (f: FrequentItem[]) => setJSON(SHOP_KEYS.frequent, f),
   async clearAll() {
     await Promise.all(Object.values(KEYS).map((key) => Preferences.remove({ key })));
   },

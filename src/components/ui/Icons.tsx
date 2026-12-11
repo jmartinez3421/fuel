@@ -50,3 +50,20 @@ export const IconChevron = () => (
     <path d="M9 6l6 6-6 6" />
   </svg>
 );
+export const IconCart = () => (
+  <svg {...base}>
+    <path d="M3 4h2.2l2.1 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20.5 8H6.1" />
+    <circle cx="10" cy="20" r="1.2" />
+    <circle cx="17" cy="20" r="1.2" />
+  </svg>
+);
+export const IconMinus = () => (
+  <svg {...base}>
+    <path d="M5 12h14" />
+  </svg>
+);
+export const IconBack = () => (
+  <svg {...base}>
+    <path d="M15 6l-6 6 6 6" />
+  </svg>
+);
