@@ -1,7 +1,7 @@
 {
- "version": 2,
+ "version": 3,
  "fecha": "2026-12-11",
- "descripcion": "Base inicial de alimentos para el generador de dietas. Valores por 100 g en crudo salvo indicación; aproximados, a contrastar con BEDCA antes de producción.",
+ "descripcion": "Base de alimentos adaptada al catálogo de Mercadona. Valores por 100 g en crudo salvo indicación. \"valores\": \"estimado\" = valores habituales del alimento, sin contrastar con la etiqueta del producto; \"etiqueta\" = copiado de la etiqueta. \"mercadona\": null = no se vende en Mercadona.",
  "niveles": {
   "apto": "Se puede usar sin límite especial",
   "limitado": "Solo hasta racion_max_g por comida",
@@ -49,7 +49,14 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Filetes de pechuga de pollo",
+    "formato": "Bandeja ~500 g",
+    "envase_g": 500,
+    "seccion": "Carne"
+   },
+   "valores": "estimado"
   },
   {
    "id": "pavo_pechuga",
@@ -82,11 +89,18 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Filetes de pechuga de pavo",
+    "formato": "Bandeja ~400 g",
+    "envase_g": 400,
+    "seccion": "Carne"
+   },
+   "valores": "estimado"
   },
   {
    "id": "ternera_magra",
-   "nombre": "Ternera magra",
+   "nombre": "Filetes de ternera",
    "grupo": "carnes",
    "rol": "proteina",
    "por100g": {
@@ -114,7 +128,14 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Filetes de añojo / ternera",
+    "formato": "Bandeja ~400 g",
+    "envase_g": 400,
+    "seccion": "Carne"
+   },
+   "valores": "estimado"
   },
   {
    "id": "cerdo_lomo",
@@ -147,7 +168,14 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Cinta de lomo de cerdo en filetes",
+    "formato": "Bandeja ~500 g",
+    "envase_g": 500,
+    "seccion": "Carne"
+   },
+   "valores": "estimado"
   },
   {
    "id": "jamon_serrano",
@@ -181,11 +209,18 @@
     "desayuno",
     "snack"
    ],
-   "nota": "Comprobar etiqueta: algunos curados llevan lactosa o dextrosa"
+   "nota": "Comprobar etiqueta: algunos curados llevan lactosa o dextrosa",
+   "mercadona": {
+    "producto": "Jamón serrano en lonchas Hacendado",
+    "formato": "Sobre 100 g",
+    "envase_g": 100,
+    "seccion": "Charcutería y quesos"
+   },
+   "valores": "estimado"
   },
   {
    "id": "salmon",
-   "nombre": "Salmón",
+   "nombre": "Lomos de salmón",
    "grupo": "pescados",
    "rol": "proteina",
    "por100g": {
@@ -216,7 +251,14 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Lomos de salmón",
+    "formato": "Bandeja 2 lomos ~250 g",
+    "envase_g": 250,
+    "seccion": "Marisco y pescado"
+   },
+   "valores": "estimado"
   },
   {
    "id": "merluza",
@@ -251,11 +293,18 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Filetes de merluza sin piel congelados Hacendado",
+    "formato": "Bolsa 600 g",
+    "envase_g": 600,
+    "seccion": "Congelados"
+   },
+   "valores": "estimado"
   },
   {
    "id": "atun_lata_natural",
-   "nombre": "Atún en lata al natural",
+   "nombre": "Atún al natural",
    "grupo": "pescados",
    "rol": "proteina",
    "por100g": {
@@ -289,11 +338,18 @@
     "comida",
     "cena",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Atún claro al natural Hacendado",
+    "formato": "Pack 3 latas (56 g escurrido c/u)",
+    "envase_g": 168,
+    "seccion": "Conservas, caldos y cremas"
+   },
+   "valores": "estimado"
   },
   {
    "id": "gambas",
-   "nombre": "Gambas",
+   "nombre": "Gamba pelada",
    "grupo": "pescados",
    "rol": "proteina",
    "por100g": {
@@ -324,7 +380,14 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Gamba pelada cruda congelada Hacendado",
+    "formato": "Bolsa 300 g",
+    "envase_g": 300,
+    "seccion": "Congelados"
+   },
+   "valores": "estimado"
   },
   {
    "id": "huevo",
@@ -364,7 +427,14 @@
     "comida",
     "cena",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Huevos frescos L",
+    "formato": "Docena",
+    "envase_g": 600,
+    "seccion": "Huevos, leche y mantequilla"
+   },
+   "valores": "estimado"
   },
   {
    "id": "claras_huevo",
@@ -400,7 +470,14 @@
     "comida",
     "cena",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Claras de huevo pasteurizadas Hacendado",
+    "formato": "Pack 2 bricks de 500 g",
+    "envase_g": 1000,
+    "seccion": "Huevos, leche y mantequilla"
+   },
+   "valores": "estimado"
   },
   {
    "id": "tofu_firme",
@@ -433,7 +510,14 @@
     "comida",
     "cena"
    ],
-   "nota": "El tofu firme es bajo en FODMAP; el tofu sedoso no"
+   "nota": "El tofu firme es bajo en FODMAP; el tofu sedoso no",
+   "mercadona": {
+    "producto": "Tofu natural Hacendado",
+    "formato": "Paquete 2 × 200 g",
+    "envase_g": 400,
+    "seccion": "Charcutería y quesos"
+   },
+   "valores": "estimado"
   },
   {
    "id": "tempeh",
@@ -465,7 +549,10 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": null,
+   "valores": "estimado",
+   "nota": "No suele haber en Mercadona: herbolario o supermercado ecológico"
   },
   {
    "id": "whey_aislada",
@@ -502,7 +589,9 @@
     "cena",
     "snack"
    ],
-   "nota": "La whey concentrada tiene más lactosa (no apta); revisar etiqueta"
+   "nota": "Mercadona no vende whey en polvo: tienda de suplementos. La concentrada lleva más lactosa (no apta)",
+   "mercadona": null,
+   "valores": "estimado"
   },
   {
    "id": "lentejas_cocidas",
@@ -537,7 +626,14 @@
     "comida",
     "cena"
    ],
-   "nota": "Ricas en GOS/fructanos; no en fructosa"
+   "nota": "Ricas en GOS/fructanos; no en fructosa. Escúrrelas y acláralas: el líquido del bote concentra los GOS",
+   "mercadona": {
+    "producto": "Lentejas cocidas Hacendado (bote)",
+    "formato": "Bote 400 g (≈ 260 g escurrido)",
+    "envase_g": 260,
+    "seccion": "Arroz, legumbres y pasta"
+   },
+   "valores": "estimado"
   },
   {
    "id": "garbanzos_cocidos",
@@ -572,7 +668,14 @@
     "comida",
     "cena"
    ],
-   "nota": "Ricos en GOS/fructanos; no en fructosa"
+   "nota": "Ricos en GOS/fructanos; no en fructosa. Escúrrelos y acláralos: el líquido del bote concentra los GOS",
+   "mercadona": {
+    "producto": "Garbanzos cocidos Hacendado (bote)",
+    "formato": "Bote 400 g (≈ 260 g escurrido)",
+    "envase_g": 260,
+    "seccion": "Arroz, legumbres y pasta"
+   },
+   "valores": "estimado"
   },
   {
    "id": "leche_sin_lactosa",
@@ -611,7 +714,14 @@
     "desayuno",
     "snack"
    ],
-   "nota": "Sin lactosa no es sin proteína de leche: excluir en alergia a la leche"
+   "nota": "Sin lactosa no es sin proteína de leche: excluir en alergia a la leche",
+   "mercadona": {
+    "producto": "Leche semidesnatada sin lactosa Hacendado",
+    "formato": "Brick 1 L",
+    "envase_g": 1000,
+    "seccion": "Huevos, leche y mantequilla"
+   },
+   "valores": "estimado"
   },
   {
    "id": "yogur_sin_lactosa",
@@ -649,7 +759,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Yogur natural sin lactosa Hacendado",
+    "formato": "Pack 6 × 125 g",
+    "envase_g": 750,
+    "seccion": "Postres y yogures"
+   },
+   "valores": "estimado"
   },
   {
    "id": "yogur_natural",
@@ -688,7 +805,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Yogur natural Hacendado",
+    "formato": "Pack 8 × 125 g",
+    "envase_g": 1000,
+    "seccion": "Postres y yogures"
+   },
+   "valores": "estimado"
   },
   {
    "id": "yogur_griego",
@@ -723,7 +847,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Yogur griego natural Hacendado",
+    "formato": "Pack 6 × 125 g",
+    "envase_g": 750,
+    "seccion": "Postres y yogures"
+   },
+   "valores": "estimado"
   },
   {
    "id": "skyr",
@@ -758,11 +889,18 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Skyr natural Hacendado",
+    "formato": "Tarrina 450 g",
+    "envase_g": 450,
+    "seccion": "Postres y yogures"
+   },
+   "valores": "estimado"
   },
   {
    "id": "kefir",
-   "nombre": "Kéfir",
+   "nombre": "Kéfir natural",
    "grupo": "lacteos",
    "rol": "lacteo",
    "por100g": {
@@ -793,7 +931,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Kéfir natural Hacendado",
+    "formato": "Botella 500 g",
+    "envase_g": 500,
+    "seccion": "Postres y yogures"
+   },
+   "valores": "estimado"
   },
   {
    "id": "leche_entera",
@@ -827,11 +972,18 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Leche entera Hacendado",
+    "formato": "Brick 1 L",
+    "envase_g": 1000,
+    "seccion": "Huevos, leche y mantequilla"
+   },
+   "valores": "estimado"
   },
   {
    "id": "queso_curado",
-   "nombre": "Queso curado (manchego)",
+   "nombre": "Queso curado",
    "grupo": "lacteos",
    "rol": "grasa",
    "por100g": {
@@ -863,11 +1015,19 @@
     "comida",
     "cena",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Queso curado mezcla en cuña Hacendado",
+    "formato": "Cuña ~250 g",
+    "envase_g": 250,
+    "seccion": "Charcutería y quesos"
+   },
+   "valores": "estimado",
+   "nota": "El curado apenas tiene lactosa. Mercadona vende sobre todo curado mezcla (vaca, oveja y cabra)"
   },
   {
    "id": "parmesano",
-   "nombre": "Parmesano",
+   "nombre": "Parmigiano Reggiano",
    "grupo": "lacteos",
    "rol": "grasa",
    "por100g": {
@@ -897,11 +1057,18 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Queso Parmigiano Reggiano Hacendado",
+    "formato": "Cuña ~200 g",
+    "envase_g": 200,
+    "seccion": "Charcutería y quesos"
+   },
+   "valores": "estimado"
   },
   {
    "id": "mozzarella",
-   "nombre": "Mozzarella",
+   "nombre": "Mozzarella fresca",
    "grupo": "lacteos",
    "rol": "grasa",
    "por100g": {
@@ -932,11 +1099,18 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Mozzarella fresca Hacendado",
+    "formato": "Bolsa 125 g",
+    "envase_g": 125,
+    "seccion": "Charcutería y quesos"
+   },
+   "valores": "estimado"
   },
   {
    "id": "queso_fresco",
-   "nombre": "Queso fresco tipo Burgos",
+   "nombre": "Queso fresco de Burgos",
    "grupo": "lacteos",
    "rol": "proteina",
    "por100g": {
@@ -968,11 +1142,18 @@
     "comida",
     "cena",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Queso fresco de Burgos Hacendado",
+    "formato": "Pack 4 × 72 g",
+    "envase_g": 288,
+    "seccion": "Charcutería y quesos"
+   },
+   "valores": "estimado"
   },
   {
    "id": "requeson",
-   "nombre": "Requesón / cottage",
+   "nombre": "Requesón",
    "grupo": "lacteos",
    "rol": "proteina",
    "por100g": {
@@ -1004,7 +1185,14 @@
     "comida",
     "cena",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Requesón Hacendado",
+    "formato": "Tarrina 250 g",
+    "envase_g": 250,
+    "seccion": "Charcutería y quesos"
+   },
+   "valores": "estimado"
   },
   {
    "id": "mantequilla",
@@ -1040,7 +1228,14 @@
     "comida",
     "cena",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Mantequilla Hacendado",
+    "formato": "Pastilla 250 g",
+    "envase_g": 250,
+    "seccion": "Huevos, leche y mantequilla"
+   },
+   "valores": "estimado"
   },
   {
    "id": "bebida_almendra",
@@ -1072,7 +1267,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Bebida de almendras sin azúcares añadidos Hacendado",
+    "formato": "Brick 1 L",
+    "envase_g": 1000,
+    "seccion": "Huevos, leche y mantequilla"
+   },
+   "valores": "estimado"
   },
   {
    "id": "bebida_soja_proteina",
@@ -1105,11 +1307,13 @@
     "desayuno",
     "snack"
    ],
-   "nota": "La hecha con haba entera es rica en GOS"
+   "nota": "La hecha con haba entera es rica en GOS. La bebida de soja de Mercadona se hace con haba entera (rica en GOS): busca una de proteína aislada en otra tienda",
+   "mercadona": null,
+   "valores": "estimado"
   },
   {
    "id": "arroz_blanco",
-   "nombre": "Arroz blanco (crudo)",
+   "nombre": "Arroz redondo",
    "grupo": "cereales",
    "rol": "carbohidrato",
    "por100g": {
@@ -1135,11 +1339,18 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Arroz redondo Hacendado",
+    "formato": "Paquete 1 kg",
+    "envase_g": 1000,
+    "seccion": "Arroz, legumbres y pasta"
+   },
+   "valores": "estimado"
   },
   {
    "id": "arroz_integral",
-   "nombre": "Arroz integral (crudo)",
+   "nombre": "Arroz integral",
    "grupo": "cereales",
    "rol": "carbohidrato",
    "por100g": {
@@ -1165,7 +1376,14 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Arroz integral Hacendado",
+    "formato": "Paquete 1 kg",
+    "envase_g": 1000,
+    "seccion": "Arroz, legumbres y pasta"
+   },
+   "valores": "estimado"
   },
   {
    "id": "avena",
@@ -1196,11 +1414,18 @@
     "desayuno",
     "snack"
    ],
-   "nota": "Baja en FODMAP hasta ~50 g por toma"
+   "nota": "Baja en FODMAP hasta ~50 g por toma",
+   "mercadona": {
+    "producto": "Copos de avena Hacendado",
+    "formato": "Bolsa 500 g",
+    "envase_g": 500,
+    "seccion": "Cereales y galletas"
+   },
+   "valores": "estimado"
   },
   {
    "id": "quinoa",
-   "nombre": "Quinoa (cruda)",
+   "nombre": "Quinoa",
    "grupo": "cereales",
    "rol": "carbohidrato",
    "por100g": {
@@ -1226,11 +1451,18 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Quinoa Hacendado",
+    "formato": "Paquete 500 g",
+    "envase_g": 500,
+    "seccion": "Arroz, legumbres y pasta"
+   },
+   "valores": "estimado"
   },
   {
    "id": "pasta_trigo",
-   "nombre": "Pasta de trigo (cruda)",
+   "nombre": "Macarrones",
    "grupo": "cereales",
    "rol": "carbohidrato",
    "por100g": {
@@ -1261,11 +1493,18 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Macarrones Hacendado",
+    "formato": "Paquete 1 kg",
+    "envase_g": 1000,
+    "seccion": "Arroz, legumbres y pasta"
+   },
+   "valores": "estimado"
   },
   {
    "id": "pasta_sin_gluten",
-   "nombre": "Pasta de arroz o maíz (cruda)",
+   "nombre": "Macarrones sin gluten",
    "grupo": "cereales",
    "rol": "carbohidrato",
    "por100g": {
@@ -1291,11 +1530,18 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Macarrones sin gluten (maíz y arroz) Hacendado",
+    "formato": "Paquete 500 g",
+    "envase_g": 500,
+    "seccion": "Arroz, legumbres y pasta"
+   },
+   "valores": "estimado"
   },
   {
    "id": "pan_trigo",
-   "nombre": "Pan de trigo",
+   "nombre": "Barra de pan",
    "grupo": "cereales",
    "rol": "carbohidrato",
    "por100g": {
@@ -1329,11 +1575,18 @@
     "cena",
     "snack"
    ],
-   "nota": "El pan de molde suele llevar leche o azúcares añadidos"
+   "nota": "Mejor barra de horno que pan de molde (muchos llevan leche o azúcares)",
+   "mercadona": {
+    "producto": "Barra de pan",
+    "formato": "Barra ~250 g",
+    "envase_g": 250,
+    "seccion": "Panadería y pastelería"
+   },
+   "valores": "estimado"
   },
   {
    "id": "pan_masa_madre_espelta",
-   "nombre": "Pan de masa madre de espelta",
+   "nombre": "Pan de espelta",
    "grupo": "cereales",
    "rol": "carbohidrato",
    "por100g": {
@@ -1364,7 +1617,14 @@
     "cena",
     "snack"
    ],
-   "nota": "Fermentación larga reduce fructanos"
+   "nota": "Fermentación larga reduce fructanos. Mira que sea de masa madre",
+   "mercadona": {
+    "producto": "Pan de espelta",
+    "formato": "Pieza ~500 g",
+    "envase_g": 500,
+    "seccion": "Panadería y pastelería"
+   },
+   "valores": "estimado"
   },
   {
    "id": "tortitas_arroz",
@@ -1394,7 +1654,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Tortitas de arroz Hacendado",
+    "formato": "Paquete 130 g",
+    "envase_g": 130,
+    "seccion": "Cereales y galletas"
+   },
+   "valores": "estimado"
   },
   {
    "id": "patata",
@@ -1424,7 +1691,14 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Patatas",
+    "formato": "Malla 3 kg (o a granel)",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "boniato",
@@ -1455,11 +1729,18 @@
     "comida",
     "cena"
    ],
-   "nota": "Rico en manitol en raciones grandes"
+   "nota": "Rico en manitol en raciones grandes",
+   "mercadona": {
+    "producto": "Boniato",
+    "formato": "A granel",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "platano",
-   "nombre": "Plátano (firme)",
+   "nombre": "Plátano",
    "grupo": "frutas",
    "rol": "fruta",
    "por100g": {
@@ -1490,7 +1771,14 @@
     "desayuno",
     "snack"
    ],
-   "nota": "Maduro: más fructanos; usar firme si hay FODMAP"
+   "nota": "Maduro: más fructanos; usar firme si hay FODMAP",
+   "mercadona": {
+    "producto": "Plátano / banana",
+    "formato": "A granel",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "arandanos",
@@ -1520,7 +1808,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Arándanos",
+    "formato": "Tarrina 125 g",
+    "envase_g": 125,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "fresas",
@@ -1550,7 +1845,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Fresas",
+    "formato": "Tarrina 500 g",
+    "envase_g": 500,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "frambuesas",
@@ -1580,7 +1882,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Frambuesas",
+    "formato": "Tarrina 125 g",
+    "envase_g": 125,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "kiwi",
@@ -1614,7 +1923,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Kiwi verde",
+    "formato": "Bandeja ~1 kg (o a granel)",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "naranja",
@@ -1648,7 +1964,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Naranjas de mesa",
+    "formato": "Malla 2 kg (o a granel)",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "mandarina",
@@ -1682,7 +2005,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Mandarinas",
+    "formato": "Malla 1,5 kg (o a granel)",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "pina",
@@ -1712,7 +2042,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Piña natural en rodajas o pieza",
+    "formato": "Pieza o tarrina",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "melon_cantalupo",
@@ -1742,7 +2079,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Melón cantalupo",
+    "formato": "Pieza",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "papaya",
@@ -1772,7 +2116,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Papaya",
+    "formato": "Pieza",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "uva",
@@ -1802,7 +2153,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Uva blanca sin pepitas",
+    "formato": "Tarrina 500 g",
+    "envase_g": 500,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "aguacate",
@@ -1837,7 +2195,14 @@
     "comida",
     "cena",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Aguacates",
+    "formato": "Malla 2–4 uds (o a granel)",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "manzana",
@@ -1869,7 +2234,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Manzanas",
+    "formato": "A granel",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "pera",
@@ -1901,7 +2273,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Peras",
+    "formato": "A granel",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "mango",
@@ -1931,7 +2310,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Mango",
+    "formato": "Pieza",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "sandia",
@@ -1961,7 +2347,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Sandía",
+    "formato": "Pieza o porción",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "cerezas",
@@ -1993,7 +2386,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Cerezas",
+    "formato": "Tarrina 500 g",
+    "envase_g": 500,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "melocoton",
@@ -2026,7 +2426,14 @@
     "desayuno",
     "snack"
    ],
-   "nota": "Problema principal: sorbitol"
+   "nota": "Problema principal: sorbitol",
+   "mercadona": {
+    "producto": "Melocotones",
+    "formato": "A granel",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "datiles",
@@ -2056,7 +2463,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Dátiles Hacendado",
+    "formato": "Paquete 200 g",
+    "envase_g": 200,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "zanahoria",
@@ -2086,7 +2500,14 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Zanahorias",
+    "formato": "Bolsa 1 kg",
+    "envase_g": 1000,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "calabacin",
@@ -2116,7 +2537,14 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Calabacín",
+    "formato": "A granel",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "pepino",
@@ -2146,7 +2574,14 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Pepino",
+    "formato": "A granel",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "lechuga",
@@ -2176,11 +2611,18 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Cogollos de lechuga",
+    "formato": "Bolsa 3 uds",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "espinaca",
-   "nombre": "Espinaca",
+   "nombre": "Espinacas",
    "grupo": "verduras",
    "rol": "verdura",
    "por100g": {
@@ -2206,7 +2648,14 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Espinacas frescas Hacendado",
+    "formato": "Bolsa 300 g",
+    "envase_g": 300,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "berenjena",
@@ -2236,11 +2685,18 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Berenjena",
+    "formato": "A granel",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "judia_verde",
-   "nombre": "Judía verde",
+   "nombre": "Judías verdes",
    "grupo": "verduras",
    "rol": "verdura",
    "por100g": {
@@ -2266,7 +2722,14 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Judías verdes redondas cortadas congeladas Hacendado",
+    "formato": "Bolsa 1 kg",
+    "envase_g": 1000,
+    "seccion": "Congelados"
+   },
+   "valores": "estimado"
   },
   {
    "id": "pimiento_verde",
@@ -2296,7 +2759,14 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Pimientos verdes italianos",
+    "formato": "Bandeja ~500 g",
+    "envase_g": 500,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "tomate",
@@ -2326,7 +2796,14 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Tomates",
+    "formato": "A granel",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "calabaza",
@@ -2356,7 +2833,14 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Calabaza en trozos",
+    "formato": "Bandeja ~500 g",
+    "envase_g": 500,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "pimiento_rojo",
@@ -2387,7 +2871,14 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Pimiento rojo",
+    "formato": "A granel",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "brocoli",
@@ -2419,11 +2910,18 @@
     "comida",
     "cena"
    ],
-   "nota": "Los tallos toleran mejor que las cabezas"
+   "nota": "Los tallos toleran mejor que las cabezas",
+   "mercadona": {
+    "producto": "Brócoli",
+    "formato": "Pieza ~500 g",
+    "envase_g": 500,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "esparrago",
-   "nombre": "Espárrago",
+   "nombre": "Espárragos verdes",
    "grupo": "verduras",
    "rol": "verdura",
    "por100g": {
@@ -2451,7 +2949,14 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Espárragos verdes",
+    "formato": "Manojo ~250 g",
+    "envase_g": 250,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "alcachofa",
@@ -2483,7 +2988,14 @@
    "momentos": [
     "comida",
     "cena"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Alcachofas",
+    "formato": "A granel",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "cebolla",
@@ -2516,7 +3028,14 @@
     "comida",
     "cena"
    ],
-   "nota": "Rica en fructanos, no en fructosa"
+   "nota": "Rica en fructanos, no en fructosa",
+   "mercadona": {
+    "producto": "Cebollas",
+    "formato": "Malla 2 kg",
+    "envase_g": 2000,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "ajo",
@@ -2549,7 +3068,14 @@
     "comida",
     "cena"
    ],
-   "nota": "Alternativa: aceite infusionado con ajo"
+   "nota": "Alternativa: aceite infusionado con ajo",
+   "mercadona": {
+    "producto": "Ajos",
+    "formato": "Malla 3 cabezas",
+    "envase_g": null,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   },
   {
    "id": "aceite_oliva",
@@ -2581,7 +3107,14 @@
     "comida",
     "cena",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Aceite de oliva virgen extra Hacendado",
+    "formato": "Botella 1 L",
+    "envase_g": 920,
+    "seccion": "Aceite, especias y salsas"
+   },
+   "valores": "estimado"
   },
   {
    "id": "nueces",
@@ -2615,11 +3148,18 @@
     "comida",
     "cena",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Nuez natural pelada Hacendado",
+    "formato": "Bolsa 200 g",
+    "envase_g": 200,
+    "seccion": "Aperitivos"
+   },
+   "valores": "estimado"
   },
   {
    "id": "almendras",
-   "nombre": "Almendras",
+   "nombre": "Almendras naturales",
    "grupo": "frutos_secos",
    "rol": "grasa",
    "por100g": {
@@ -2651,7 +3191,14 @@
     "cena",
     "snack"
    ],
-   "nota": "Más de ~12 g por toma: GOS"
+   "nota": "Más de ~12 g por toma: GOS",
+   "mercadona": {
+    "producto": "Almendra natural con piel Hacendado",
+    "formato": "Bolsa 200 g",
+    "envase_g": 200,
+    "seccion": "Aperitivos"
+   },
+   "valores": "estimado"
   },
   {
    "id": "crema_cacahuete",
@@ -2683,7 +3230,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Crema de cacahuete 100 % Hacendado",
+    "formato": "Tarro 350 g",
+    "envase_g": 350,
+    "seccion": "Aceite, especias y salsas"
+   },
+   "valores": "estimado"
   },
   {
    "id": "chocolate_negro_85",
@@ -2713,7 +3267,14 @@
    "momentos": [
     "snack"
    ],
-   "nota": "El chocolate con leche no es apto para lactosa"
+   "nota": "El chocolate con leche no es apto para lactosa",
+   "mercadona": {
+    "producto": "Chocolate negro 85 % cacao Hacendado",
+    "formato": "Tableta 100 g",
+    "envase_g": 100,
+    "seccion": "Azúcar, caramelos y chocolate"
+   },
+   "valores": "estimado"
   },
   {
    "id": "miel",
@@ -2745,7 +3306,14 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Miel de flores Hacendado",
+    "formato": "Tarro 500 g",
+    "envase_g": 500,
+    "seccion": "Azúcar, caramelos y chocolate"
+   },
+   "valores": "estimado"
   },
   {
    "id": "sirope_arce",
@@ -2776,11 +3344,18 @@
    "momentos": [
     "desayuno",
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Sirope de arce",
+    "formato": "Botella 250 ml",
+    "envase_g": 330,
+    "seccion": "Azúcar, caramelos y chocolate"
+   },
+   "valores": "estimado"
   },
   {
    "id": "azucar",
-   "nombre": "Azúcar de mesa",
+   "nombre": "Azúcar",
    "grupo": "endulzantes",
    "rol": "endulzante",
    "por100g": {
@@ -2808,11 +3383,18 @@
     "desayuno",
     "snack"
    ],
-   "nota": "Sacarosa 50/50: tolerable en poca cantidad"
+   "nota": "Sacarosa 50/50: tolerable en poca cantidad",
+   "mercadona": {
+    "producto": "Azúcar blanco Hacendado",
+    "formato": "Paquete 1 kg",
+    "envase_g": 1000,
+    "seccion": "Azúcar, caramelos y chocolate"
+   },
+   "valores": "estimado"
   },
   {
    "id": "zumo_naranja",
-   "nombre": "Zumo de naranja natural",
+   "nombre": "Zumo de naranja exprimido",
    "grupo": "bebidas",
    "rol": "fruta",
    "por100g": {
@@ -2838,7 +3420,14 @@
    ],
    "momentos": [
     "desayuno"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Zumo de naranja exprimida (refrigerado)",
+    "formato": "Botella 1 L",
+    "envase_g": 1000,
+    "seccion": "Zumos"
+   },
+   "valores": "estimado"
   },
   {
    "id": "helado",
@@ -2871,7 +3460,619 @@
    ],
    "momentos": [
     "snack"
-   ]
+   ],
+   "mercadona": {
+    "producto": "Helado de nata Hacendado",
+    "formato": "Tarrina 1 L",
+    "envase_g": 550,
+    "seccion": "Congelados"
+   },
+   "valores": "estimado"
+  },
+  {
+   "id": "pollo_contramuslo",
+   "nombre": "Contramuslo de pollo",
+   "grupo": "carnes",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 150,
+    "proteina_g": 19,
+    "carbohidratos_g": 0,
+    "grasa_g": 8,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "carne_blanca",
+    "ave"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "omnivoro"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ],
+   "mercadona": {
+    "producto": "Contramuslo de pollo deshuesado",
+    "formato": "Bandeja ~500 g",
+    "envase_g": 500,
+    "seccion": "Carne"
+   },
+   "valores": "estimado"
+  },
+  {
+   "id": "pollo_lonchas",
+   "nombre": "Pechuga de pollo en lonchas",
+   "grupo": "carnes",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 100,
+    "proteina_g": 20,
+    "carbohidratos_g": 1.5,
+    "grasa_g": 1.5,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 75,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "ave",
+    "embutido"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "omnivoro"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ],
+   "nota": "Fiambre: mira la etiqueta por si lleva lactosa o proteína de leche",
+   "mercadona": {
+    "producto": "Pechuga de pollo finas lonchas Hacendado",
+    "formato": "Sobre 225 g",
+    "envase_g": 225,
+    "seccion": "Charcutería y quesos"
+   },
+   "valores": "estimado"
+  },
+  {
+   "id": "pavo_lonchas",
+   "nombre": "Pechuga de pavo en lonchas",
+   "grupo": "carnes",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 100,
+    "proteina_g": 20,
+    "carbohidratos_g": 1.5,
+    "grasa_g": 1.5,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 75,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "ave",
+    "embutido"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "omnivoro"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ],
+   "nota": "Fiambre: mira la etiqueta por si lleva lactosa o proteína de leche",
+   "mercadona": {
+    "producto": "Pechuga de pavo finas lonchas Hacendado",
+    "formato": "Sobre 225 g",
+    "envase_g": 225,
+    "seccion": "Charcutería y quesos"
+   },
+   "valores": "estimado"
+  },
+  {
+   "id": "vacuno_picado",
+   "nombre": "Carne picada de vacuno",
+   "grupo": "carnes",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 180,
+    "proteina_g": 19,
+    "carbohidratos_g": 0,
+    "grasa_g": 11,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "carne_roja"
+   ],
+   "alergenos": [],
+   "apto_para": [
+    "omnivoro"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ],
+   "nota": "Mejor la picada 100 % vacuno que el preparado \"burger meat\", que lleva más ingredientes",
+   "mercadona": {
+    "producto": "Carne picada de vacuno",
+    "formato": "Bandeja ~400 g",
+    "envase_g": 400,
+    "seccion": "Carne"
+   },
+   "valores": "estimado"
+  },
+  {
+   "id": "bacalao",
+   "nombre": "Lomos de bacalao",
+   "grupo": "pescados",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 80,
+    "proteina_g": 18,
+    "carbohidratos_g": 0,
+    "grasa_g": 0.7,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 180,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "pescado_blanco"
+   ],
+   "alergenos": [
+    "pescado"
+   ],
+   "apto_para": [
+    "pescetariano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ],
+   "mercadona": {
+    "producto": "Lomos de bacalao desalado congelados Hacendado",
+    "formato": "Bolsa ~500 g",
+    "envase_g": 500,
+    "seccion": "Congelados"
+   },
+   "valores": "estimado"
+  },
+  {
+   "id": "caballa_aceite",
+   "nombre": "Caballa en aceite de oliva",
+   "grupo": "pescados",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 230,
+    "proteina_g": 22,
+    "carbohidratos_g": 0,
+    "grasa_g": 16,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 85,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [
+    "pescado_azul",
+    "conserva"
+   ],
+   "alergenos": [
+    "pescado"
+   ],
+   "apto_para": [
+    "pescetariano"
+   ],
+   "momentos": [
+    "comida",
+    "cena",
+    "snack"
+   ],
+   "nota": "Peso escurrido",
+   "mercadona": {
+    "producto": "Filetes de caballa en aceite de oliva Hacendado",
+    "formato": "Pack 3 latas (85 g escurrido c/u)",
+    "envase_g": 255,
+    "seccion": "Conservas, caldos y cremas"
+   },
+   "valores": "estimado"
+  },
+  {
+   "id": "queso_batido_0",
+   "nombre": "Queso fresco batido 0 %",
+   "grupo": "lacteos",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 46,
+    "proteina_g": 8,
+    "carbohidratos_g": 3.5,
+    "grasa_g": 0.1,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 150,
+   "racion_max_g": 150,
+   "lactosa": {
+    "nivel": "limitado",
+    "g_por_100g": 3.8
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ],
+   "nota": "Lleva lactosa: con intolerancia moderada, hasta ~150 g por toma",
+   "mercadona": {
+    "producto": "Queso fresco batido desnatado 0 % Hacendado",
+    "formato": "Tarrina 500 g",
+    "envase_g": 500,
+    "seccion": "Postres y yogures"
+   },
+   "valores": "estimado"
+  },
+  {
+   "id": "batido_proteina_sin_lactosa",
+   "nombre": "Batido de proteínas sin lactosa",
+   "grupo": "lacteos",
+   "rol": "proteina",
+   "por100g": {
+    "kcal": 50,
+    "proteina_g": 7,
+    "carbohidratos_g": 3.5,
+    "grasa_g": 0.6,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 250,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ],
+   "unidad": {
+    "nombre": "botella",
+    "g": 250
+   },
+   "nota": "Sin azúcares añadidos. Revisa en la etiqueta que no lleve sorbitol ni otros polialcoholes",
+   "mercadona": {
+    "producto": "Batido +Proteínas sin lactosa Hacendado (cacao o vainilla)",
+    "formato": "Botella 250 ml",
+    "envase_g": 250,
+    "seccion": "Postres y yogures"
+   },
+   "valores": "estimado"
+  },
+  {
+   "id": "leche_entera_sin_lactosa",
+   "nombre": "Leche entera sin lactosa",
+   "grupo": "lacteos",
+   "rol": "lacteo",
+   "por100g": {
+    "kcal": 62,
+    "proteina_g": 3.1,
+    "carbohidratos_g": 4.7,
+    "grasa_g": 3.5,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 250,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ],
+   "unidad": {
+    "nombre": "vaso",
+    "g": 250
+   },
+   "mercadona": {
+    "producto": "Leche entera sin lactosa Hacendado",
+    "formato": "Brick 1 L",
+    "envase_g": 1000,
+    "seccion": "Huevos, leche y mantequilla"
+   },
+   "valores": "estimado"
+  },
+  {
+   "id": "mantequilla_sin_lactosa",
+   "nombre": "Mantequilla sin lactosa",
+   "grupo": "grasas",
+   "rol": "grasa",
+   "por100g": {
+    "kcal": 740,
+    "proteina_g": 0.6,
+    "carbohidratos_g": 0.6,
+    "grasa_g": 82,
+    "fibra_g": 0
+   },
+   "racion_tipica_g": 10,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [
+    "leche"
+   ],
+   "apto_para": [
+    "vegetariano"
+   ],
+   "momentos": [
+    "desayuno",
+    "comida",
+    "cena",
+    "snack"
+   ],
+   "mercadona": {
+    "producto": "Mantequilla sin lactosa Hacendado",
+    "formato": "Pastilla 250 g",
+    "envase_g": 250,
+    "seccion": "Huevos, leche y mantequilla"
+   },
+   "valores": "estimado"
+  },
+  {
+   "id": "arroz_basmati",
+   "nombre": "Arroz basmati",
+   "grupo": "cereales",
+   "rol": "carbohidrato",
+   "por100g": {
+    "kcal": 355,
+    "proteina_g": 8,
+    "carbohidratos_g": 78,
+    "grasa_g": 0.7,
+    "fibra_g": 1
+   },
+   "racion_tipica_g": 80,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ],
+   "mercadona": {
+    "producto": "Arroz basmati Hacendado",
+    "formato": "Paquete 1 kg",
+    "envase_g": 1000,
+    "seccion": "Arroz, legumbres y pasta"
+   },
+   "valores": "estimado"
+  },
+  {
+   "id": "tortitas_maiz",
+   "nombre": "Tortitas de maíz",
+   "grupo": "cereales",
+   "rol": "carbohidrato",
+   "por100g": {
+    "kcal": 380,
+    "proteina_g": 8,
+    "carbohidratos_g": 80,
+    "grasa_g": 3,
+    "fibra_g": 4
+   },
+   "racion_tipica_g": 30,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "desayuno",
+    "snack"
+   ],
+   "unidad": {
+    "nombre": "tortita",
+    "g": 8
+   },
+   "mercadona": {
+    "producto": "Tortitas de maíz Hacendado",
+    "formato": "Paquete 120 g",
+    "envase_g": 120,
+    "seccion": "Cereales y galletas"
+   },
+   "valores": "estimado"
+  },
+  {
+   "id": "patata_microondas",
+   "nombre": "Patatas baby",
+   "grupo": "tuberculos",
+   "rol": "carbohidrato",
+   "por100g": {
+    "kcal": 77,
+    "proteina_g": 2,
+    "carbohidratos_g": 17,
+    "grasa_g": 0.1,
+    "fibra_g": 1.5
+   },
+   "racion_tipica_g": 200,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ],
+   "mercadona": {
+    "producto": "Patatas baby para microondas",
+    "formato": "Bolsa 500 g",
+    "envase_g": 500,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
+  },
+  {
+   "id": "espinaca_congelada",
+   "nombre": "Espinacas congeladas",
+   "grupo": "verduras",
+   "rol": "verdura",
+   "por100g": {
+    "kcal": 25,
+    "proteina_g": 3,
+    "carbohidratos_g": 1.4,
+    "grasa_g": 0.4,
+    "fibra_g": 2.5
+   },
+   "racion_tipica_g": 150,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ],
+   "mercadona": {
+    "producto": "Espinacas en hoja congeladas Hacendado",
+    "formato": "Bolsa 1 kg",
+    "envase_g": 1000,
+    "seccion": "Congelados"
+   },
+   "valores": "estimado"
+  },
+  {
+   "id": "canonigos",
+   "nombre": "Canónigos",
+   "grupo": "verduras",
+   "rol": "verdura",
+   "por100g": {
+    "kcal": 21,
+    "proteina_g": 2,
+    "carbohidratos_g": 0.7,
+    "grasa_g": 0.4,
+    "fibra_g": 2
+   },
+   "racion_tipica_g": 50,
+   "lactosa": {
+    "nivel": "apto",
+    "g_por_100g": 0
+   },
+   "fructosa": {
+    "nivel": "apto"
+   },
+   "etiquetas": [],
+   "alergenos": [],
+   "apto_para": [
+    "vegano"
+   ],
+   "momentos": [
+    "comida",
+    "cena"
+   ],
+   "mercadona": {
+    "producto": "Canónigos Hacendado",
+    "formato": "Bolsa 125 g",
+    "envase_g": 125,
+    "seccion": "Fruta y verdura"
+   },
+   "valores": "estimado"
   }
  ],
  "plantillas": [
@@ -2921,7 +4122,8 @@
      "solo_ids": [
       "pan_trigo",
       "pan_masa_madre_espelta",
-      "tortitas_arroz"
+      "tortitas_arroz",
+      "tortitas_maiz"
      ],
      "obligatorio": true
     },
@@ -2932,7 +4134,10 @@
       "claras_huevo",
       "jamon_serrano",
       "atun_lata_natural",
-      "pavo_pechuga"
+      "pavo_pechuga",
+      "pollo_lonchas",
+      "pavo_lonchas",
+      "caballa_aceite"
      ],
      "obligatorio": true
     },
@@ -2942,7 +4147,8 @@
       "tomate",
       "pepino",
       "lechuga",
-      "espinaca"
+      "espinaca",
+      "canonigos"
      ],
      "obligatorio": false
     },
@@ -2952,7 +4158,8 @@
       "aceite_oliva",
       "aguacate",
       "queso_curado",
-      "mantequilla"
+      "mantequilla",
+      "mantequilla_sin_lactosa"
      ],
      "obligatorio": false
     }
@@ -3050,7 +4257,8 @@
      "rol": "carbohidrato",
      "solo_ids": [
       "patata",
-      "boniato"
+      "boniato",
+      "patata_microondas"
      ],
      "obligatorio": true
     },
@@ -3095,7 +4303,8 @@
       "tomate",
       "pepino",
       "zanahoria",
-      "pimiento_verde"
+      "pimiento_verde",
+      "canonigos"
      ],
      "min": 1,
      "max": 3,
@@ -3111,7 +4320,10 @@
       "gambas",
       "tofu_firme",
       "garbanzos_cocidos",
-      "lentejas_cocidas"
+      "lentejas_cocidas",
+      "caballa_aceite",
+      "bacalao",
+      "pollo_contramuslo"
      ],
      "obligatorio": true
     },
@@ -3123,7 +4335,9 @@
       "quinoa",
       "patata",
       "pasta_trigo",
-      "pasta_sin_gluten"
+      "pasta_sin_gluten",
+      "arroz_basmati",
+      "patata_microondas"
      ],
      "obligatorio": true
     },
@@ -3161,7 +4375,8 @@
       "naranja",
       "uva",
       "tortitas_arroz",
-      "arandanos"
+      "arandanos",
+      "tortitas_maiz"
      ],
      "obligatorio": true
     },
@@ -3172,7 +4387,11 @@
       "skyr",
       "jamon_serrano",
       "yogur_sin_lactosa",
-      "pavo_pechuga"
+      "pavo_pechuga",
+      "queso_batido_0",
+      "batido_proteina_sin_lactosa",
+      "pollo_lonchas",
+      "pavo_lonchas"
      ],
      "obligatorio": true
     }

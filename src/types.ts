@@ -67,6 +67,14 @@ export type FoodRole =
   | 'dulce';
 export type Moment = 'desayuno' | 'comida' | 'cena' | 'snack';
 
+export interface ShopInfo {
+  product: string;
+  format: string;
+  /** gramos por envase, null si se compra a granel */
+  packG: number | null;
+  section: string;
+}
+
 /** Alimento tal y como viene de nutricion/alimentos.json, normalizado. */
 export interface Food {
   id: string;
@@ -89,6 +97,10 @@ export interface Food {
   moments: Moment[];
   unit: { name: string; g: number } | null;
   note: string | null;
+  /** Producto equivalente en Mercadona; null = no lo venden allí. */
+  shop: ShopInfo | null;
+  /** true = valores habituales del alimento, sin contrastar con la etiqueta del producto. */
+  estimated: boolean;
   // derivados para el generador
   min: number;
   max: number;
