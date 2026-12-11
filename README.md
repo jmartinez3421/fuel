@@ -1,4 +1,4 @@
-# Diet App
+# Fuel
 
 App de dietas personal para mejorar el rendimiento en el gimnasio. React + Vite + TypeScript + Capacitor. Todos los datos se guardan solo en el móvil.
 
@@ -45,3 +45,13 @@ Tras cambiar el código web: `npm run cap:sync` y vuelve a ejecutar desde Androi
 - `docs/design-system.md`: reglas de diseño obligatorias.
 
 > Estimación orientativa: no sustituye a un dietista-nutricionista.
+
+## Icono y splash
+
+Fuentes en `assets/` (icono hoja-llama, splash claro y oscuro). Para regenerar todos los tamaños de Android e iOS:
+
+```bash
+npx capacitor-assets generate --android --ios --iconBackgroundColor '#0e7a5f' --iconBackgroundColorDark '#0e7a5f' --splashBackgroundColor '#f4f5f7' --splashBackgroundColorDark '#0b0c0f'
+```
+
+Después, deja `android/app/src/main/res/mipmap-anydpi-v26/ic_launcher*.xml` sin `inset` (el generador lo añade y encoge el icono) y revisa el diff de `AndroidManifest.xml`.

@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.jordi.dietapp',
-  appName: 'Diet App',
+  appName: 'Fuel',
   webDir: 'dist',
   plugins: {
     Keyboard: {
