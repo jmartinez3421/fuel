@@ -130,7 +130,7 @@ type Key = 'p' | 'c' | 'f' | 'kcal';
 
 /**
  * Comidas muy grandes (pocas tomas al día con muchas kcal): las raciones
- * realistas crecen un poco, hasta un 30 %, pero nunca el aceite.
+ * realistas crecen un poco, hasta un 30 %, pero nunca el aceite ni el arroz o la pasta.
  */
 export function portionScale(mealKcal: number): number {
   return Math.min(BIG_MEAL.maxScale, Math.max(1, mealKcal / BIG_MEAL.kcal));
@@ -139,7 +139,8 @@ export function portionScale(mealKcal: number): number {
 /** Tope de un alimento en una comida (el realista, o el propio del plato si es menor). */
 function capOf(it: PlanItem, p: Profile, scale = 1): number {
   const f = FOOD_BY_ID[it.foodId];
-  return Math.min(maxGrams(f, p, isOil(f.id) ? 1 : scale), it.maxG ?? Infinity);
+  const scalable = !isOil(f.id) && !BIG_MEAL.fixedGroups.includes(f.group);
+  return Math.min(maxGrams(f, p, scalable ? scale : 1), it.maxG ?? Infinity);
 }
 
 /** Tope en gramos que impone un hueco con `escala` (unidades enteras si las hay). */

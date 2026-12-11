@@ -124,7 +124,7 @@ describe('cantidades realistas', () => {
     ];
     const res = solveQuantities(items, { kcal: 1000, p: 45, c: 135, f: 30 }, jordi());
     const g = Object.fromEntries(res.map((i) => [i.foodId, i.grams]));
-    expect(g.arroz_blanco).toBeLessThanOrEqual(120);
+    expect(g.arroz_blanco).toBeLessThanOrEqual(175);
     expect(g.aceite_oliva).toBeLessThanOrEqual(COOKING_OIL.maxG);
     expect(g.ternera_magra).toBeLessThanOrEqual(200);
   });
@@ -134,7 +134,7 @@ describe('cantidades realistas', () => {
       for (const it of m.items) {
         const f = FOOD_BY_ID[it.foodId];
         expect(it.grams, `${m.slot} ${it.foodId}`).toBeLessThanOrEqual(f.max);
-        if (f.group === 'cereales' && f.id !== 'avena') expect(it.grams, it.foodId).toBeLessThanOrEqual(120);
+        if (/^(arroz|pasta)/.test(f.id)) expect(it.grams, it.foodId).toBeLessThanOrEqual(175);
       }
   });
 
@@ -162,7 +162,11 @@ describe('cantidades realistas', () => {
         const t = sumItems(d.meals.flatMap((m) => m.items));
         expect(Math.abs(t.kcal - d.target.kcal) / d.target.kcal, `${d.date} ${t.kcal} / ${d.target.kcal}`).toBeLessThan(0.12);
         // comidas de más de 1.000 kcal: la ración máxima crece como mucho un 30 %
-        for (const m of d.meals) for (const it of m.items) expect(it.grams).toBeLessThanOrEqual(FOOD_BY_ID[it.foodId].max * 1.3 + 5);
+        for (const m of d.meals)
+          for (const it of m.items) {
+            const f = FOOD_BY_ID[it.foodId];
+            expect(it.grams).toBeLessThanOrEqual(f.group === 'cereales' ? f.max : f.max * 1.3 + 5);
+          }
       }
   });
 

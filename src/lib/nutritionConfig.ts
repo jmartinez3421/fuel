@@ -96,6 +96,13 @@ export const MEAL_MAX_BY_GROUP: Record<string, number> = {
 };
 
 export const MEAL_MAX_BY_ID: Record<string, number> = {
+  // arroz y pasta: Jordi ve realista 150–175 g en crudo por plato
+  arroz_blanco: 175,
+  arroz_basmati: 175,
+  arroz_integral: 175,
+  pasta_trigo: 175,
+  pasta_sin_gluten: 175,
+  quinoa: 150,
   avena: 90,
   pan_trigo: 120,
   pan_masa_madre_espelta: 120,
@@ -140,5 +147,9 @@ export const MEAL_MAX_BY_ID: Record<string, number> = {
 /** Aceite de cocinar: siempre algo en cada plato cocinado y nunca más de este tope por comida. */
 export const COOKING_OIL = { id: 'aceite_oliva', minG: 5, maxG: 15 };
 
-/** Por encima de estas kcal por comida, las raciones máximas crecen en proporción (hasta ×1,3). */
-export const BIG_MEAL = { kcal: 1000, maxScale: 1.3 };
+/**
+ * Por encima de estas kcal por comida, las raciones máximas crecen en
+ * proporción (hasta ×1,3), salvo los grupos de `fixed` (arroz y pasta ya tienen
+ * un tope generoso; el aceite va aparte).
+ */
+export const BIG_MEAL = { kcal: 1000, maxScale: 1.3, fixedGroups: ['cereales'] };
