@@ -154,3 +154,32 @@ export interface CheckIn {
   badFoods: string[];
   kcalChange: number;
 }
+
+/* ---------- Listas de la compra (portadas de Kesta) ---------- */
+export type ListColor = 'verde' | 'azul' | 'ambar' | 'rosa' | 'violeta' | 'turquesa';
+
+export interface ShopItem {
+  id: string;
+  name: string;
+  /** unidades o envases */
+  quantity: number;
+  completed: boolean;
+  createdAt: number;
+  /** si viene de la dieta: alimento y gramos que pide el plan */
+  foodId?: string;
+  grams?: number;
+}
+
+export interface ShopList {
+  id: string;
+  title: string;
+  color: ListColor;
+  items: ShopItem[];
+  createdAt: number;
+}
+
+export interface FrequentItem {
+  name: string;
+  lastUsed: number;
+  useCount: number;
+}

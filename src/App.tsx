@@ -4,18 +4,19 @@ import { DayView } from './screens/DayView';
 import { WeekView } from './screens/WeekView';
 import { CheckInScreen } from './screens/CheckInScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
+import { ShopScreen } from './screens/ShopScreen';
 import { storage } from './lib/storage';
 import { ensureWeek, regenerableDays } from './lib/planner';
 import { toISO } from './lib/dates';
-import type { CheckIn, DayPlan, Profile } from './types';
+import type { CheckIn, DayPlan, FrequentItem, Profile, ShopList } from './types';
 import type { Suggestion } from './lib/checkin';
 import { useToast } from './components/ui/Toast';
 import { BottomSheet } from './components/ui/BottomSheet';
 import { DaySkeleton } from './components/ui/Skeleton';
-import { IconDay, IconTrend, IconUser, IconWeek } from './components/ui/Icons';
+import { IconCart, IconDay, IconTrend, IconUser, IconWeek } from './components/ui/Icons';
 import { tap } from './lib/haptics';
 
-type Tab = 'hoy' | 'semana' | 'revision' | 'perfil';
+type Tab = 'hoy' | 'semana' | 'compra' | 'revision' | 'perfil';
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -25,11 +26,23 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('hoy');
   const [selected, setSelected] = useState(toISO(new Date()));
   const [pendingProfile, setPendingProfile] = useState<Profile | null>(null);
+  const [lists, setLists] = useState<ShopList[]>([]);
+  const [frequent, setFrequent] = useState<FrequentItem[]>([]);
+  const [openList, setOpenList] = useState<string | null>(null);
   const notify = useToast();
 
   const savePlans = useCallback(async (next: Record<string, DayPlan>) => {
     setPlans(next);
     await storage.savePlans(next);
+  }, []);
+
+  const saveLists = useCallback((next: ShopList[]) => {
+    setLists(next);
+    storage.saveLists(next);
+  }, []);
+  const saveFrequent = useCallback((next: FrequentItem[]) => {
+    setFrequent(next);
+    storage.saveFrequent(next);
   }, []);
 
   /** Al abrir o volver a la app: completar hoy…hoy+6. */
@@ -47,8 +60,16 @@ export default function App() {
 
   useEffect(() => {
     (async () => {
-      const [p, pl, ch] = await Promise.all([storage.loadProfile(), storage.loadPlans(), storage.loadCheckins()]);
+      const [p, pl, ch, ls, fr] = await Promise.all([
+        storage.loadProfile(),
+        storage.loadPlans(),
+        storage.loadCheckins(),
+        storage.loadLists(),
+        storage.loadFrequent(),
+      ]);
       setCheckins(ch);
+      setLists(ls);
+      setFrequent(fr);
       setPlans(pl);
       if (p) {
         setProfile(p);
@@ -114,6 +135,22 @@ export default function App() {
               setSelected(iso);
               setTab('hoy');
             }}
+            lists={lists}
+            onLists={saveLists}
+            onOpenList={(id) => {
+              setOpenList(id);
+              setTab('compra');
+            }}
+          />
+        )}
+        {tab === 'compra' && (
+          <ShopScreen
+            lists={lists}
+            frequent={frequent}
+            onLists={saveLists}
+            onFrequent={saveFrequent}
+            openId={openList}
+            onOpen={setOpenList}
           />
         )}
         {tab === 'revision' && (
@@ -200,6 +237,7 @@ export default function App() {
           [
             ['hoy', IconDay, 'Día'],
             ['semana', IconWeek, 'Semana'],
+            ['compra', IconCart, 'Compra'],
             ['revision', IconTrend, 'Revisión'],
             ['perfil', IconUser, 'Perfil'],
           ] as const
@@ -210,6 +248,8 @@ export default function App() {
             aria-current={tab === k ? 'page' : undefined}
             onClick={() => {
               if (tab !== k) tap();
+              // tocar Compra estando dentro de una lista vuelve al resumen
+              if (k === 'compra' && tab === 'compra') setOpenList(null);
               setTab(k);
               window.scrollTo({ top: 0 });
             }}
