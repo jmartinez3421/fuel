@@ -280,7 +280,8 @@ function mealError(m: Meal): number {
   const t = sumItems(m.items);
   const k = Math.abs(t.kcal - m.target.kcal) / Math.max(1, m.target.kcal);
   const p = Math.abs(t.p - m.target.p) / Math.max(1, m.target.p);
-  return k + 0.5 * p;
+  const c = Math.abs(t.c - m.target.c) / Math.max(1, m.target.c);
+  return k + 0.5 * p + 0.3 * c;
 }
 
 /**
@@ -292,7 +293,7 @@ export function buildMeal(slot: MealSlot, target: Macros, ctx: Ctx, forceTemplat
   let templates = TEMPLATES.filter((t) => t.momentos.includes(moment));
   if (forceTemplate) templates = templates.filter((t) => t.id === forceTemplate);
   const candidates: Meal[] = [];
-  for (let attempt = 0; attempt < 10; attempt++) {
+  for (let attempt = 0; attempt < 16; attempt++) {
     const tpl = templates[Math.floor(Math.random() * templates.length)];
     if (!tpl) break;
     const m = tryTemplate(tpl, slot, target, ctx, attempt % 3 !== 2);
