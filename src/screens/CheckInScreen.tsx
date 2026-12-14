@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useBackHandler } from '../lib/backButton';
 import { FOOD_BY_ID } from '../data/foods';
 import { suggestAdjustment, type Suggestion } from '../lib/checkin';
 import { addDays, fromISO, prettyDate, toISO } from '../lib/dates';
@@ -45,6 +46,9 @@ export function CheckInScreen({ profile, plans, history, onApply }: Props) {
       for (const m of plans[toISO(addDays(new Date(), i))]?.meals ?? []) for (const it of m.items) ids.add(it.foodId);
     return [...ids].filter((id) => FOOD_BY_ID[id]);
   }, [plans]);
+
+  // Atrás vuelve del resultado al cuestionario
+  useBackHandler(!!result, 'screen', () => setResult(null));
 
   const daysSince = last ? Math.round((new Date().getTime() - fromISO(last.date).getTime()) / 86400000) : null;
 

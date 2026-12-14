@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MacroLine, STEPS, validStep } from '../components/ProfileSteps';
 import { computeTargets } from '../lib/nutrition';
 import type { Profile } from '../types';
+import { useBackHandler } from '../lib/backButton';
 
 interface Props {
   profile: Profile;
@@ -15,6 +16,10 @@ export function ProfileScreen({ profile, onSave, onReset }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const t = computeTargets(profile);
+
+  // Atrás cancela la edición o la confirmación de borrado
+  useBackHandler(editing !== null, 'screen', () => setEditing(null));
+  useBackHandler(confirmReset, 'screen', () => setConfirmReset(false));
 
   if (editing !== null) {
     const step = STEPS[editing];
