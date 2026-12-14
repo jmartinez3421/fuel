@@ -36,7 +36,7 @@ export interface MealTemplate {
 
 const need = (solo_ids: string[], extra: Partial<Hole> = {}): Hole => ({ solo_ids, obligatorio: true, ...extra });
 const opt = (solo_ids: string[], extra: Partial<Hole> = {}): Hole => ({ solo_ids, obligatorio: false, ...extra });
-const extra = (solo_ids: string[]): Hole => ({ solo_ids, obligatorio: false, extra: true, escala: 0.75 });
+const extra = (solo_ids: string[], escala = 0.75): Hole => ({ solo_ids, obligatorio: false, extra: true, escala });
 
 const ACEITE = need(['aceite_oliva'], { cocina: true });
 const PAN = ['pan_trigo', 'pan_masa_madre_espelta'];
@@ -45,6 +45,8 @@ const FRUTA_POSTRE = ['platano', 'kiwi', 'mandarina', 'naranja', 'fresas', 'pina
 const FRUTA_DESAYUNO = ['platano', 'arandanos', 'fresas', 'frambuesas', 'kiwi', 'mango', 'pina', 'manzana', 'pera', 'melocoton'];
 const YOGURES = ['yogur_sin_lactosa', 'yogur_natural', 'yogur_griego', 'skyr', 'queso_batido_0', 'kefir', 'postre_proteinas'];
 const FIAMBRES = ['jamon_serrano', 'pavo_lonchas', 'pollo_lonchas'];
+/** Postre denso en energía para cuando el día se queda corto (un puñado de frutos secos, unas onzas de chocolate…). */
+const POSTRE_DENSO = ['nueces', 'almendras', 'chocolate_negro_85', 'datiles'];
 
 export const PLATOS: MealTemplate[] = [
   /* ---------------- Comida y cena ---------------- */
@@ -58,7 +60,8 @@ export const PLATOS: MealTemplate[] = [
       need(['pimiento_rojo', 'pimiento_verde', 'calabacin', 'zanahoria', 'brocoli', 'judia_verde', 'cebolla', 'esparrago'], { min: 1, max: 2 }),
       ACEITE,
       extra(FRUTA_POSTRE),
-      extra(PAN),
+      extra(PAN, 1),
+      extra(POSTRE_DENSO, 1.5),
     ],
   },
   {
@@ -72,6 +75,7 @@ export const PLATOS: MealTemplate[] = [
       ACEITE,
       opt(['parmesano', 'queso_semicurado_sin_lactosa', 'mozzarella']),
       extra(FRUTA_POSTRE),
+      extra(POSTRE_DENSO, 1.5),
     ],
   },
   {
@@ -86,8 +90,9 @@ export const PLATOS: MealTemplate[] = [
       need(['patata', 'patata_microondas', 'boniato', ...ARROZ, 'quinoa']),
       need(['judia_verde', 'brocoli', 'calabacin', 'pimiento_verde', 'esparrago', 'espinaca', 'berenjena', 'lechuga', 'tomate']),
       ACEITE,
-      extra(PAN),
+      extra(PAN, 1),
       extra(FRUTA_POSTRE),
+      extra(POSTRE_DENSO, 1.5),
     ],
   },
   {
@@ -99,8 +104,9 @@ export const PLATOS: MealTemplate[] = [
       need(['patata', 'boniato', 'patata_microondas']),
       need(['calabacin', 'berenjena', 'pimiento_verde', 'pimiento_rojo', 'zanahoria', 'calabaza', 'tomate', 'cebolla'], { min: 1, max: 2 }),
       ACEITE,
-      extra(PAN),
+      extra(PAN, 1),
       extra(FRUTA_POSTRE),
+      extra(POSTRE_DENSO, 1.5),
     ],
   },
   {
@@ -113,8 +119,9 @@ export const PLATOS: MealTemplate[] = [
       need([...ARROZ, 'quinoa', 'patata', 'pasta_trigo', 'pasta_sin_gluten']),
       need(['aceite_oliva'], { cocina: true }),
       opt(['aguacate', 'nueces', 'queso_semicurado_sin_lactosa', 'mozzarella']),
-      extra(PAN),
+      extra(PAN, 1),
       extra(FRUTA_POSTRE),
+      extra(POSTRE_DENSO, 1.5),
     ],
   },
   {
@@ -127,8 +134,9 @@ export const PLATOS: MealTemplate[] = [
       opt(['patata', 'arroz_blanco', 'arroz_integral'], { escala: 0.75 }),
       need(['zanahoria', 'pimiento_verde', 'pimiento_rojo', 'cebolla', 'calabaza', 'espinaca', 'espinaca_congelada', 'tomate'], { min: 1, max: 2 }),
       ACEITE,
-      extra(PAN),
+      extra(PAN, 1),
       extra(FRUTA_POSTRE),
+      extra(POSTRE_DENSO, 1.5),
     ],
   },
   {
@@ -142,8 +150,9 @@ export const PLATOS: MealTemplate[] = [
       need(['espinaca', 'calabacin', 'pimiento_verde', 'cebolla', 'tomate', 'esparrago', 'lechuga', 'canonigos']),
       ACEITE,
       opt(['queso_semicurado_sin_lactosa', 'jamon_serrano', 'pavo_lonchas']),
-      extra(PAN),
+      extra(PAN, 1),
       extra(FRUTA_POSTRE),
+      extra(POSTRE_DENSO, 1.5),
     ],
   },
 
@@ -158,7 +167,8 @@ export const PLATOS: MealTemplate[] = [
       need(FRUTA_DESAYUNO),
       opt(['nueces', 'almendras', 'crema_cacahuete']),
       extra(['whey_aislada', 'skyr', 'queso_batido_0']),
-      extra(['crema_cacahuete', 'nueces', 'almendras']),
+      extra(['crema_cacahuete', 'nueces', 'almendras'], 1.5),
+      extra(['sirope_arce']),
     ],
   },
   {
@@ -172,6 +182,7 @@ export const PLATOS: MealTemplate[] = [
       opt(['tomate']),
       extra(FRUTA_DESAYUNO),
       extra(YOGURES),
+      extra(POSTRE_DENSO, 1.5),
     ],
   },
   {
@@ -185,6 +196,8 @@ export const PLATOS: MealTemplate[] = [
       need(['aceite_oliva', 'mantequilla_sin_lactosa', 'mantequilla'], { cocina: true }),
       opt(['tomate', 'espinaca']),
       extra(FRUTA_DESAYUNO),
+      extra(['aguacate'], 2),
+      extra(YOGURES),
     ],
   },
   {
@@ -197,6 +210,7 @@ export const PLATOS: MealTemplate[] = [
       opt(['avena', 'nueces', 'almendras', 'crema_cacahuete']),
       extra(['avena']),
       extra(['whey_aislada']),
+      extra(['nueces', 'almendras', 'crema_cacahuete'], 1.5),
     ],
   },
   {
@@ -220,6 +234,7 @@ export const PLATOS: MealTemplate[] = [
       opt(['tomate']),
       opt(['aceite_oliva', 'queso_lonchas_sin_lactosa']),
       extra(FRUTA_POSTRE),
+      extra(POSTRE_DENSO, 1.5),
     ],
   },
   {

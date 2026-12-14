@@ -513,6 +513,16 @@ function balanceDay(p: Profile, meals: Meal[], target: Macros): Meal[] {
   return out;
 }
 
+/** Elige con más peso los alimentos que más energía dan en su ración (sin olvidar variedad ni favoritos). */
+function pickDense(list: Food[], ctx: Ctx): Food | undefined {
+  const pool = list.filter((f) => !ctx.usedToday.has(f.id));
+  return weightedPick(pool.length ? pool : list, (f) => {
+    let w = (f.kcal * f.typical) / 100 / (1 + (ctx.weekly[f.id] ?? 0));
+    if (ctx.profile.foodPrefs[f.id] === 'favorito') w *= 3;
+    return w * w;
+  });
+}
+
 /**
  * Si con los topes realistas el día se queda corto, se añade un acompañamiento
  * del propio plato (pan, fruta de postre, un yogur…) a la toma que más lejos
@@ -520,9 +530,9 @@ function balanceDay(p: Profile, meals: Meal[], target: Macros): Meal[] {
  */
 function topUpDay(p: Profile, meals: Meal[], target: Macros, ctx: Ctx): Meal[] {
   let out = meals;
-  for (let guard = 0; guard < 4; guard++) {
+  for (let guard = 0; guard < 8; guard++) {
     const total = sumItems(out.flatMap((m) => m.items));
-    const shortKcal = total.kcal < target.kcal * 0.95;
+    const shortKcal = total.kcal < target.kcal * 0.97;
     const shortP = total.p < target.p * 0.92;
     if (!shortKcal && !shortP) break;
     const order = out
@@ -545,7 +555,8 @@ function topUpDay(p: Profile, meals: Meal[], target: Macros, ctx: Ctx): Meal[] {
       const cands = holeCandidates(tpl.huecos[hi], moment, ctx, new Set(m.items.map((it) => it.foodId))).filter((f) =>
         isProteinFood(f) ? shortP : shortKcal,
       );
-      const food = pick(cands, ctx, false);
+      // si falta energía, se prefieren los alimentos más calóricos antes que inflar gramos
+      const food = shortKcal && !shortP ? pickDense(cands, ctx) : pick(cands, ctx, false);
       if (!food) continue;
       const foods = [...present, food];
       const holes = [...m.items.map((it) => it.hole ?? -1), hi];
@@ -628,6 +639,34 @@ export function chooseCarbBase(p: Profile, keep: DayPlan[] = []): CarbBase {
   return out;
 }
 
+/** Suma kcal a un objetivo de comida en hidratos y grasa, en la proporción que ya tiene. */
+function withExtraKcal(t: Macros, kcal: number): Macros {
+  const cK = t.c * 4;
+  const fK = t.f * 9;
+  const share = cK + fK > 0 ? cK / (cK + fK) : 0.7;
+  return { kcal: t.kcal + kcal, p: t.p, c: t.c + (kcal * share) / 4, f: t.f + (kcal * (1 - share)) / 9 };
+}
+
+/**
+ * Construye las tomas en orden. Si una no llega a su objetivo con raciones
+ * realistas (p. ej. un desayuno con la avena ya en su tope), lo que le falta
+ * pasa a las tomas siguientes, repartido según su peso en el día.
+ */
+function buildMealsWithCarry(slots: Array<[MealSlot, number]>, targets: Macros[], ctx: Ctx): Meal[] {
+  const meals: Meal[] = [];
+  let carry = 0;
+  for (let i = 0; i < slots.length; i++) {
+    const restW = slots.slice(i).reduce((a, [, w]) => a + w, 0) || 1;
+    const add = carry > 0 ? (carry * slots[i][1]) / restW : 0;
+    const t = add > 0 ? withExtraKcal(targets[i], add) : targets[i];
+    const m = buildMeal(slots[i][0], t, ctx);
+    meals.push(m);
+    const gap = t.kcal - sumItems(m.items).kcal;
+    carry = Math.max(0, carry - add + (gap > t.kcal * 0.03 ? gap : 0));
+  }
+  return meals;
+}
+
 export function generateDay(p: Profile, date: Date, weekly: Usage = {}, base?: CarbBase): DayPlan {
   const sessions = sessionsForDay(p, date);
   const training = sessions.length > 0;
@@ -635,7 +674,7 @@ export function generateDay(p: Profile, date: Date, weekly: Usage = {}, base?: C
   const slots = slotsForDay(p, date);
   const targets = splitTargets(target, slots, sessions);
   const ctx = makeCtx(p, weekly, new Set(), p.simpleDiet ? base ?? chooseCarbBase(p) : undefined);
-  const built = slots.map(([s], i) => buildMeal(s, targets[i], ctx));
+  const built = buildMealsWithCarry(slots, targets, ctx);
   const meals = topUpDay(p, balanceDay(p, built, target), target, ctx);
   return { date: toISO(date), training, sessions: sessions.length, target, meals, edited: false, generatedAt: new Date().toISOString() };
 }

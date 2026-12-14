@@ -392,7 +392,7 @@ function vegByStyle(b: Builder, style: 'saute' | 'side') {
 
 /** Lo que sobra (pan, fruta de postre, un yogur…) acaba como acompañamiento. */
 function leftovers(b: Builder) {
-  const fruit = b.take(isFruit);
+  const fruit = b.take((id) => isFruit(id) || NUTS.has(id) || id === 'chocolate_negro_85');
   const bread = b.take((id) => BREAD.has(id) || CRACKERS.has(id));
   const fat = b.take((id) => OIL.has(id));
   const rest = b.take(() => true);
