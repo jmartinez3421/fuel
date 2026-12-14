@@ -230,6 +230,12 @@ export function ActivityStep({ value: p, onChange }: StepProps) {
 
 /* 4. Comidas */
 const VARIETY_LABEL = { variada: 'Variadas', basica: 'Básicas' } as const;
+const BUDGET_LABEL = { ajustado: 'Ajustado', normal: 'Normal', libre: 'Sin límite' } as const;
+const BUDGET_HINT = {
+  ajustado: 'Prioriza lo que da más por menos: pollo, huevos, legumbres, atún, arroz, pasta, patata, avena y fruta de temporada. Los alimentos caros salen poco.',
+  normal: 'Tiene en cuenta el precio, pero sin renunciar a algo de pescado o fruta más cara de vez en cuando.',
+  libre: 'El precio no cuenta al elegir los alimentos.',
+} as const;
 /** Por encima de esto una comida ya no cabe en raciones normales. */
 const MAX_KCAL_PER_MEAL = 1100;
 
@@ -276,6 +282,9 @@ export function MealsStep({ value: p, onChange }: StepProps) {
           value={p.simpleDiet ? 'basica' : 'variada'}
           onChange={(v) => onChange({ ...p, simpleDiet: v === 'basica' })}
         />
+      </Question>
+      <Question title="¿Cuánto quieres gastar en la compra?" hint={BUDGET_HINT[p.budget ?? 'libre']}>
+        <Options row options={BUDGET_LABEL} value={p.budget ?? 'libre'} onChange={(budget) => onChange({ ...p, budget })} />
       </Question>
     </>
   );
@@ -536,6 +545,7 @@ export function defaultProfile(): Profile {
     dietStyle: 'omnivoro',
     foodPrefs: {},
     simpleDiet: false,
+    budget: 'normal',
     kcalAdjust: 0,
     createdAt: now,
     updatedAt: now,

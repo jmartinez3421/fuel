@@ -18,6 +18,7 @@ import {
   updateList,
 } from '../lib/lists';
 import { buyAmount } from '../lib/shopping';
+import { formatEuros, listPrice, shopItemPrice } from '../lib/cost';
 import { setKeepAwake } from '../lib/keepAwake';
 import { success, tap } from '../lib/haptics';
 import { BottomSheet } from '../components/ui/BottomSheet';
@@ -103,6 +104,7 @@ function ListsOverview({
         <div className="card list-card shop-lists">
           {lists.map((l, i) => {
             const s = stats(l);
+            const money = listPrice(l.items);
             return (
               <SwipeRow key={l.id} actions={[{ label: 'Eliminar', tone: 'danger', onAction: () => remove(l) }]} onTap={() => onOpen(l.id)}>
                 <div className="shoplist-row pressable-soft" style={{ animationDelay: `${i * 40}ms` }}>
@@ -119,6 +121,7 @@ function ListsOverview({
                           <span className="num">{s.pending}</span> pendiente{s.pending === 1 ? '' : 's'}
                         </>
                       )}
+                      {money.priced > 0 && money.pending > 0 && <span className="num"> · ≈ {formatEuros(money.pending)}</span>}
                     </span>
                     {s.total > 0 && (
                       <div className="progress shoplist-progress">
@@ -276,6 +279,7 @@ function ListDetail({
   const [qty, setQty] = useState(1);
   const query = useDeferredValue(name);
   const s = stats(list);
+  const money = listPrice(list.items);
 
   // Pantalla encendida mientras la lista está abierta
   useEffect(() => {
@@ -359,6 +363,21 @@ function ListDetail({
           <div className="bar-track">
             <div className="bar-fill" style={{ width: `${s.pct}%`, background: colorVar(list.color) }} />
           </div>
+          {money.priced > 0 && (
+            <p className="hint shop-money">
+              {money.pending > 0 ? (
+                <>
+                  Te quedan <span className="num">≈ {formatEuros(money.pending, 2)}</span> de{' '}
+                  <span className="num">{formatEuros(money.total, 2)}</span>
+                </>
+              ) : (
+                <>
+                  Total <span className="num">≈ {formatEuros(money.total, 2)}</span>
+                </>
+              )}
+              {money.priced < s.total && ' · sin contar lo que has añadido tú'}
+            </p>
+          )}
         </div>
       )}
 
@@ -411,6 +430,7 @@ function ListDetail({
               {items.map((it) => {
                 const food = it.foodId ? FOOD_BY_ID[it.foodId] : undefined;
                 const amt = food && it.grams ? buyAmount(food, it.grams) : null;
+                const price = shopItemPrice(it);
                 return (
                   <li key={it.id}>
                     <SwipeRow
@@ -431,7 +451,12 @@ function ListDetail({
                         </span>
                         <span className="shop-name">
                           <span className="food-name">{it.name}</span>
-                          {amt && <small>{amt.detail}</small>}
+                          {amt && (
+                            <small>
+                              {amt.detail}
+                              {price !== null && <span className="num price-tag"> · {formatEuros(price, 2)}</span>}
+                            </small>
+                          )}
                         </span>
                         <span className="food-qty">
                           {amt ? (

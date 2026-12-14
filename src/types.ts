@@ -8,6 +8,9 @@ export type DietStyle = 'omnivoro' | 'sin_cerdo' | 'pescetariano' | 'vegetariano
 export type Grade = 'leve' | 'moderada' | 'estricta';
 export type Allergen = 'leche' | 'huevo' | 'pescado' | 'crustaceos' | 'frutos_cascara' | 'cacahuete' | 'soja' | 'gluten';
 
+/** Presupuesto de la compra: cuánto pesa el precio al elegir alimentos. */
+export type Budget = 'ajustado' | 'normal' | 'libre';
+
 export type Freq = 'no' | 'aveces' | 'si';
 
 /** Respuestas sencillas del paso de intolerancias (spec, "Preguntas de tolerancia"). */
@@ -50,6 +53,8 @@ export interface Profile {
   foodPrefs: Record<string, FoodPref>;
   /** Dieta básica: mismo hidrato base en cada toma todos los días; varían proteínas y grasas. */
   simpleDiet?: boolean;
+  /** Presupuesto: «ajustado» prioriza los alimentos baratos; sin valor = «libre» (como antes). */
+  budget?: Budget;
   /** Ajuste acumulado de kcal/día que proponen las revisiones semanales. */
   kcalAdjust: number;
   createdAt: string;
@@ -103,6 +108,10 @@ export interface Food {
   shop: ShopInfo | null;
   /** true = valores habituales del alimento, sin contrastar con la etiqueta del producto. */
   estimated: boolean;
+  /** Precio aproximado en Mercadona, €/kg de lo que se pesa en el plan; null = sin precio. */
+  pricePerKg: number | null;
+  /** Precio del envase de Mercadona (€); null si se compra a granel o no hay precio. */
+  packPrice: number | null;
   // derivados para el generador
   min: number;
   max: number;
