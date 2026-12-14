@@ -41,6 +41,18 @@ describe('filtros', () => {
 });
 
 describe('generador', () => {
+  it('con muchas kcal y raciones realistas el día no se queda corto (±10 %), también en dieta básica', () => {
+    for (const simpleDiet of [false, true])
+      for (const meals of [3, 4]) {
+        const p: Profile = { ...jordi(), weightKg: 90, goal: 'ganar', pace: 'rapido', workType: 'fisico', simpleDiet, mealsPerDay: Array(7).fill(meals) };
+        for (let run = 0; run < 5; run++)
+          for (const d of Object.values(ensureWeek(p, {}).plans)) {
+            const t = sumItems(d.meals.flatMap((m) => m.items));
+            expect((d.target.kcal - t.kcal) / d.target.kcal, `${meals} tomas, básica=${simpleDiet}: ${Math.round(t.kcal)} de ${d.target.kcal}`).toBeLessThan(0.1);
+          }
+      }
+  });
+
   it('genera 7 días que respetan intolerancias, lactosa por comida y se acercan a los macros', () => {
     const p = jordi();
     for (let run = 0; run < 20; run++) {
