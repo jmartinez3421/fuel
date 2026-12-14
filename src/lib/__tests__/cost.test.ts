@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { defaultProfile } from '../../components/ProfileSteps';
 import { FOOD_BY_ID, FOODS } from '../../data/foods';
 import { checkFood } from '../foodFilter';
-import { dayCost, relativeCost } from '../cost';
+import { dayCost, listPrice, relativeCost, shopPrice } from '../cost';
+import { addFood, addManual, newList } from '../lists';
 import { generateDay, mealLactose, sumItems } from '../planner';
 import { addDays } from '../dates';
 import type { Budget, Profile } from '../../types';
@@ -55,5 +56,14 @@ describe('presupuesto', () => {
         for (const it of m.items) expect(checkFood(FOOD_BY_ID[it.foodId], ajustado.p).ok, it.foodId).toBe(true);
       }
     }
+  });
+
+  it('la lista de la compra cuenta envases enteros y no pone precio a lo añadido a mano', () => {
+    expect(shopPrice(FOOD_BY_ID['pollo_pechuga'], 600)).toBeCloseTo(2 * FOOD_BY_ID['pollo_pechuga'].packPrice!, 2);
+    expect(shopPrice(FOOD_BY_ID['arroz_blanco'], 300)).toBeCloseTo(FOOD_BY_ID['arroz_blanco'].packPrice!, 2);
+    const l = addManual(addFood(newList('Compra'), 'pollo_pechuga', 600), 'Papel de cocina');
+    const m = listPrice(l.items);
+    expect(m.priced).toBe(1);
+    expect(m.total).toBeCloseTo(2 * FOOD_BY_ID['pollo_pechuga'].packPrice!, 2);
   });
 });

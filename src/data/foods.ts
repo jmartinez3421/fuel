@@ -25,6 +25,7 @@ interface RawFood {
   mercadona?: { producto: string; formato: string; envase_g: number | null; seccion: string } | null;
   valores?: 'estimado' | 'etiqueta';
   precio_eur_kg?: number;
+  precio_envase_eur?: number;
 }
 
 function normalize(r: RawFood): Food {
@@ -59,6 +60,9 @@ function normalize(r: RawFood): Food {
       : null,
     estimated: r.valores !== 'etiqueta',
     pricePerKg: r.precio_eur_kg ?? null,
+    packPrice:
+      r.precio_envase_eur ??
+      (r.mercadona?.envase_g && r.precio_eur_kg ? Math.round(r.precio_eur_kg * r.mercadona.envase_g) / 1000 : null),
     min,
     max: Math.max(min, max),
   };

@@ -110,6 +110,8 @@ export interface Food {
   estimated: boolean;
   /** Precio aproximado en Mercadona, €/kg de lo que se pesa en el plan; null = sin precio. */
   pricePerKg: number | null;
+  /** Precio del envase de Mercadona (€); null si se compra a granel o no hay precio. */
+  packPrice: number | null;
   // derivados para el generador
   min: number;
   max: number;

@@ -318,6 +318,12 @@ button.tag::after {
 .day-top {
   padding-top: var(--s-2);
 }
+.price-tag {
+  white-space: nowrap;
+}
+.shop-money {
+  margin-top: var(--s-2);
+}
 .week-cost {
   margin-top: var(--s-1);
   font-size: var(--fs-sm);

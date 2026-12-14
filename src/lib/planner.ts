@@ -9,7 +9,7 @@ import { sessionsOn } from './training';
 import type { TrainingTime } from '../types';
 import { lactoseGrade } from './tolerance';
 import { addDays, toISO, weekdayIndex } from './dates';
-import { cheapWeight, mealCostPenalty } from './cost';
+import { cheapWeight, mealCostPenalty, reuseWeight } from './cost';
 
 /* ------------------------------------------------------------------ */
 /* Platos (combinaciones cocinables, ver data/platos.ts)               */
@@ -60,6 +60,8 @@ interface Ctx {
   weekly: Usage;
   usedToday: Set<string>;
   base?: CarbBase;
+  /** alimentos que ya salen en la semana (para aprovechar envases con presupuesto) */
+  basket: Set<string>;
 }
 
 function weightedPick<T>(list: T[], weight: (x: T) => number): T | undefined {
@@ -87,7 +89,9 @@ function pick(list: Food[], ctx: Ctx, mainProtein: boolean): Food | undefined {
   return weightedPick(pool, (f) => {
     let w = 1 / (1 + (ctx.weekly[f.id] ?? 0));
     if (ctx.profile.foodPrefs[f.id] === 'favorito') w *= 3;
-    // con presupuesto, los alimentos que dan su macro más barato salen más
+    // con presupuesto, los alimentos que dan su macro más barato salen más, y lo
+    // que ya está en la compra de la semana se aprovecha antes de abrir otro envase
+    if (!mainProtein && ctx.basket.has(f.id)) w *= reuseWeight(ctx.profile);
     return w * cheapWeight(f, ctx.profile);
   });
 }
@@ -471,6 +475,7 @@ export function buildMeal(slot: MealSlot, target: Macros, ctx: Ctx, forceTemplat
   for (const it of chosen.items) {
     if (it.role === 'p') ctx.weekly[it.foodId] = (ctx.weekly[it.foodId] ?? 0) + 1;
     if (it.role !== 'f') ctx.usedToday.add(it.foodId);
+    ctx.basket.add(it.foodId);
   }
   return chosen;
 }
@@ -577,9 +582,9 @@ function topUpDay(p: Profile, meals: Meal[], target: Macros, ctx: Ctx): Meal[] {
   return out;
 }
 
-function makeCtx(p: Profile, weekly: Usage, usedToday = new Set<string>(), base?: CarbBase): Ctx {
+function makeCtx(p: Profile, weekly: Usage, usedToday = new Set<string>(), base?: CarbBase, basket = new Set<string>()): Ctx {
   const allowed = allowedFoods(p).filter((f) => p.proteinPowder || f.group !== 'suplementos');
-  return { profile: p, allowed, weekly, usedToday, base };
+  return { profile: p, allowed, weekly, usedToday, base, basket };
 }
 
 /* ------------------------------------------------------------------ */
@@ -673,13 +678,13 @@ function buildMealsWithCarry(slots: Array<[MealSlot, number]>, targets: Macros[]
   return meals;
 }
 
-export function generateDay(p: Profile, date: Date, weekly: Usage = {}, base?: CarbBase): DayPlan {
+export function generateDay(p: Profile, date: Date, weekly: Usage = {}, base?: CarbBase, basket = new Set<string>()): DayPlan {
   const sessions = sessionsForDay(p, date);
   const training = sessions.length > 0;
   const target = dayTargets(p, sessions.length);
   const slots = slotsForDay(p, date);
   const targets = splitTargets(target, slots, sessions);
-  const ctx = makeCtx(p, weekly, new Set(), p.simpleDiet ? base ?? chooseCarbBase(p) : undefined);
+  const ctx = makeCtx(p, weekly, new Set(), p.simpleDiet ? base ?? chooseCarbBase(p) : undefined, basket);
   const built = buildMealsWithCarry(slots, targets, ctx);
   const meals = topUpDay(p, balanceDay(p, built, target), target, ctx);
   return { date: toISO(date), training, sessions: sessions.length, target, meals, edited: false, generatedAt: new Date().toISOString() };
@@ -717,14 +722,19 @@ export function ensureWeek(
   const toCreate = keys.filter((k) => !next[k] || (opts.regenerateGenerated && !next[k].edited));
 
   const weekly: Usage = {};
+  const basket = new Set<string>();
   for (const k of keys)
     if (next[k] && !toCreate.includes(k))
-      for (const m of next[k].meals) for (const it of m.items) if (it.role === 'p') weekly[it.foodId] = (weekly[it.foodId] ?? 0) + 1;
+      for (const m of next[k].meals)
+        for (const it of m.items) {
+          if (it.role === 'p') weekly[it.foodId] = (weekly[it.foodId] ?? 0) + 1;
+          basket.add(it.foodId);
+        }
 
   const base = p.simpleDiet ? chooseCarbBase(p, keys.filter((k) => next[k] && !toCreate.includes(k)).map((k) => next[k])) : undefined;
   for (const k of toCreate) {
     const i = keys.indexOf(k);
-    next[k] = generateDay(p, addDays(today, i), weekly, base);
+    next[k] = generateDay(p, addDays(today, i), weekly, base, basket);
   }
   return { plans: next, created: toCreate.length };
 }

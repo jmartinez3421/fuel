@@ -3,7 +3,7 @@ import { addDays, fromISO, toISO, weekdayIndex } from '../lib/dates';
 import { WEEKDAYS } from '../lib/labels';
 import { sumItems } from '../lib/planner';
 import { buyAmount, shoppingList } from '../lib/shopping';
-import { foodCost, formatEuros, totalsCost } from '../lib/cost';
+import { formatEuros, shopPrice, totalsCost } from '../lib/cost';
 import { addFood, hasPendingFood, newList, updateList } from '../lib/lists';
 import type { DayPlan, ShopList } from '../types';
 import { useToast } from '../components/ui/Toast';
@@ -152,6 +152,7 @@ export function WeekView({ plans, onOpen, lists, onLists, onOpenList }: Props) {
             <ul className="plain-list">
               {rows.map(({ food, grams }) => {
                 const amt = buyAmount(food, grams);
+                const price = shopPrice(food, grams);
                 const inList = hasPendingFood(target, food.id);
                 return (
                   <li key={food.id} className="shop-row">
@@ -159,7 +160,7 @@ export function WeekView({ plans, onOpen, lists, onLists, onOpenList }: Props) {
                       <span>{food.shop?.product ?? food.name}</span>
                       <small>
                         {amt.detail}
-                        {food.pricePerKg ? <span className="num"> · ≈ {formatEuros(foodCost(food, grams), 2)}</span> : null}
+                        {price !== null && <span className="num price-tag"> · {formatEuros(price, 2)}</span>}
                       </small>
                     </span>
                     <span className="food-qty">
@@ -178,7 +179,7 @@ export function WeekView({ plans, onOpen, lists, onLists, onOpenList }: Props) {
             </ul>
           </section>
         ))}
-        <p className="hint shop-hint">Productos y formatos de Mercadona. Fruta, verdura y carne fresca usan valores estimados. Los precios son aproximados y cuentan solo lo que pide el plan, no envases enteros.</p>
+        <p className="hint shop-hint">Productos y formatos de Mercadona. Fruta, verdura y carne fresca usan valores estimados. Precios de Mercadona por envase entero; pueden variar algo según la tienda y la temporada.</p>
       </BottomSheet>
     </div>
   );

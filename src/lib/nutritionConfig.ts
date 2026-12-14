@@ -159,9 +159,11 @@ export const BIG_MEAL = { kcal: 1000, maxScale: 1.3, fixedGroups: ['cereales'] }
  * al elegir (peso = coste relativo ^ -alpha; 0 = el precio no cuenta).
  * `mealCost`: penalización por € cada 1.000 kcal al comparar platos que ya
  * encajan con los macros (nunca se sacrifica el objetivo por el precio).
+ * `reuse`: cuánto se prefieren los alimentos (que no sean la proteína principal)
+ * que ya salen esa semana, para gastar envases abiertos en vez de comprar otros.
  */
 export const BUDGET = {
-  ajustado: { alpha: 2.2, mealCost: 0.05 },
-  normal: { alpha: 0.8, mealCost: 0.015 },
-  libre: { alpha: 0, mealCost: 0 },
+  ajustado: { alpha: 2.2, mealCost: 0.05, reuse: 3 },
+  normal: { alpha: 0.8, mealCost: 0.015, reuse: 1.5 },
+  libre: { alpha: 0, mealCost: 0, reuse: 1 },
 } as const;
