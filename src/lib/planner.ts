@@ -3,7 +3,15 @@ import raw from '../data/alimentos.json';
 import { PLATOS, type Hole, type MealTemplate } from '../data/platos';
 import type { DayPlan, Food, Macros, Meal, MealSlot, Moment, PlanItem, Profile, Role } from '../types';
 import { allowedFoods, maxGrams } from './foodFilter';
-import { BIG_MEAL, COOKING_OIL, LACTOSE_MAX_PER_MEAL, SLOTS_BY_COUNT, TRAINING_DAY_CARB_BOOST } from './nutritionConfig';
+import {
+  BIG_MEAL,
+  COOKING_OIL,
+  LACTOSE_MAX_PER_MEAL,
+  LEFTOVER_WEIGHT,
+  PERISHABLE_DAYS,
+  SLOTS_BY_COUNT,
+  TRAINING_DAY_CARB_BOOST,
+} from './nutritionConfig';
 import { dayTargets, ZERO } from './nutrition';
 import { sessionsOn } from './training';
 import type { TrainingTime } from '../types';
@@ -50,6 +58,45 @@ export function fitsHole(f: Food, h: Hole, moment: Moment): boolean {
 /* ------------------------------------------------------------------ */
 
 export type Usage = Record<string, number>;
+
+/**
+ * Envases abiertos de alimentos que caducan pronto: gramos que quedan y último
+ * día (nº de día) en que se pueden comer. Se comparte entre los días de la semana.
+ */
+export type Pantry = Map<string, { left: number; until: number }>;
+
+/** Días anteriores a hoy que se miran para saber qué envases siguen abiertos. */
+const PANTRY_LOOKBACK = 6;
+
+const dayNumber = (d: Date) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000);
+
+/** ¿Queda en la nevera un envase abierto de este alimento que hay que gastar? */
+function hasLeftover(ctx: { pantry: Pantry }, f: Food): boolean {
+  const o = ctx.pantry.get(f.id);
+  return !!o && o.left >= f.min;
+}
+
+/** Apunta lo que se come de un alimento perecedero: gasta lo abierto y, si no llega, abre envases nuevos. */
+export function consume(pantry: Pantry, foodId: string, grams: number, day: number): void {
+  const f = FOOD_BY_ID[foodId];
+  const shelf = PERISHABLE_DAYS[foodId];
+  const packG = f?.shop?.packG;
+  if (!shelf || !packG || grams <= 0) return;
+  const open = pantry.get(foodId);
+  let left = (open?.left ?? 0) - grams;
+  let until = open?.until ?? day;
+  while (left < 0) {
+    left += packG;
+    until = day + shelf - 1;
+  }
+  if (left < f.min) pantry.delete(foodId);
+  else pantry.set(foodId, { left, until });
+}
+
+/** Al empezar un día se tira lo que ya ha caducado. */
+export function expirePantry(pantry: Pantry, day: number): void {
+  for (const [id, o] of pantry) if (o.until < day) pantry.delete(id);
+}
 /** Dieta básica: hidrato base fijo para cada toma (id del alimento). */
 export type CarbBase = Partial<Record<MealSlot, string>>;
 
@@ -62,6 +109,10 @@ interface Ctx {
   base?: CarbBase;
   /** alimentos que ya salen en la semana (para aprovechar envases con presupuesto) */
   basket: Set<string>;
+  /** envases abiertos que caducan pronto */
+  pantry: Pantry;
+  /** nº del día que se está generando */
+  day: number;
 }
 
 function weightedPick<T>(list: T[], weight: (x: T) => number): T | undefined {
@@ -83,7 +134,8 @@ function pick(list: Food[], ctx: Ctx, mainProtein: boolean): Food | undefined {
     const filtered = pool.filter((f) => !ctx.usedToday.has(f.id) && (ctx.weekly[f.id] ?? 0) < 3);
     if (filtered.length) pool = filtered;
   } else {
-    const filtered = pool.filter((f) => !ctx.usedToday.has(f.id));
+    // lo que queda de un envase abierto se puede repetir en el día
+    const filtered = pool.filter((f) => !ctx.usedToday.has(f.id) || hasLeftover(ctx, f));
     if (filtered.length) pool = filtered;
   }
   return weightedPick(pool, (f) => {
@@ -92,6 +144,8 @@ function pick(list: Food[], ctx: Ctx, mainProtein: boolean): Food | undefined {
     // con presupuesto, los alimentos que dan su macro más barato salen más, y lo
     // que ya está en la compra de la semana se aprovecha antes de abrir otro envase
     if (!mainProtein && ctx.basket.has(f.id)) w *= reuseWeight(ctx.profile);
+    // un envase abierto que caduca pronto (lechuga, espinacas, pan…) se gasta antes
+    if (hasLeftover(ctx, f)) w *= LEFTOVER_WEIGHT;
     return w * cheapWeight(f, ctx.profile);
   });
 }
@@ -530,7 +584,7 @@ function pickDense(list: Food[], ctx: Ctx): Food | undefined {
   return weightedPick(pool.length ? pool : list, (f) => {
     let w = (f.kcal * f.typical) / 100 / (1 + (ctx.weekly[f.id] ?? 0));
     if (ctx.profile.foodPrefs[f.id] === 'favorito') w *= 3;
-    return w * w * cheapWeight(f, ctx.profile);
+    return w * w * cheapWeight(f, ctx.profile) * (hasLeftover(ctx, f) ? LEFTOVER_WEIGHT : 1);
   });
 }
 
@@ -582,9 +636,17 @@ function topUpDay(p: Profile, meals: Meal[], target: Macros, ctx: Ctx): Meal[] {
   return out;
 }
 
-function makeCtx(p: Profile, weekly: Usage, usedToday = new Set<string>(), base?: CarbBase, basket = new Set<string>()): Ctx {
+function makeCtx(
+  p: Profile,
+  weekly: Usage,
+  usedToday = new Set<string>(),
+  base?: CarbBase,
+  basket = new Set<string>(),
+  pantry: Pantry = new Map(),
+  day = 0,
+): Ctx {
   const allowed = allowedFoods(p).filter((f) => p.proteinPowder || f.group !== 'suplementos');
-  return { profile: p, allowed, weekly, usedToday, base, basket };
+  return { profile: p, allowed, weekly, usedToday, base, basket, pantry, day };
 }
 
 /* ------------------------------------------------------------------ */
@@ -678,15 +740,26 @@ function buildMealsWithCarry(slots: Array<[MealSlot, number]>, targets: Macros[]
   return meals;
 }
 
-export function generateDay(p: Profile, date: Date, weekly: Usage = {}, base?: CarbBase, basket = new Set<string>()): DayPlan {
+export function generateDay(
+  p: Profile,
+  date: Date,
+  weekly: Usage = {},
+  base?: CarbBase,
+  basket = new Set<string>(),
+  pantry: Pantry = new Map(),
+): DayPlan {
+  const day = dayNumber(date);
+  expirePantry(pantry, day);
   const sessions = sessionsForDay(p, date);
   const training = sessions.length > 0;
   const target = dayTargets(p, sessions.length);
   const slots = slotsForDay(p, date);
   const targets = splitTargets(target, slots, sessions);
-  const ctx = makeCtx(p, weekly, new Set(), p.simpleDiet ? base ?? chooseCarbBase(p) : undefined, basket);
+  const ctx = makeCtx(p, weekly, new Set(), p.simpleDiet ? base ?? chooseCarbBase(p) : undefined, basket, pantry, day);
   const built = buildMealsWithCarry(slots, targets, ctx);
   const meals = topUpDay(p, balanceDay(p, built, target), target, ctx);
+  // lo que de verdad se come ese día (ya con los gramos finales) gasta los envases abiertos
+  for (const m of meals) for (const it of m.items) consume(pantry, it.foodId, it.grams, day);
   return { date: toISO(date), training, sessions: sessions.length, target, meals, edited: false, generatedAt: new Date().toISOString() };
 }
 
@@ -732,9 +805,19 @@ export function ensureWeek(
         }
 
   const base = p.simpleDiet ? chooseCarbBase(p, keys.filter((k) => next[k] && !toCreate.includes(k)).map((k) => next[k])) : undefined;
-  for (const k of toCreate) {
-    const i = keys.indexOf(k);
-    next[k] = generateDay(p, addDays(today, i), weekly, base, basket);
+  // Se recorren los días en orden (desde unos días antes de hoy) para saber qué
+  // envases que caducan pronto quedan abiertos y gastarlos en los días nuevos.
+  const pantry: Pantry = new Map();
+  for (let i = -PANTRY_LOOKBACK; i < keys.length; i++) {
+    const date = addDays(today, i);
+    const k = toISO(date);
+    if (i >= 0 && toCreate.includes(k)) {
+      next[k] = generateDay(p, date, weekly, base, basket, pantry);
+    } else if (next[k]) {
+      const day = dayNumber(date);
+      expirePantry(pantry, day);
+      for (const m of next[k].meals) for (const it of m.items) consume(pantry, it.foodId, it.grams, day);
+    }
   }
   return { plans: next, created: toCreate.length };
 }

@@ -167,3 +167,37 @@ export const BUDGET = {
   normal: { alpha: 0.8, mealCost: 0.015, reuse: 1.5 },
   libre: { alpha: 0, mealCost: 0, reuse: 1 },
 } as const;
+
+/**
+ * Alimentos que caducan pronto una vez comprados o abiertos (días que aguantan
+ * en la nevera). Si un día se abre un envase, los días siguientes el generador
+ * prefiere gastar lo que sobra antes de que se estropee. La carne y el pescado
+ * no están porque se pueden congelar; lo que va a granel se compra justo.
+ */
+export const PERISHABLE_DAYS: Record<string, number> = {
+  lechuga: 4,
+  canonigos: 3,
+  espinaca: 3,
+  esparrago: 3,
+  brocoli: 5,
+  calabaza: 4,
+  pina: 4,
+  arandanos: 5,
+  frambuesas: 3,
+  cerezas: 4,
+  uva: 5,
+  aguacate: 5,
+  pera: 7,
+  pan_trigo: 2,
+  pan_masa_madre_espelta: 3,
+  mozzarella: 3,
+  requeson: 4,
+  kefir: 5,
+  zumo_naranja: 3,
+  leche_sin_lactosa: 4,
+  leche_entera_sin_lactosa: 4,
+  leche_entera: 4,
+};
+
+/** Cuánto más se prefiere un alimento con un envase abierto que hay que gastar. */
+export const LEFTOVER_WEIGHT = 25;
