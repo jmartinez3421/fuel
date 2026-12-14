@@ -3,6 +3,7 @@ import { addDays, fromISO, toISO, weekdayIndex } from '../lib/dates';
 import { WEEKDAYS } from '../lib/labels';
 import { sumItems } from '../lib/planner';
 import { buyAmount, shoppingList } from '../lib/shopping';
+import { foodCost, formatEuros, totalsCost } from '../lib/cost';
 import { addFood, hasPendingFood, newList, updateList } from '../lib/lists';
 import type { DayPlan, ShopList } from '../types';
 import { useToast } from '../components/ui/Toast';
@@ -31,6 +32,7 @@ export function WeekView({ plans, onOpen, lists, onLists, onOpenList }: Props) {
     for (const m of plans[iso]?.meals ?? []) for (const it of m.items) totals[it.foodId] = (totals[it.foodId] ?? 0) + it.grams;
 
   const sections = shoppingList(totals);
+  const weekCost = totalsCost(totals);
   const missing = sections.flatMap((s) => s.rows).filter((r) => !hasPendingFood(target, r.food.id));
 
   /** Devuelve la lista de destino, creando «Compra» si aún no hay ninguna. */
@@ -61,6 +63,11 @@ export function WeekView({ plans, onOpen, lists, onLists, onOpenList }: Props) {
       <header className="day-top">
         <p className="eyebrow">Próximos 7 días</p>
         <h1 className="title">Tu semana</h1>
+        {weekCost > 0 && (
+          <p className="muted week-cost">
+            Compra estimada <span className="num">≈ {formatEuros(weekCost)}</span>
+          </p>
+        )}
       </header>
 
       <div className="card list-card">
@@ -120,7 +127,9 @@ export function WeekView({ plans, onOpen, lists, onLists, onOpenList }: Props) {
           </div>
         }
       >
-        <p className="sheet-text">Toca + en lo que te falte para pasarlo a tu lista real.</p>
+        <p className="sheet-text">
+          Toca + en lo que te falte para pasarlo a tu lista real. Total estimado <span className="num">≈ {formatEuros(weekCost)}</span>.
+        </p>
         {lists.length > 1 && (
           <div className="shop-target" role="radiogroup" aria-label="Lista de destino">
             {lists.map((l) => (
@@ -148,7 +157,10 @@ export function WeekView({ plans, onOpen, lists, onLists, onOpenList }: Props) {
                   <li key={food.id} className="shop-row">
                     <span className="shop-name">
                       <span>{food.shop?.product ?? food.name}</span>
-                      <small>{amt.detail}</small>
+                      <small>
+                        {amt.detail}
+                        {food.pricePerKg ? <span className="num"> · ≈ {formatEuros(foodCost(food, grams), 2)}</span> : null}
+                      </small>
                     </span>
                     <span className="food-qty">
                       <span className="num">{amt.amount}</span> <span className="unit">{amt.unit}</span>
@@ -166,7 +178,7 @@ export function WeekView({ plans, onOpen, lists, onLists, onOpenList }: Props) {
             </ul>
           </section>
         ))}
-        <p className="hint shop-hint">Productos y formatos de Mercadona. Fruta, verdura y carne fresca usan valores estimados.</p>
+        <p className="hint shop-hint">Productos y formatos de Mercadona. Fruta, verdura y carne fresca usan valores estimados. Los precios son aproximados y cuentan solo lo que pide el plan, no envases enteros.</p>
       </BottomSheet>
     </div>
   );

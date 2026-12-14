@@ -1,7 +1,8 @@
 {
- "version": 3,
+ "version": 4,
  "fecha": "2026-12-11",
  "descripcion": "Base de alimentos adaptada al catálogo de Mercadona (tienda.mercadona.es, consultado 2026-12-11). Valores por 100 g en crudo salvo indicación. \"valores\": \"etiqueta\" = valores de la etiqueta del producto de Mercadona (vía Open Food Facts por su código de barras); \"estimado\" = valores habituales del alimento (fruta, verdura, carne fresca y productos sin ficha). \"mercadona\": null = no se vende en Mercadona.",
+ "precios": "precio_eur_kg = precio aproximado en Mercadona (dic. 2026) por kg de lo que se pesa en el plan (escurrido en latas y tarros). Orientativo: sirve para comparar alimentos y estimar el gasto, no es un precio exacto.",
  "niveles": {
   "apto": "Se puede usar sin límite especial",
   "limitado": "Solo hasta racion_max_g por comida",
@@ -56,7 +57,8 @@
     "envase_g": 530,
     "seccion": "Carne"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 7.0
   },
   {
    "id": "pavo_pechuga",
@@ -96,7 +98,8 @@
     "envase_g": 590,
     "seccion": "Carne"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 8.5
   },
   {
    "id": "ternera_magra",
@@ -135,7 +138,8 @@
     "envase_g": 550,
     "seccion": "Carne"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 14.5
   },
   {
    "id": "cerdo_lomo",
@@ -175,7 +179,8 @@
     "envase_g": 550,
     "seccion": "Carne"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 7.5
   },
   {
    "id": "jamon_serrano",
@@ -216,7 +221,8 @@
     "envase_g": 90,
     "seccion": "Charcutería y quesos"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 30
   },
   {
    "id": "salmon",
@@ -258,7 +264,8 @@
     "envase_g": 250,
     "seccion": "Congelados"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 20
   },
   {
    "id": "merluza",
@@ -300,7 +307,8 @@
     "envase_g": 600,
     "seccion": "Congelados"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 9.5
   },
   {
    "id": "atun_lata_natural",
@@ -346,7 +354,8 @@
     "seccion": "Conservas, caldos y cremas"
    },
    "valores": "etiqueta",
-   "nota": "Valores por 100 g escurrido"
+   "nota": "Valores por 100 g escurrido",
+   "precio_eur_kg": 15
   },
   {
    "id": "gambas",
@@ -388,7 +397,8 @@
     "envase_g": 360,
     "seccion": "Congelados"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 17
   },
   {
    "id": "huevo",
@@ -435,7 +445,8 @@
     "envase_g": 600,
     "seccion": "Huevos, leche y mantequilla"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 3.6
   },
   {
    "id": "claras_huevo",
@@ -479,7 +490,8 @@
     "seccion": "Huevos, leche y mantequilla"
    },
    "valores": "etiqueta",
-   "nota": "Botella de 1 L (≈ 1 kg). También hay de 300 ml"
+   "nota": "Botella de 1 L (≈ 1 kg). También hay de 300 ml",
+   "precio_eur_kg": 4.0
   },
   {
    "id": "tofu_firme",
@@ -519,7 +531,8 @@
     "envase_g": 275,
     "seccion": "Pizzas y platos preparados"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 7.6
   },
   {
    "id": "tempeh",
@@ -554,7 +567,8 @@
    ],
    "mercadona": null,
    "valores": "estimado",
-   "nota": "No suele haber en Mercadona: herbolario o supermercado ecológico"
+   "nota": "No suele haber en Mercadona: herbolario o supermercado ecológico",
+   "precio_eur_kg": 20
   },
   {
    "id": "whey_aislada",
@@ -593,7 +607,8 @@
    ],
    "nota": "Mercadona no vende whey en polvo: tienda de suplementos. La concentrada lleva más lactosa (no apta)",
    "mercadona": null,
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 35
   },
   {
    "id": "lentejas_cocidas",
@@ -635,7 +650,8 @@
     "envase_g": 400,
     "seccion": "Arroz, legumbres y pasta"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 2.3
   },
   {
    "id": "garbanzos_cocidos",
@@ -677,7 +693,8 @@
     "envase_g": 400,
     "seccion": "Arroz, legumbres y pasta"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 2.3
   },
   {
    "id": "leche_sin_lactosa",
@@ -723,7 +740,8 @@
     "envase_g": 1000,
     "seccion": "Huevos, leche y mantequilla"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 1.0
   },
   {
    "id": "yogur_sin_lactosa",
@@ -768,7 +786,8 @@
     "seccion": "Postres y yogures"
    },
    "valores": "etiqueta",
-   "nota": "Es el \"yogur\" sin lactosa de Mercadona (0 % grasa). Lleva gelatina"
+   "nota": "Es el \"yogur\" sin lactosa de Mercadona (0 % grasa). Lleva gelatina",
+   "precio_eur_kg": 3.2
   },
   {
    "id": "yogur_natural",
@@ -814,7 +833,8 @@
     "envase_g": 750,
     "seccion": "Postres y yogures"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 1.6
   },
   {
    "id": "yogur_griego",
@@ -856,7 +876,8 @@
     "envase_g": 750,
     "seccion": "Postres y yogures"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 2.5
   },
   {
    "id": "skyr",
@@ -894,7 +915,8 @@
    ],
    "mercadona": null,
    "valores": "estimado",
-   "nota": "Mercadona no vende skyr: el postre lácteo +Proteínas o el queso fresco batido 0 % son parecidos"
+   "nota": "Mercadona no vende skyr: el postre lácteo +Proteínas o el queso fresco batido 0 % son parecidos",
+   "precio_eur_kg": 5.0
   },
   {
    "id": "kefir",
@@ -936,7 +958,8 @@
     "envase_g": 500,
     "seccion": "Postres y yogures"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 3.2
   },
   {
    "id": "leche_entera",
@@ -977,7 +1000,8 @@
     "envase_g": 1000,
     "seccion": "Huevos, leche y mantequilla"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 0.95
   },
   {
    "id": "queso_curado",
@@ -1021,7 +1045,8 @@
     "seccion": "Charcutería y quesos"
    },
    "valores": "estimado",
-   "nota": "El curado apenas tiene lactosa. Mercadona vende sobre todo curado mezcla (vaca, oveja y cabra)"
+   "nota": "El curado apenas tiene lactosa. Mercadona vende sobre todo curado mezcla (vaca, oveja y cabra)",
+   "precio_eur_kg": 13
   },
   {
    "id": "parmesano",
@@ -1064,7 +1089,8 @@
     "seccion": "Charcutería y quesos"
    },
    "valores": "etiqueta",
-   "nota": "Queso muy curado: lactosa casi nula. Lleva lisozima de huevo"
+   "nota": "Queso muy curado: lactosa casi nula. Lleva lisozima de huevo",
+   "precio_eur_kg": 23
   },
   {
    "id": "mozzarella",
@@ -1106,7 +1132,8 @@
     "envase_g": 125,
     "seccion": "Charcutería y quesos"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 6.8
   },
   {
    "id": "queso_fresco",
@@ -1149,7 +1176,8 @@
     "envase_g": 250,
     "seccion": "Charcutería y quesos"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 6.4
   },
   {
    "id": "requeson",
@@ -1192,7 +1220,8 @@
     "envase_g": 200,
     "seccion": "Charcutería y quesos"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 6.5
   },
   {
    "id": "mantequilla",
@@ -1235,7 +1264,8 @@
     "envase_g": 250,
     "seccion": "Huevos, leche y mantequilla"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 10.4
   },
   {
    "id": "bebida_almendra",
@@ -1274,7 +1304,8 @@
     "envase_g": 1000,
     "seccion": "Huevos, leche y mantequilla"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 1.2
   },
   {
    "id": "bebida_soja_proteina",
@@ -1309,7 +1340,8 @@
    ],
    "nota": "La hecha con haba entera es rica en GOS. La bebida de soja de Mercadona se hace con haba entera (rica en GOS): busca una de proteína aislada en otra tienda",
    "mercadona": null,
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 1.8
   },
   {
    "id": "arroz_blanco",
@@ -1346,7 +1378,8 @@
     "envase_g": 1000,
     "seccion": "Arroz, legumbres y pasta"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 1.3
   },
   {
    "id": "arroz_integral",
@@ -1383,7 +1416,8 @@
     "envase_g": 1000,
     "seccion": "Arroz, legumbres y pasta"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 1.8
   },
   {
    "id": "avena",
@@ -1421,7 +1455,8 @@
     "envase_g": 500,
     "seccion": "Cereales y galletas"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 2.6
   },
   {
    "id": "quinoa",
@@ -1458,7 +1493,8 @@
     "envase_g": 500,
     "seccion": "Arroz, legumbres y pasta"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 5.2
   },
   {
    "id": "pasta_trigo",
@@ -1500,7 +1536,8 @@
     "envase_g": 1000,
     "seccion": "Arroz, legumbres y pasta"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 1.1
   },
   {
    "id": "pasta_sin_gluten",
@@ -1537,7 +1574,8 @@
     "envase_g": 500,
     "seccion": "Arroz, legumbres y pasta"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 3.2
   },
   {
    "id": "pan_trigo",
@@ -1582,7 +1620,8 @@
     "envase_g": 250,
     "seccion": "Panadería y pastelería"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 2.4
   },
   {
    "id": "pan_masa_madre_espelta",
@@ -1626,7 +1665,8 @@
     "envase_g": 250,
     "seccion": "Panadería y pastelería"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 5.0
   },
   {
    "id": "tortitas_arroz",
@@ -1663,7 +1703,8 @@
     "envase_g": 124,
     "seccion": "Cereales y galletas"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 7.7
   },
   {
    "id": "patata",
@@ -1700,7 +1741,8 @@
     "envase_g": 3000,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 1.2
   },
   {
    "id": "boniato",
@@ -1738,7 +1780,8 @@
     "envase_g": 400,
     "seccion": "Fruta y verdura"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 3.5
   },
   {
    "id": "platano",
@@ -1780,7 +1823,8 @@
     "envase_g": null,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 2.5
   },
   {
    "id": "arandanos",
@@ -1817,7 +1861,8 @@
     "envase_g": 225,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 11
   },
   {
    "id": "fresas",
@@ -1854,7 +1899,8 @@
     "envase_g": 300,
     "seccion": "Congelados"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 6.3
   },
   {
    "id": "frambuesas",
@@ -1891,7 +1937,8 @@
     "envase_g": 200,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 13.5
   },
   {
    "id": "kiwi",
@@ -1932,7 +1979,8 @@
     "envase_g": 1070,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 3.5
   },
   {
    "id": "naranja",
@@ -1973,7 +2021,8 @@
     "envase_g": 3000,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 1.6
   },
   {
    "id": "mandarina",
@@ -2014,7 +2063,8 @@
     "envase_g": 1500,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 2.2
   },
   {
    "id": "pina",
@@ -2051,7 +2101,8 @@
     "envase_g": 600,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 4.8
   },
   {
    "id": "melon_cantalupo",
@@ -2088,7 +2139,8 @@
     "envase_g": null,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 2.0
   },
   {
    "id": "papaya",
@@ -2125,7 +2177,8 @@
     "envase_g": null,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 4.5
   },
   {
    "id": "uva",
@@ -2162,7 +2215,8 @@
     "envase_g": null,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 3.5
   },
   {
    "id": "aguacate",
@@ -2204,7 +2258,8 @@
     "envase_g": 650,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 5.4
   },
   {
    "id": "manzana",
@@ -2243,7 +2298,8 @@
     "envase_g": 1580,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 2.2
   },
   {
    "id": "pera",
@@ -2282,7 +2338,8 @@
     "envase_g": 1110,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 2.4
   },
   {
    "id": "mango",
@@ -2319,7 +2376,8 @@
     "envase_g": null,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 3.5
   },
   {
    "id": "sandia",
@@ -2356,7 +2414,8 @@
     "envase_g": null,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 1.2
   },
   {
    "id": "cerezas",
@@ -2395,7 +2454,8 @@
     "envase_g": 300,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 11.7
   },
   {
    "id": "melocoton",
@@ -2435,7 +2495,8 @@
     "envase_g": null,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 2.8
   },
   {
    "id": "datiles",
@@ -2472,7 +2533,8 @@
     "envase_g": 250,
     "seccion": "Aperitivos"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 8.0
   },
   {
    "id": "zanahoria",
@@ -2509,7 +2571,8 @@
     "envase_g": 1000,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 1.0
   },
   {
    "id": "calabacin",
@@ -2546,7 +2609,8 @@
     "envase_g": null,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 1.8
   },
   {
    "id": "pepino",
@@ -2583,7 +2647,8 @@
     "envase_g": null,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 1.8
   },
   {
    "id": "lechuga",
@@ -2620,7 +2685,8 @@
     "envase_g": null,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 2.9
   },
   {
    "id": "espinaca",
@@ -2657,7 +2723,8 @@
     "envase_g": 300,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 5.0
   },
   {
    "id": "berenjena",
@@ -2694,7 +2761,8 @@
     "envase_g": null,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 2.0
   },
   {
    "id": "judia_verde",
@@ -2731,7 +2799,8 @@
     "envase_g": 1000,
     "seccion": "Congelados"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 2.0
   },
   {
    "id": "pimiento_verde",
@@ -2768,7 +2837,8 @@
     "envase_g": null,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 2.8
   },
   {
    "id": "tomate",
@@ -2805,7 +2875,8 @@
     "envase_g": null,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 2.5
   },
   {
    "id": "calabaza",
@@ -2842,7 +2913,8 @@
     "envase_g": 560,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 3.2
   },
   {
    "id": "pimiento_rojo",
@@ -2880,7 +2952,8 @@
     "envase_g": null,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 3.0
   },
   {
    "id": "brocoli",
@@ -2919,7 +2992,8 @@
     "envase_g": 460,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 3.5
   },
   {
    "id": "esparrago",
@@ -2958,7 +3032,8 @@
     "envase_g": 250,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 8.8
   },
   {
    "id": "alcachofa",
@@ -2997,7 +3072,8 @@
     "envase_g": null,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 3.5
   },
   {
    "id": "cebolla",
@@ -3037,7 +3113,8 @@
     "envase_g": 2000,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 1.1
   },
   {
    "id": "ajo",
@@ -3077,7 +3154,8 @@
     "envase_g": 250,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 6.0
   },
   {
    "id": "aceite_oliva",
@@ -3116,7 +3194,8 @@
     "envase_g": 920,
     "seccion": "Aceite, especias y salsas"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 4.9
   },
   {
    "id": "nueces",
@@ -3157,7 +3236,8 @@
     "envase_g": 200,
     "seccion": "Aperitivos"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 11
   },
   {
    "id": "almendras",
@@ -3200,7 +3280,8 @@
     "envase_g": 200,
     "seccion": "Aperitivos"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 13
   },
   {
    "id": "crema_cacahuete",
@@ -3239,7 +3320,8 @@
     "envase_g": 500,
     "seccion": "Azúcar, caramelos y chocolate"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 6.0
   },
   {
    "id": "chocolate_negro_85",
@@ -3276,7 +3358,8 @@
     "envase_g": 100,
     "seccion": "Azúcar, caramelos y chocolate"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 17
   },
   {
    "id": "miel",
@@ -3315,7 +3398,8 @@
     "envase_g": 500,
     "seccion": "Azúcar, caramelos y chocolate"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 7.0
   },
   {
    "id": "sirope_arce",
@@ -3349,7 +3433,8 @@
    ],
    "mercadona": null,
    "valores": "estimado",
-   "nota": "Mercadona no vende sirope de arce (el de agave no sirve: mucha fructosa)"
+   "nota": "Mercadona no vende sirope de arce (el de agave no sirve: mucha fructosa)",
+   "precio_eur_kg": 18
   },
   {
    "id": "azucar",
@@ -3388,7 +3473,8 @@
     "envase_g": 1000,
     "seccion": "Azúcar, caramelos y chocolate"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 1.2
   },
   {
    "id": "zumo_naranja",
@@ -3425,7 +3511,8 @@
     "envase_g": 500,
     "seccion": "Zumos"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 3.8
   },
   {
    "id": "helado",
@@ -3465,7 +3552,8 @@
     "envase_g": 550,
     "seccion": "Congelados"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 5.0
   },
   {
    "id": "pollo_contramuslo",
@@ -3505,7 +3593,8 @@
     "envase_g": 550,
     "seccion": "Carne"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 7.5
   },
   {
    "id": "pollo_lonchas",
@@ -3546,7 +3635,8 @@
     "envase_g": 200,
     "seccion": "Charcutería y quesos"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 13
   },
   {
    "id": "pavo_lonchas",
@@ -3587,7 +3677,8 @@
     "envase_g": 200,
     "seccion": "Charcutería y quesos"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 13
   },
   {
    "id": "vacuno_picado",
@@ -3629,7 +3720,8 @@
     "envase_g": 500,
     "seccion": "Carne"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 8.0
   },
   {
    "id": "bacalao",
@@ -3670,7 +3762,8 @@
     "envase_g": 384,
     "seccion": "Congelados"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 17
   },
   {
    "id": "caballa_aceite",
@@ -3714,7 +3807,8 @@
     "envase_g": 170,
     "seccion": "Conservas, caldos y cremas"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 15
   },
   {
    "id": "queso_batido_0",
@@ -3755,7 +3849,8 @@
     "envase_g": 500,
     "seccion": "Charcutería y quesos"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 2.6
   },
   {
    "id": "batido_proteina_sin_lactosa",
@@ -3799,7 +3894,8 @@
     "envase_g": 330,
     "seccion": "Postres y yogures"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 4.5
   },
   {
    "id": "leche_entera_sin_lactosa",
@@ -3842,7 +3938,8 @@
     "envase_g": 1000,
     "seccion": "Huevos, leche y mantequilla"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 1.05
   },
   {
    "id": "mantequilla_sin_lactosa",
@@ -3883,7 +3980,8 @@
     "envase_g": 250,
     "seccion": "Huevos, leche y mantequilla"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 11.2
   },
   {
    "id": "arroz_basmati",
@@ -3920,7 +4018,8 @@
     "envase_g": 1000,
     "seccion": "Arroz, legumbres y pasta"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 2.4
   },
   {
    "id": "tortitas_maiz",
@@ -3961,7 +4060,8 @@
     "envase_g": 120,
     "seccion": "Cereales y galletas"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 7.9
   },
   {
    "id": "patata_microondas",
@@ -3998,7 +4098,8 @@
     "envase_g": 400,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 3.75
   },
   {
    "id": "espinaca_congelada",
@@ -4035,7 +4136,8 @@
     "envase_g": 450,
     "seccion": "Congelados"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 2.7
   },
   {
    "id": "canonigos",
@@ -4072,7 +4174,8 @@
     "envase_g": 125,
     "seccion": "Fruta y verdura"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 10.4
   },
   {
    "id": "queso_burgos_sin_lactosa",
@@ -4117,7 +4220,8 @@
     "envase_g": 250,
     "seccion": "Charcutería y quesos"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 7.6
   },
   {
    "id": "postre_proteinas",
@@ -4162,7 +4266,8 @@
     "envase_g": 480,
     "seccion": "Postres y yogures"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 4.6
   },
   {
    "id": "queso_lonchas_sin_lactosa",
@@ -4207,7 +4312,8 @@
     "envase_g": 200,
     "seccion": "Charcutería y quesos"
    },
-   "valores": "etiqueta"
+   "valores": "etiqueta",
+   "precio_eur_kg": 11.5
   },
   {
    "id": "queso_semicurado_sin_lactosa",
@@ -4248,7 +4354,8 @@
     "envase_g": 430,
     "seccion": "Charcutería y quesos"
    },
-   "valores": "estimado"
+   "valores": "estimado",
+   "precio_eur_kg": 12
   }
  ],
  "plantillas": [

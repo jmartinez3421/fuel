@@ -153,3 +153,15 @@ export const COOKING_OIL = { id: 'aceite_oliva', minG: 5, maxG: 15 };
  * un tope generoso; el aceite va aparte).
  */
 export const BIG_MEAL = { kcal: 1000, maxScale: 1.3, fixedGroups: ['cereales'] };
+
+/**
+ * Presupuesto de la compra. `alpha`: cuánto se prefieren los alimentos baratos
+ * al elegir (peso = coste relativo ^ -alpha; 0 = el precio no cuenta).
+ * `mealCost`: penalización por € cada 1.000 kcal al comparar platos que ya
+ * encajan con los macros (nunca se sacrifica el objetivo por el precio).
+ */
+export const BUDGET = {
+  ajustado: { alpha: 2.2, mealCost: 0.05 },
+  normal: { alpha: 0.8, mealCost: 0.015 },
+  libre: { alpha: 0, mealCost: 0 },
+} as const;

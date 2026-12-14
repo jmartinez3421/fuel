@@ -9,6 +9,7 @@ import { sessionsOn } from './training';
 import type { TrainingTime } from '../types';
 import { lactoseGrade } from './tolerance';
 import { addDays, toISO, weekdayIndex } from './dates';
+import { cheapWeight, mealCostPenalty } from './cost';
 
 /* ------------------------------------------------------------------ */
 /* Platos (combinaciones cocinables, ver data/platos.ts)               */
@@ -86,7 +87,8 @@ function pick(list: Food[], ctx: Ctx, mainProtein: boolean): Food | undefined {
   return weightedPick(pool, (f) => {
     let w = 1 / (1 + (ctx.weekly[f.id] ?? 0));
     if (ctx.profile.foodPrefs[f.id] === 'favorito') w *= 3;
-    return w;
+    // con presupuesto, los alimentos que dan su macro más barato salen más
+    return w * cheapWeight(f, ctx.profile);
   });
 }
 
@@ -414,15 +416,19 @@ function tryTemplate(tpl: MealTemplate, slot: MealSlot, target: Macros, ctx: Ctx
   return { slot, templateId: tpl.id, items, target };
 }
 
-/** Error de una propuesta frente a su objetivo (kcal y proteína pesan más; los platos enormes penalizan). */
-function mealError(m: Meal): number {
+/**
+ * Error de una propuesta frente a su objetivo (kcal y proteína pesan más; los
+ * platos enormes penalizan). Con presupuesto, el precio desempata entre los
+ * platos que encajan: nunca pesa tanto como para romper los macros.
+ */
+function mealError(m: Meal, p: Profile): number {
   const t = sumItems(m.items);
   const k = Math.abs(t.kcal - m.target.kcal) / Math.max(1, m.target.kcal);
-  const p = Math.abs(t.p - m.target.p) / Math.max(1, m.target.p);
+  const pe = Math.abs(t.p - m.target.p) / Math.max(1, m.target.p);
   const c = Math.abs(t.c - m.target.c) / Math.max(1, m.target.c);
   const f = Math.abs(t.f - m.target.f) / Math.max(1, m.target.f);
   const volume = m.items.filter((i) => FOOD_BY_ID[i.foodId].role !== 'verdura').reduce((a, i) => a + i.grams, 0);
-  return k + 0.5 * p + 0.3 * c + 0.15 * f + 0.01 * (volume / 100) + 0.02 * m.items.length;
+  return k + 0.5 * pe + 0.3 * c + 0.15 * f + 0.01 * (volume / 100) + 0.02 * m.items.length + mealCostPenalty(m.items, t.kcal, p);
 }
 
 /** Platos posibles para una toma; en dieta básica, solo los que admiten su hidrato base. */
@@ -459,7 +465,7 @@ export function buildMeal(slot: MealSlot, target: Macros, ctx: Ctx, forceTemplat
     }
   }
   if (!candidates.length) return { slot, items: [], target };
-  const scored = candidates.map((m) => ({ m, e: mealError(m) })).sort((a, b) => a.e - b.e);
+  const scored = candidates.map((m) => ({ m, e: mealError(m, ctx.profile) })).sort((a, b) => a.e - b.e);
   const good = scored.filter((x) => x.e <= scored[0].e + 0.06);
   const chosen = good[Math.floor(Math.random() * good.length)].m;
   for (const it of chosen.items) {
@@ -519,7 +525,7 @@ function pickDense(list: Food[], ctx: Ctx): Food | undefined {
   return weightedPick(pool.length ? pool : list, (f) => {
     let w = (f.kcal * f.typical) / 100 / (1 + (ctx.weekly[f.id] ?? 0));
     if (ctx.profile.foodPrefs[f.id] === 'favorito') w *= 3;
-    return w * w;
+    return w * w * cheapWeight(f, ctx.profile);
   });
 }
 
@@ -629,7 +635,7 @@ export function chooseCarbBase(p: Profile, keep: DayPlan[] = []): CarbBase {
     const pool = preferred.length ? preferred : fresh.length ? fresh : cands;
     const chosen = weightedPick(pool, (f) => {
       const i = staples.indexOf(f.id);
-      return (i >= 0 ? staples.length - i : 1) * (p.foodPrefs[f.id] === 'favorito' ? 3 : 1);
+      return (i >= 0 ? staples.length - i : 1) * (p.foodPrefs[f.id] === 'favorito' ? 3 : 1) * cheapWeight(f, p);
     });
     if (chosen) {
       out[slot] = chosen.id;
