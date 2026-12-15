@@ -56,7 +56,13 @@ Tras cambiar el código web: `npm run cap:sync` y vuelve a ejecutar desde Androi
 
 ## Capturas del README
 
-Las imágenes de `docs/img/` salen de la app real en el navegador (`npm run dev`) con Playwright, a 390×844 y escala 2, con un perfil de ejemplo guardado en `localStorage` (claves `CapacitorStorage.dietapp.profile`, `CapacitorStorage.dietapp.checkins` y `CapacitorStorage.fuel.shop.lists`).
+Las imágenes de `docs/img/` salen de la app real con `scripts/capturas.mjs` (Playwright con el Chrome del Mac). Con `npm run dev` en marcha:
+
+```bash
+npm run capturas
+```
+
+Guarda un perfil de ejemplo en `localStorage`, recorre la app a 390×844 (escala 1,5) en claro y en oscuro y monta `hero.png` con tres móviles. El plan se genera de nuevo en cada pasada, así que las comidas cambian; para revisarlas antes de sustituirlas: `OUT=/tmp/capturas/ npm run capturas`. Si la app no está en el puerto 5173: `npm run capturas -- http://localhost:5174/`.
 
 ## Icono y splash
 
