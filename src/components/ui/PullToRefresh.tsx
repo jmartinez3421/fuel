@@ -1,4 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react';
+import { isDragging } from '../../lib/dragState';
 import { tap } from '../../lib/haptics';
 
 const THRESHOLD = 72;
@@ -17,6 +18,11 @@ export function PullToRefresh({ onRefresh, label, children }: { onRefresh: () =>
       }}
       onTouchMove={(e) => {
         if (start.current === null) return;
+        if (isDragging()) {
+          start.current = null;
+          setPull(0);
+          return;
+        }
         const dy = e.touches[0].clientY - start.current;
         if (dy <= 0) return setPull(0);
         const eased = Math.min(110, dy * 0.45);

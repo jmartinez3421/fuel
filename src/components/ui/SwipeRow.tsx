@@ -1,4 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react';
+import { isDragging } from '../../lib/dragState';
 import { tap } from '../../lib/haptics';
 
 export interface SwipeAction {
@@ -52,6 +53,12 @@ export function SwipeRow({ children, actions, onTap }: { children: ReactNode; ac
         onPointerMove={(e) => {
           const st = s.current;
           if (!st) return;
+          if (isDragging()) {
+            // la fila se está arrastrando a otra comida: nada de swipe
+            s.current = null;
+            if (x !== 0) settle(0);
+            return;
+          }
           const dx = e.clientX - st.x;
           const dy = e.clientY - st.y;
           if (!st.locked && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {

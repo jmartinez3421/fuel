@@ -8,3 +8,13 @@ export function tap() {
 export function success() {
   Haptics.notification({ type: NotificationType.Success }).catch(() => {});
 }
+
+/** Háptico medio: la tarjeta se despega para arrastrarla. */
+export function lift() {
+  Haptics.impact({ style: ImpactStyle.Medium }).catch(() => {});
+}
+
+/** Toque mínimo al pasar por un nuevo hueco mientras se arrastra. */
+export function tick() {
+  Haptics.selectionChanged().catch(() => {});
+}

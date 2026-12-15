@@ -566,6 +566,96 @@ button.tag::after {
   touch-action: pan-y;
 }
 
+/* ---------- Arrastrar comidas y alimentos ---------- */
+[data-meal-card],
+[data-food] {
+  position: relative;
+}
+[data-food] {
+  border-radius: var(--r-inner);
+}
+/* Mantener pulsado: la luz nace bajo el dedo y llena la tarjeta */
+.charging::after,
+.lifted::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--fx) var(--fy), var(--glow-core), var(--glow) 70%);
+  box-shadow: inset 0 0 0 1px var(--glow-core);
+}
+.charging::after {
+  animation: fill-light var(--t-hold) var(--ease-fill) both;
+}
+@keyframes fill-light {
+  from {
+    clip-path: circle(0 at var(--fx) var(--fy));
+  }
+  to {
+    clip-path: circle(var(--fr) at var(--fx) var(--fy));
+  }
+}
+/* Llena del todo: se despega y sigue al dedo */
+.lifted {
+  z-index: 10;
+  scale: 1.02;
+  box-shadow: var(--shadow-lift);
+  transition: scale var(--t-press) var(--ease-spring), box-shadow var(--t-press) var(--ease-out);
+}
+.lifted::after {
+  animation: glow-settle var(--t-screen) var(--ease-out) both;
+}
+@keyframes glow-settle {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+.food-list li.lifted {
+  scale: 1.03;
+  background: var(--surface);
+  border-top-color: transparent;
+}
+.food-list li.lifted + li {
+  border-top-color: transparent;
+}
+/* La comida que contiene el alimento arrastrado va por encima de las demás */
+.meal.holds-drag {
+  z-index: 10;
+}
+.meal.shiftable {
+  transition: translate var(--t-sheet) var(--ease-spring), opacity var(--t-screen) var(--ease-out);
+}
+.meal.drop-target {
+  box-shadow: inset 0 0 0 2px var(--accent-soft), var(--shadow);
+  transition: box-shadow var(--t-press) var(--ease-out);
+}
+.drop-before::before,
+.drop-after::before {
+  content: '';
+  position: absolute;
+  left: var(--s-1);
+  right: var(--s-1);
+  height: 2px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  z-index: 2;
+}
+.drop-before::before {
+  top: -1px;
+}
+.drop-after::before {
+  bottom: -1px;
+}
+.is-dragging,
+.is-dragging * {
+  cursor: grabbing;
+}
+
 /* ---------- Selector de días (zona del pulgar) ---------- */
 .day-strip-dock {
   position: fixed;
@@ -1377,6 +1467,10 @@ input:focus {
   *::after {
     animation-duration: 1ms !important;
     transition-duration: 1ms !important;
+  }
+  /* El llenado de luz es una cuenta atrás, no adorno: se mantiene */
+  .charging::after {
+    animation-duration: var(--t-hold) !important;
   }
 }
 

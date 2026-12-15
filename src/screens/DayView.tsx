@@ -15,6 +15,8 @@ import {
   TEMPLATE_BY_ID,
 } from '../lib/planner';
 import { success, tap } from '../lib/haptics';
+import { moveFood, reorderMeals } from '../lib/reorder';
+import { useDayDrag, type DragView } from './useDayDrag';
 import type { DayPlan, Food, Meal, PlanItem, Profile } from '../types';
 import { AnimatedNumber } from '../components/ui/AnimatedNumber';
 import { BottomSheet } from '../components/ui/BottomSheet';
@@ -64,6 +66,25 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay, onSaveP
   const [moving, setMoving] = useState<{ meal: number; item: number } | null>(null);
   const [detail, setDetail] = useState(false);
   const [recipeOf, setRecipeOf] = useState<number | null>(null);
+  const screenRef = useRef<HTMLDivElement>(null);
+  const drag = useDayDrag(screenRef, {
+    onDropMeal: (from, to) => {
+      if (!day) return;
+      const before = day;
+      onSaveDay({ ...day, meals: reorderMeals(day.meals, from, to), edited: true });
+      toast(`${SLOT_LABEL[day.meals[from].slot]} pasa a ${SLOT_LABEL[day.meals[to].slot].toLowerCase()}`, () => onSaveDay(before));
+    },
+    onDropFood: (from, toMeal, toIndex) => {
+      if (!day) return;
+      const before = day;
+      onSaveDay({ ...day, meals: moveFood(day.meals, from, toMeal, toIndex), edited: true });
+      if (toMeal !== from.meal) {
+        const name = FOOD_BY_ID[day.meals[from.meal].items[from.item].foodId]?.name ?? 'Alimento';
+        toast(`${name} movido a ${SLOT_LABEL[day.meals[toMeal].slot].toLowerCase()}`, () => onSaveDay(before));
+      }
+    },
+  });
+  const dv = drag.view;
   const today = new Date();
   const days = Array.from({ length: 7 }, (_, i) => toISO(addDays(today, i)));
 
@@ -162,7 +183,12 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay, onSaveP
         toast('Nueva propuesta para el día', () => onSaveDay(before));
       }}
     >
-      <div className="screen day">
+      <div
+        ref={screenRef}
+        className="screen day"
+        onPointerDown={drag.onPointerDown}
+        onContextMenu={(e) => dv && e.preventDefault()}
+      >
         <header className="day-top">
           <p className="eyebrow">{isToday ? 'Hoy' : WEEKDAY_LONG[weekdayIndex(date)]}</p>
           <h1 className="title">
@@ -203,11 +229,17 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay, onSaveP
           const tpl = meal.templateId ? TEMPLATE_BY_ID[meal.templateId] : undefined;
           const fav = ratingOf(profile, meal)?.rating === 'favorita';
           const batch = meal.batch && meal.batch.of > 1 ? meal.batch : undefined;
+          const pos = previewPosition(dv, mi);
           return (
-            <section key={mi} className={`card meal ${meal.done ? 'done' : ''}`} style={{ animationDelay: `${mi * 40}ms` }}>
+            <section
+              key={mi}
+              data-meal-card={mi}
+              className={`card meal ${meal.done ? 'done' : ''} ${mealDragClass(dv, mi)}`}
+              style={{ animationDelay: `${mi * 40}ms`, translate: shiftOf(dv, mi) }}
+            >
               <div className="meal-head">
                 <div className="meal-title">
-                  <h2>{SLOT_LABEL[meal.slot]}</h2>
+                  <h2>{SLOT_LABEL[day.meals[pos].slot]}</h2>
                   <p className="meal-sub">
                     {tpl ? tpl.nombre : 'Personalizada'} · <span className="num">{Math.round(mt.kcal)}</span> kcal
                   </p>
@@ -263,7 +295,7 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay, onSaveP
                   {meal.items.map((it, ii) => {
                     const g = gramsLabel(it);
                     return (
-                      <li key={`${it.foodId}-${ii}`}>
+                      <li key={`${it.foodId}-${ii}`} data-food data-meal={mi} data-item={ii} className={foodDragClass(dv, mi, ii, meal.items.length)}>
                         <SwipeRow
                           onTap={() => setEditing({ meal: mi, item: ii })}
                           actions={[
@@ -316,7 +348,7 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay, onSaveP
           );
         })}
 
-        <p className="hint center">Desliza un alimento a la izquierda para duplicarlo, moverlo o eliminarlo.</p>
+        <p className="hint center">Mantén pulsada una comida o un alimento para arrastrarlo. Desliza un alimento a la izquierda para duplicarlo, moverlo o eliminarlo.</p>
       </div>
 
       {/* Selector de día en la zona del pulgar */}
@@ -422,6 +454,53 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay, onSaveP
       </BottomSheet>
     </PullToRefresh>
   );
+}
+
+/* ---------- Arrastrar: clases y desplazamientos según el gesto ---------- */
+
+/** Posición en la que quedaría la comida `mi` si se soltara ahora (para su título). */
+function previewPosition(v: DragView | null, mi: number): number {
+  if (v?.phase !== 'dragging' || v.source.kind !== 'meal' || v.target?.kind !== 'meal') return mi;
+  const from = v.source.meal;
+  const to = v.target.index;
+  if (mi === from) return to;
+  if (from < to && mi > from && mi <= to) return mi - 1;
+  if (to < from && mi >= to && mi < from) return mi + 1;
+  return mi;
+}
+
+/** Las demás tarjetas se apartan para dejar hueco a la que se arrastra. */
+function shiftOf(v: DragView | null, mi: number): string | undefined {
+  if (v?.phase !== 'dragging' || v.source.kind !== 'meal' || mi === v.source.meal) return undefined;
+  const d = previewPosition(v, mi) - mi;
+  return d ? `0 ${d * (v.shift ?? 0)}px` : undefined;
+}
+
+function mealDragClass(v: DragView | null, mi: number): string {
+  if (!v) return '';
+  const own = v.source.meal === mi;
+  if (v.source.kind === 'meal') {
+    if (own) return v.phase === 'dragging' ? 'lifted' : 'charging';
+    return v.phase === 'dragging' ? 'shiftable' : '';
+  }
+  if (v.phase !== 'dragging') return '';
+  const cls = own ? 'holds-drag' : '';
+  return v.target?.kind === 'food' && v.target.meal === mi ? `${cls} drop-target` : cls;
+}
+
+function foodDragClass(v: DragView | null, mi: number, ii: number, count: number): string | undefined {
+  if (v?.source.kind !== 'food') return undefined;
+  const src = v.source;
+  if (src.meal === mi && src.item === ii) return v.phase === 'dragging' ? 'lifted' : 'charging';
+  const t = v.target;
+  if (v.phase !== 'dragging' || t?.kind !== 'food' || t.meal !== mi) return undefined;
+  // índice de esta fila contando sin la arrastrada
+  const k = src.meal === mi && ii > src.item ? ii - 1 : ii;
+  const n = src.meal === mi ? count - 1 : count;
+  if (t.index === src.item && t.meal === src.meal) return undefined;
+  if (k === t.index) return 'drop-before';
+  if (t.index === n && k === n - 1) return 'drop-after';
+  return undefined;
 }
 
 function ItemSheet({

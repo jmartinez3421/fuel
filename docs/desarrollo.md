@@ -9,7 +9,7 @@ App de dietas personal para mejorar el rendimiento en el gimnasio. React + Vite 
 - **Formulario interactivo** (7 pasos): datos físicos, objetivo y ritmo, actividad y entrenos, comidas por día de la semana, intolerancias (lactosa, fructosa, sorbitol, fructanos, trigo, legumbres) con preguntas sencillas, alergias, estilo de dieta y alimentos favoritos / que no gustan / que sientan mal.
 - **Calorías y macros** según la especificación nutricional: Mifflin-St Jeor (o Katch-McArdle con % de grasa), factor de actividad, ritmo semanal, proteína en g/kg, grasa 25 %, hidratos el resto; más hidratos los días de entreno y alrededor de la sesión.
 - **Plan de 7 días**: al abrir la app se generan los días que falten (hoy + 6). Cada comida rellena una plantilla de "combinaciones con sentido" (alimentos + gramos, sin recetas) y respeta la lactosa máxima por comida y las raciones limitadas.
-- **Edición sencilla**: cambiar gramos, cambiar un alimento por otro del mismo hueco (recalcula cantidades), pedir otra opción, añadir, duplicar, mover o eliminar (con deshacer), y bloquear días para que no se rehagan solos.
+- **Edición sencilla**: cambiar gramos, cambiar un alimento por otro del mismo hueco (recalcula cantidades), pedir otra opción, añadir, duplicar, mover o eliminar (con deshacer), arrastrar comidas y alimentos (mantener pulsado hasta que la tarjeta se llena de luz), y bloquear días para que no se rehagan solos.
 - **Revisión semanal** de 5 preguntas que ajusta las calorías según la evolución del peso.
 - **Lista de la compra** de los 7 días.
 
