@@ -206,7 +206,7 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay, onSaveP
           return (
             <section key={mi} className={`card meal ${meal.done ? 'done' : ''}`} style={{ animationDelay: `${mi * 40}ms` }}>
               <div className="meal-head">
-                <div>
+                <div className="meal-title">
                   <h2>{SLOT_LABEL[meal.slot]}</h2>
                   <p className="meal-sub">
                     {tpl ? tpl.nombre : 'Personalizada'} · <span className="num">{Math.round(mt.kcal)}</span> kcal
@@ -234,6 +234,11 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay, onSaveP
                       onClick={() => toggleFavorite(mi)}
                     >
                       <IconHeart filled={fav} />
+                    </button>
+                  )}
+                  {meal.items.length > 0 && (
+                    <button className="check pressable" aria-label="No me gusta: no volver a proponerla" onClick={() => dislike(mi)}>
+                      <IconThumbDown />
                     </button>
                   )}
                   <button
@@ -290,11 +295,6 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay, onSaveP
                     }}
                   >
                     <IconRecipe /> Receta
-                  </button>
-                )}
-                {meal.items.length > 0 && (
-                  <button className="btn ghost pressable icon-only" aria-label="No me gusta: no volver a proponerla" onClick={() => dislike(mi)}>
-                    <IconThumbDown />
                   </button>
                 )}
                 <button

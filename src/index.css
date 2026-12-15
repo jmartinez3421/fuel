@@ -442,6 +442,10 @@ button.tag::after {
   gap: var(--s-3);
   padding: 0 var(--s-1) var(--s-2);
 }
+.meal-title {
+  flex: 1;
+  min-width: 0;
+}
 .meal-sub {
   font-size: var(--fs-sm);
   color: var(--text-3);
@@ -466,6 +470,7 @@ button.tag::after {
 }
 .meal-head-actions {
   display: flex;
+  flex-shrink: 0;
   gap: var(--s-2);
 }
 .check.fav.on {
@@ -474,10 +479,6 @@ button.tag::after {
 }
 .meal-batch {
   margin-top: var(--s-2);
-}
-.meal-actions .btn.icon-only {
-  min-width: var(--tap);
-  justify-content: center;
 }
 .food-list {
   list-style: none;
@@ -504,6 +505,7 @@ button.tag::after {
 }
 .meal-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--s-1);
   border-top: 1px solid var(--hairline);
