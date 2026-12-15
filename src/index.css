@@ -620,6 +620,11 @@ button.tag::after {
   background: var(--surface);
   border-top-color: transparent;
 }
+/* Levantada parece una tarjeta suelta: más aire a los lados que en la lista */
+.food-list li.lifted .food-row {
+  padding: 0 var(--s-4);
+  transition: padding var(--t-press) var(--ease-out);
+}
 .food-list li.lifted + li {
   border-top-color: transparent;
 }
