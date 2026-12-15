@@ -1,11 +1,18 @@
 import { useState } from 'react';
 import { STEPS, defaultProfile, validStep } from '../components/ProfileSteps';
 import type { Profile } from '../types';
+import { useBackHandler } from '../lib/backButton';
 
 export function Onboarding({ onDone }: { onDone: (p: Profile) => void }) {
   const [p, setP] = useState<Profile>(defaultProfile);
   const [i, setI] = useState(-1);
   const [error, setError] = useState<string | null>(null);
+
+  // Atrás vuelve al paso anterior (en la bienvenida, pregunta si salir)
+  useBackHandler(i >= 0, 'screen', () => {
+    setError(null);
+    setI(i - 1);
+  });
 
   if (i === -1)
     return (
