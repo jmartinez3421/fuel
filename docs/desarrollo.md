@@ -56,7 +56,7 @@ Tras cambiar el código web: `npm run cap:sync` y vuelve a ejecutar desde Androi
 
 ## Capturas del README
 
-Las imágenes de `docs/img/` salen de la app real en el navegador (`npm run dev`) con Playwright, a 390×844 y escala 2, con un perfil de ejemplo guardado en `localStorage` (claves `CapacitorStorage.dietapp.profile`, `CapacitorStorage.dietapp.checkins` y `CapacitorStorage.fuel.shop.lists`).
+Las imágenes de `docs/img/` salen de la app real en el navegador (`npm run dev`) con Playwright, a 390×844 y escala 2, con un perfil de ejemplo guardado en `localStorage` (claves `CapacitorStorage.dietapp.profile`, `CapacitorStorage.dietapp.checkins` y `CapacitorStorage.fuel.shop.lists`). Se guardan a 585×1266 con las esquinas redondeadas. Chromium sin pantalla no pinta el `backdrop-filter`, así que en `receta.png` el desenfoque del fondo de la hoja se aplica después. `hero.png` reutiliza el marco y el fondo de la versión anterior y solo cambia las tres pantallas.
 
 ## Icono y splash
 

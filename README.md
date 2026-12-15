@@ -10,7 +10,7 @@ Calorías y macros calculados para ti, un plan de 7 días que se monta solo,
 la receta de cada comida y la lista de la compra con precios de Mercadona.
 Sin cuentas, sin anuncios y sin conexión: todo se queda en tu móvil.
 
-[![Descargar APK](https://img.shields.io/badge/Descargar-APK%20v1.4.0-0e7a5f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/jmartinez3421/fuel/releases/latest)
+[![Descargar APK](https://img.shields.io/badge/Descargar-APK%20v1.4.1-0e7a5f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/jmartinez3421/fuel/releases/latest)
 
 Android · Español · 100 % local
 
