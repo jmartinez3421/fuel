@@ -7,6 +7,7 @@ import { tap } from '../lib/haptics';
 import { useToast } from '../components/ui/Toast';
 import { IconBell } from '../components/ui/Icons';
 import type { Profile, WeeklyReminder } from '../types';
+import { useBackHandler } from '../lib/backButton';
 
 interface Props {
   profile: Profile;
@@ -22,6 +23,10 @@ export function ProfileScreen({ profile, reminder, onReminder, onSave, onReset }
   const [error, setError] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const t = computeTargets(profile);
+
+  // Atrás cancela la edición o la confirmación de borrado
+  useBackHandler(editing !== null, 'screen', () => setEditing(null));
+  useBackHandler(confirmReset, 'screen', () => setConfirmReset(false));
 
   if (editing !== null) {
     const step = STEPS[editing];

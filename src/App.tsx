@@ -16,6 +16,8 @@ import { BottomSheet } from './components/ui/BottomSheet';
 import { DaySkeleton } from './components/ui/Skeleton';
 import { IconCart, IconDay, IconTrend, IconUser, IconWeek } from './components/ui/Icons';
 import { tap } from './lib/haptics';
+import { exitApp, listenNativeBack, setBackFallback, useBackHandler, handleBack } from './lib/backButton';
+import { setKeepAwake } from './lib/keepAwake';
 
 type Tab = 'hoy' | 'semana' | 'compra' | 'revision' | 'perfil';
 
@@ -32,6 +34,31 @@ export default function App() {
   const [openList, setOpenList] = useState<string | null>(null);
   const [reminder, setReminder] = useState<WeeklyReminder>(DEFAULT_REMINDER);
   const notify = useToast();
+  const [confirmExit, setConfirmExit] = useState(false);
+
+  // Botón/gesto atrás de Android: si no queda nada que cerrar, preguntar antes de salir
+  useEffect(() => {
+    listenNativeBack();
+    setBackFallback(() => setConfirmExit(true));
+    if (import.meta.env.DEV) (window as unknown as { fuelBack: () => boolean }).fuelBack = handleBack;
+    return () => setBackFallback(null);
+  }, []);
+
+  // Desde cualquier otra pestaña, atrás vuelve a «Día»
+  useBackHandler(tab !== 'hoy', 'tab', () => {
+    setTab('hoy');
+    window.scrollTo({ top: 0 });
+  });
+
+  // La pantalla no se apaga sola mientras la app está abierta
+  useEffect(() => {
+    setKeepAwake(true);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') setKeepAwake(true);
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, []);
 
   const saveReminder = useCallback(async (r: WeeklyReminder) => {
     setReminder(r);
@@ -66,7 +93,7 @@ export default function App() {
       }
       return 0;
     },
-    [savePlans],
+    [savePlans]
   );
 
   useEffect(() => {
@@ -112,21 +139,50 @@ export default function App() {
     await savePlans(next);
   };
 
+  const exitSheet = (
+    <BottomSheet
+      open={confirmExit}
+      onClose={() => setConfirmExit(false)}
+      title="¿Salir de Fuel?"
+      footer={
+        <div className="row-2">
+          <button className="btn secondary pressable" onClick={() => setConfirmExit(false)}>
+            Cancelar
+          </button>
+          <button
+            className="btn primary pressable"
+            onClick={() => {
+              setConfirmExit(false);
+              exitApp();
+            }}
+          >
+            Salir
+          </button>
+        </div>
+      }
+    >
+      <p className="sheet-text">Tu plan y tus listas quedan guardados en el móvil.</p>
+    </BottomSheet>
+  );
+
   if (loading) return <DaySkeleton />;
 
   if (!profile)
     return (
-      <Onboarding
-        onDone={async (p) => {
-          setProfile(p);
-          await storage.saveProfile(p);
-          const { plans: next } = ensureWeek(p, {}, {});
-          await savePlans(next);
-          setSelected(toISO(new Date()));
-          setTab('hoy');
-          notify('¡Tu plan de 7 días está listo!');
-        }}
-      />
+      <>
+        <Onboarding
+          onDone={async (p) => {
+            setProfile(p);
+            await storage.saveProfile(p);
+            const { plans: next } = ensureWeek(p, {}, {});
+            await savePlans(next);
+            setSelected(toISO(new Date()));
+            setTab('hoy');
+            notify('¡Tu plan de 7 días está listo!');
+          }}
+        />
+        {exitSheet}
+      </>
     );
 
   return (
@@ -247,10 +303,12 @@ export default function App() {
         }
       >
         <p className="sheet-text">
-          Has cambiado tu perfil. ¿Rehacemos los {regenerableDays(plans)} días de esta semana que no has editado? Los días
-          bloqueados no se tocan.
+          Has cambiado tu perfil. ¿Rehacemos los {regenerableDays(plans)} días de esta semana que no has editado? Los
+          días bloqueados no se tocan.
         </p>
       </BottomSheet>
+
+      {exitSheet}
 
       <nav className="tabbar">
         {(

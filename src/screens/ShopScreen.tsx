@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
 import type { FrequentItem, ListColor, ShopList } from '../types';
 import { FOOD_BY_ID } from '../data/foods';
 import {
@@ -19,7 +19,7 @@ import {
 } from '../lib/lists';
 import { buyAmount } from '../lib/shopping';
 import { formatEuros, listPrice, shopItemPrice } from '../lib/cost';
-import { setKeepAwake } from '../lib/keepAwake';
+import { useBackHandler } from '../lib/backButton';
 import { success, tap } from '../lib/haptics';
 import { BottomSheet } from '../components/ui/BottomSheet';
 import { SwipeRow } from '../components/ui/SwipeRow';
@@ -281,13 +281,8 @@ function ListDetail({
   const s = stats(list);
   const money = listPrice(list.items);
 
-  // Pantalla encendida mientras la lista está abierta
-  useEffect(() => {
-    setKeepAwake(true);
-    return () => {
-      setKeepAwake(false);
-    };
-  }, []);
+  // Atrás vuelve al resumen de listas
+  useBackHandler(true, 'screen', onBack);
 
   const save = (next: ShopList) => onLists(updateList(lists, list.id, () => next));
 

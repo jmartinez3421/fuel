@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { useBackHandler } from '../../lib/backButton';
 
 interface Props {
   open: boolean;
@@ -13,7 +14,7 @@ interface Props {
 
 /**
  * Bottom sheet arrastrable: se cierra deslizando hacia abajo o tocando el
- * fondo difuminado. Apertura/cierre en 320 ms con curva spring suave.
+ * fondo difuminado; también con el botón/gesto atrás de Android. Apertura/cierre en 320 ms con curva spring suave.
  */
 export function BottomSheet({ open, onClose, title, children, footer, tall, dismissible = true }: Props) {
   const [mounted, setMounted] = useState(open);
@@ -21,6 +22,9 @@ export function BottomSheet({ open, onClose, title, children, footer, tall, dism
   const [drag, setDrag] = useState(0);
   const start = useRef<{ y: number; t: number } | null>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
+
+  // El botón/gesto atrás de Android cierra el sheet antes que nada
+  useBackHandler(open, 'sheet', onClose);
 
   useEffect(() => {
     if (open) {
