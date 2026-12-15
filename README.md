@@ -1,57 +1,96 @@
+<div align="center">
+
+<img src="docs/img/icon.png" width="112" alt="Icono de Fuel" />
+
 # Fuel
 
-App de dietas personal para mejorar el rendimiento en el gimnasio. React + Vite + TypeScript + Capacitor. Todos los datos se guardan solo en el móvil.
+**Tu dieta para el gimnasio, hecha a tu medida y lista cada mañana.**
 
-## Qué hace
+Calorías y macros calculados para ti, un plan de 7 días que se monta solo,
+la receta de cada comida y la lista de la compra con precios de Mercadona.
+Sin cuentas, sin anuncios y sin conexión: todo se queda en tu móvil.
 
-- **Formulario interactivo** (7 pasos): datos físicos, objetivo y ritmo, actividad y entrenos, comidas por día de la semana, intolerancias (lactosa, fructosa, sorbitol, fructanos, trigo, legumbres) con preguntas sencillas, alergias, estilo de dieta y alimentos favoritos / que no gustan / que sientan mal.
-- **Calorías y macros** según la especificación nutricional: Mifflin-St Jeor (o Katch-McArdle con % de grasa), factor de actividad, ritmo semanal, proteína en g/kg, grasa 25 %, hidratos el resto; más hidratos los días de entreno y alrededor de la sesión.
-- **Plan de 7 días**: al abrir la app se generan los días que falten (hoy + 6). Cada comida rellena una plantilla de "combinaciones con sentido" (alimentos + gramos, sin recetas) y respeta la lactosa máxima por comida y las raciones limitadas.
-- **Edición sencilla**: cambiar gramos, cambiar un alimento por otro del mismo hueco (recalcula cantidades), pedir otra opción, añadir, duplicar, mover o eliminar (con deshacer), y bloquear días para que no se rehagan solos.
-- **Revisión semanal** de 5 preguntas que ajusta las calorías según la evolución del peso.
-- **Lista de la compra** de los 7 días.
+[![Descargar APK](https://img.shields.io/badge/Descargar-APK%20v1.4.0-0e7a5f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/jmartinez3421/fuel/releases/latest)
 
-## Probar en el ordenador
+Android · Español · 100 % local
 
-```bash
-npm install
-npm run dev          # http://localhost:5173 (usa el modo móvil del navegador)
-npm test             # tests del generador y los cálculos
-```
+<br />
 
-Para verla en el móvil sin instalar nada: `npm run dev:mobile` y abre en el móvil la dirección "Network" que aparece (misma wifi).
+<img src="docs/img/hero.png" width="900" alt="Fuel: semana, día y receta" />
 
-## Instalar en el móvil
+</div>
 
-### Android
-1. Instala [Android Studio](https://developer.android.com/studio).
-2. `npm install && npm run android` (compila, sincroniza y abre Android Studio).
-3. Activa las opciones de desarrollador y la depuración USB en el móvil, conéctalo y pulsa ▶️ Run.
+---
 
-### iPhone (necesita un Mac)
-1. Instala Xcode.
-2. `npm install && npm run ios`.
-3. En Xcode, elige tu Apple ID en *Signing & Capabilities* (vale una cuenta gratuita), conecta el iPhone y pulsa ▶️.
+## Por qué Fuel
 
-Tras cambiar el código web: `npm run cap:sync` y vuelve a ejecutar desde Android Studio o Xcode.
+- 🎯 **Comer para rendir.** Más hidratos los días de entreno y alrededor de la sesión, proteína suficiente para ganar o mantener músculo.
+- 🥗 **Sin recetas que seguir al pie de la letra.** Cada comida son alimentos y gramos que combinan bien; Fuel te dice cómo cocinarlos.
+- 🌿 **Pensada para intolerancias.** La lactosa y la fructosa se controlan por grado, comida a comida.
+- 🛒 **Del plan al carrito en un toque.** La compra de la semana sale sola, con lo que cuesta.
+- 🔒 **Tus datos son tuyos.** Nada sale del teléfono.
 
-## Estructura
+## Funcionalidades
 
-- `src/data/alimentos.json`: base de 87 alimentos y plantillas de comida (de la especificación nutricional).
-- `src/lib/nutritionConfig.ts`: todos los parámetros nutricionales en un sitio.
-- `src/lib/planner.ts`: generador de comidas y semana.
-- `src/lib/foodFilter.ts`, `src/lib/tolerance.ts`: intolerancias, alergias y preferencias.
-- `src/components/ui/`: componentes nativos (bottom sheet, swipe, toasts, anillo, skeleton…).
-- `docs/design-system.md`: reglas de diseño obligatorias.
+### Un plan que se ajusta a ti
+Responde un formulario de preguntas sencillas (datos físicos, objetivo y ritmo, entrenos por día, comidas al día, estilo de dieta y alimentos que te gustan o te sientan mal) y Fuel calcula tus calorías y macros. Cada vez que abres la app tienes los próximos **7 días** planificados, con el objetivo de cada día y lo que llevas.
 
-> Estimación orientativa: no sustituye a un dietista-nutricionista.
+<p align="center">
+  <img src="docs/img/dia.png" width="230" alt="Vista del día con calorías y macros" />
+  <img src="docs/img/semana.png" width="230" alt="Semana de 7 días en modo oscuro" />
+  <img src="docs/img/perfil.png" width="230" alt="Perfil con objetivo diario" />
+</p>
 
-## Icono y splash
+### Intolerancias por grado
+No es un sí o no. Fuel te hace preguntas fáciles («¿te sienta bien un yogur?», «¿y el ajo y la cebolla?») y ajusta la **lactosa máxima por comida** y los alimentos con **fructosa**, sorbitol o fructanos según lo que toleras. También respeta alergias y el estilo de dieta (omnívoro, pescetariano, vegetariano…).
 
-Fuentes en `assets/` (icono hoja-llama, splash claro y oscuro). Para regenerar todos los tamaños de Android e iOS:
+### La receta de cada comida
+Toca **Receta** y Fuel escribe los pasos con tus gramos reales: qué cocer, cuánto tiempo y cómo juntarlo. Solo añade sal, pimienta, especias y agua, nada que no esté en tu plan.
 
-```bash
-npx capacitor-assets generate --android --ios --iconBackgroundColor '#0e7a5f' --iconBackgroundColorDark '#0e7a5f' --splashBackgroundColor '#f4f5f7' --splashBackgroundColorDark '#0b0c0f'
-```
+<p align="center">
+  <img src="docs/img/comida.png" width="230" alt="Comida con su tanda de tuppers" />
+  <img src="docs/img/receta.png" width="230" alt="Receta generada con pasos" />
+</p>
 
-Después, deja `android/app/src/main/res/mipmap-anydpi-v26/ic_launcher*.xml` sin `inset` (el generador lo añade y encoge el icono) y revisa el diff de `AndroidManifest.xml`.
+### Cocina por tandas
+Elige cada cuántos días cocinas y Fuel repite la comida y la cena en **tuppers**: el día de cocinar la receta es para toda la tanda y los días siguientes ves qué tupper toca.
+
+### Edítalo todo en segundos
+Cambia gramos, cambia un alimento por otro del mismo hueco (recalcula las cantidades), pide **otra opción**, añade, mueve o elimina con deshacer, y bloquea días para que no se rehagan. Marca comidas como **favoritas** para que vuelvan a salir o con 👎 para no verlas más.
+
+### Lista de la compra con precios
+Fuel junta lo que necesitas para la semana, en envases de **Mercadona** y con su precio, y lo pasas a tus listas con un toque. Puedes tener varias listas, añadir lo que quieras a mano e **importar tus listas de Kesta**. Con el presupuesto **«Ajustado»** el plan prioriza los alimentos más baratos.
+
+<p align="center">
+  <img src="docs/img/lista-dieta.png" width="230" alt="Lista de la compra de los 7 días con precios" />
+  <img src="docs/img/compra.png" width="230" alt="Lista de Mercadona en modo oscuro" />
+</p>
+
+### Pesaje semanal y tendencia
+Una vez por semana, cinco preguntas rápidas: peso, cuánto has seguido el plan, energía, hambre y qué te ha sentado mal. Fuel calcula la **tendencia** de las últimas semanas y ajusta las calorías. Un **aviso** en el móvil te recuerda el día que toca.
+
+<p align="center">
+  <img src="docs/img/tendencia.png" width="230" alt="Tendencia de peso e historial" />
+  <img src="docs/img/dia-oscuro.png" width="230" alt="Vista del día en modo oscuro" />
+</p>
+
+### Se siente nativa
+Modo claro y oscuro automático, **icono temático** de Android, gesto atrás del sistema, vibración al tocar, hojas inferiores, animaciones suaves y pantalla siempre encendida mientras haces la compra.
+
+## Descarga
+
+1. Abre la [última versión en Releases](https://github.com/jmartinez3421/fuel/releases/latest) (ahora mismo **v1.4.0**).
+2. Descarga `fuel-1.4.0.apk` en el móvil Android.
+3. Ábrelo y permite instalar apps de esta fuente si te lo pide.
+
+Para actualizar, instala el APK nuevo encima: tus datos se mantienen.
+
+## Novedades de la v1.4.0
+
+- Pesaje semanal con tendencia y aviso por notificación.
+- Comidas favoritas y descartadas.
+- Cocinar por tandas en tuppers.
+
+---
+
+<sub>Estimación orientativa: no sustituye a un dietista-nutricionista. · ¿Quieres compilarla o tocar el código? Mira la [documentación técnica](docs/desarrollo.md) y el [design system](docs/design-system.md).</sub>
