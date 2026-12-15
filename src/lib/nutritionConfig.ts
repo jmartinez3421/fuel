@@ -67,6 +67,8 @@ export const CHECKIN = {
   stepDown: 125,
   maxAbsAdjust: 600, // PROVISIONAL: tope del ajuste acumulado
   recalcBmrIfWeightChangeKg: 2,
+  /** días de pesajes con los que se calcula la tendencia */
+  trendWindowDays: 28,
 };
 
 /**
@@ -201,3 +203,9 @@ export const PERISHABLE_DAYS: Record<string, number> = {
 
 /** Cuánto más se prefiere un alimento con un envase abierto que hay que gastar. */
 export const LEFTOVER_WEIGHT = 25;
+
+/** Comidas favoritas: probabilidad de proponer una si encaja y máximo de veces por semana. */
+export const FAVORITE_MEAL = { chance: 0.5, maxPerWeek: 2, maxExtraError: 0.12 };
+
+/** Cocinar por tandas: días máximos que aguanta un tupper en la nevera. */
+export const BATCH_MAX_DAYS = 3;

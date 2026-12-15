@@ -231,6 +231,12 @@ export function ActivityStep({ value: p, onChange }: StepProps) {
 /* 4. Comidas */
 const VARIETY_LABEL = { variada: 'Variadas', basica: 'Básicas' } as const;
 const BUDGET_LABEL = { ajustado: 'Ajustado', normal: 'Normal', libre: 'Sin límite' } as const;
+const BATCH_LABEL = { '1': 'Cada día', '2': 'Para 2 días', '3': 'Para 3 días' } as const;
+const BATCH_HINT: Record<keyof typeof BATCH_LABEL, string> = {
+  '1': 'Comida y cena cambian cada día.',
+  '2': 'Comida y cena se repiten 2 días seguidos con los mismos gramos: cocinas una vez y llenas 2 tuppers.',
+  '3': 'Comida y cena se repiten 3 días seguidos con los mismos gramos: cocinas una vez y llenas 3 tuppers (aguantan 3 días en la nevera).',
+};
 const BUDGET_HINT = {
   ajustado: 'Prioriza lo que da más por menos: pollo, huevos, legumbres, atún, arroz, pasta, patata, avena y fruta de temporada. Los alimentos caros salen poco.',
   normal: 'Tiene en cuenta el precio, pero sin renunciar a algo de pescado o fruta más cara de vez en cuando.',
@@ -285,6 +291,14 @@ export function MealsStep({ value: p, onChange }: StepProps) {
       </Question>
       <Question title="¿Cuánto quieres gastar en la compra?" hint={BUDGET_HINT[p.budget ?? 'libre']}>
         <Options row options={BUDGET_LABEL} value={p.budget ?? 'libre'} onChange={(budget) => onChange({ ...p, budget })} />
+      </Question>
+      <Question title="¿Cocinas por tandas?" hint={BATCH_HINT[String(p.batchDays ?? 1) as keyof typeof BATCH_LABEL]}>
+        <Options
+          row
+          options={BATCH_LABEL}
+          value={String(p.batchDays ?? 1) as keyof typeof BATCH_LABEL}
+          onChange={(v) => onChange({ ...p, batchDays: Number(v) })}
+        />
       </Question>
     </>
   );

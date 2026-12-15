@@ -1,15 +1,22 @@
 import { useState } from 'react';
 import { MacroLine, STEPS, validStep } from '../components/ProfileSteps';
 import { computeTargets } from '../lib/nutrition';
-import type { Profile } from '../types';
+import { WEEKDAYS, WEEKDAYS_SHORT } from '../lib/labels';
+import { ensurePermission, reminderAvailable } from '../lib/reminder';
+import { tap } from '../lib/haptics';
+import { useToast } from '../components/ui/Toast';
+import { IconBell } from '../components/ui/Icons';
+import type { Profile, WeeklyReminder } from '../types';
 
 interface Props {
   profile: Profile;
+  reminder: WeeklyReminder;
+  onReminder: (r: WeeklyReminder) => void;
   onSave: (p: Profile) => void;
   onReset: () => void;
 }
 
-export function ProfileScreen({ profile, onSave, onReset }: Props) {
+export function ProfileScreen({ profile, reminder, onReminder, onSave, onReset }: Props) {
   const [editing, setEditing] = useState<number | null>(null);
   const [draft, setDraft] = useState<Profile>(profile);
   const [error, setError] = useState<string | null>(null);
@@ -77,6 +84,7 @@ export function ProfileScreen({ profile, onSave, onReset }: Props) {
           </button>
         ))}
       </div>
+      <ReminderCard reminder={reminder} onChange={onReminder} />
       <p className="muted small disclaimer">
         Esta app da una estimación orientativa y no sustituye a un dietista-nutricionista.
       </p>
@@ -98,5 +106,80 @@ export function ProfileScreen({ profile, onSave, onReset }: Props) {
         </button>
       )}
     </div>
+  );
+}
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+/** Aviso semanal para pesarse y hacer la revisión (notificación local del móvil). */
+function ReminderCard({ reminder: r, onChange }: { reminder: WeeklyReminder; onChange: (r: WeeklyReminder) => void }) {
+  const toast = useToast();
+  const available = reminderAvailable();
+  const toggle = async () => {
+    tap();
+    if (r.enabled) {
+      onChange({ ...r, enabled: false });
+      return;
+    }
+    if (!(await ensurePermission())) {
+      toast(available ? 'Permite las notificaciones de Fuel en los ajustes del móvil' : 'El aviso solo funciona en la app instalada');
+      return;
+    }
+    onChange({ ...r, enabled: true });
+    toast(`Te avisaremos los ${WEEKDAYS[r.weekday].toLowerCase()} a las ${pad(r.hour)}:${pad(r.minute)}`);
+  };
+  return (
+    <section className="card reminder">
+      <div className="reminder-head">
+        <span className="reminder-icon">
+          <IconBell />
+        </span>
+        <div>
+          <h3>Aviso de revisión semanal</h3>
+          <p className="muted small">Un recordatorio para pesarte en ayunas y hacer la revisión.</p>
+        </div>
+      </div>
+      <div className="options row">
+        <button className={`option pressable ${!r.enabled ? 'selected' : ''}`} onClick={() => r.enabled && toggle()}>
+          Desactivado
+        </button>
+        <button className={`option pressable ${r.enabled ? 'selected' : ''}`} onClick={() => !r.enabled && toggle()}>
+          Activado
+        </button>
+      </div>
+      {r.enabled && (
+        <>
+          <div className="weekday-pick" role="radiogroup" aria-label="Día del aviso">
+            {WEEKDAYS_SHORT.map((d, i) => (
+              <button
+                key={d}
+                role="radio"
+                aria-checked={r.weekday === i}
+                aria-label={WEEKDAYS[i]}
+                className={r.weekday === i ? 'selected' : ''}
+                onClick={() => {
+                  tap();
+                  onChange({ ...r, weekday: i });
+                }}
+              >
+                {d}
+              </button>
+            ))}
+          </div>
+          <div className="input-row">
+            <input
+              type="time"
+              aria-label="Hora del aviso"
+              value={`${pad(r.hour)}:${pad(r.minute)}`}
+              onChange={(e) => {
+                const [h, m] = e.target.value.split(':').map(Number);
+                if (Number.isFinite(h) && Number.isFinite(m)) onChange({ ...r, hour: h, minute: m });
+              }}
+            />
+          </div>
+        </>
+      )}
+      {!available && <p className="muted small">Solo funciona en la app instalada en el móvil.</p>}
+    </section>
   );
 }

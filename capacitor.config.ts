@@ -13,6 +13,11 @@ const config: CapacitorConfig = {
     StatusBar: {
       overlaysWebView: true,
     },
+    LocalNotifications: {
+      // aviso semanal: icono de la hoja-llama en monocromo y el verde de la app
+      smallIcon: 'ic_launcher_monochrome',
+      iconColor: '#0E7A5F',
+    },
   },
   ios: {
     contentInset: 'never',

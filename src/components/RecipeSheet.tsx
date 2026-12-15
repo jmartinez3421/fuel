@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { SLOT_LABEL } from '../lib/labels';
 import { sumItems } from '../lib/planner';
-import { buildRecipe } from '../lib/recipe';
+import { buildBatchRecipe } from '../lib/recipe';
 import { tap } from '../lib/haptics';
 import type { Meal, Profile } from '../types';
 import { BottomSheet } from './ui/BottomSheet';
@@ -25,7 +25,7 @@ export function RecipeSheet({ profile, meal, onClose, onToggleDone }: Props) {
   const [cur, setCur] = useState(meal);
   if (meal && meal !== cur) setCur(meal);
 
-  const recipe = useMemo(() => (cur ? buildRecipe(cur, profile) : null), [cur, profile]);
+  const recipe = useMemo(() => (cur ? buildBatchRecipe(cur, profile) : null), [cur, profile]);
   const macros = useMemo(() => sumItems(cur?.items ?? []), [cur]);
   const [doneSteps, setDoneSteps] = useState<Set<number>>(new Set());
   const [prevKey, setPrevKey] = useState('');
@@ -69,6 +69,11 @@ export function RecipeSheet({ profile, meal, onClose, onToggleDone }: Props) {
             <span className="tag">
               <span className="num">{Math.round(macros.kcal)}</span> kcal
             </span>
+            {cur.batch && cur.batch.n === 1 && cur.batch.of > 1 && (
+              <span className="tag accent">
+                <span className="num">{cur.batch.of}</span> tuppers
+              </span>
+            )}
           </div>
           <MacroPills p={macros.p} c={macros.c} f={macros.f} />
 

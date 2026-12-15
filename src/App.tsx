@@ -6,9 +6,10 @@ import { CheckInScreen } from './screens/CheckInScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
 import { ShopScreen } from './screens/ShopScreen';
 import { storage } from './lib/storage';
-import { ensureWeek, regenerableDays } from './lib/planner';
+import { ensureWeek, regenerableDays, syncBatches } from './lib/planner';
+import { applyReminder, DEFAULT_REMINDER, onReminderTap } from './lib/reminder';
 import { toISO } from './lib/dates';
-import type { CheckIn, DayPlan, FrequentItem, Profile, ShopList } from './types';
+import type { CheckIn, DayPlan, FrequentItem, Profile, ShopList, WeeklyReminder } from './types';
 import type { Suggestion } from './lib/checkin';
 import { useToast } from './components/ui/Toast';
 import { BottomSheet } from './components/ui/BottomSheet';
@@ -29,7 +30,17 @@ export default function App() {
   const [lists, setLists] = useState<ShopList[]>([]);
   const [frequent, setFrequent] = useState<FrequentItem[]>([]);
   const [openList, setOpenList] = useState<string | null>(null);
+  const [reminder, setReminder] = useState<WeeklyReminder>(DEFAULT_REMINDER);
   const notify = useToast();
+
+  const saveReminder = useCallback(async (r: WeeklyReminder) => {
+    setReminder(r);
+    await storage.saveReminder(r);
+    await applyReminder(r).catch(() => undefined);
+  }, []);
+
+  // Tocar el aviso semanal abre la revisión
+  useEffect(() => onReminderTap(() => setTab('revision')), []);
 
   const savePlans = useCallback(async (next: Record<string, DayPlan>) => {
     setPlans(next);
@@ -60,13 +71,15 @@ export default function App() {
 
   useEffect(() => {
     (async () => {
-      const [p, pl, ch, ls, fr] = await Promise.all([
+      const [p, pl, ch, ls, fr, rm] = await Promise.all([
         storage.loadProfile(),
         storage.loadPlans(),
         storage.loadCheckins(),
         storage.loadLists(),
         storage.loadFrequent(),
+        storage.loadReminder(),
       ]);
+      if (rm) setReminder(rm);
       setCheckins(ch);
       setLists(ls);
       setFrequent(fr);
@@ -125,7 +138,11 @@ export default function App() {
             plans={plans}
             selected={plans[selected] ? selected : toISO(new Date())}
             onSelect={setSelected}
-            onSaveDay={(d) => savePlans({ ...plans, [d.date]: d })}
+            onSaveDay={(d) => savePlans(syncBatches(profile, { ...plans, [d.date]: d }, d.date))}
+            onSaveProfile={(p) => {
+              setProfile(p);
+              storage.saveProfile(p);
+            }}
           />
         )}
         {tab === 'semana' && (
@@ -180,12 +197,15 @@ export default function App() {
         {tab === 'perfil' && (
           <ProfileScreen
             profile={profile}
+            reminder={reminder}
+            onReminder={saveReminder}
             onSave={(p) => {
               if (regenerableDays(plans) > 0) setPendingProfile(p);
               else applyProfile(p, false);
             }}
             onReset={async () => {
               await storage.clearAll();
+              await saveReminder(DEFAULT_REMINDER);
               setProfile(null);
               setPlans({});
               setCheckins([]);

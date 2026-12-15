@@ -8,7 +8,48 @@ export interface Suggestion {
   reasons: string[];
 }
 
-const daysBetween = (a: string, b: string) => (fromISO(b).getTime() - fromISO(a).getTime()) / 86400000;
+const daysBetween = (a: string, b: string) => Math.round((fromISO(b).getTime() - fromISO(a).getTime()) / 86400000);
+
+export interface WeightPoint {
+  date: string;
+  weightKg: number;
+}
+
+export interface TrendPoint extends WeightPoint {
+  /** peso de la tendencia ese día (recta ajustada a las últimas semanas) */
+  trend: number;
+  /** kg por semana según la tendencia; null si aún no hay datos suficientes */
+  weeklyKg: number | null;
+}
+
+/**
+ * Tendencia del peso en un pesaje: recta de mínimos cuadrados con los pesajes
+ * de las últimas `windowDays` (4 semanas). Así un pesaje suelto con más agua
+ * o menos no cambia el resultado, y la pendiente no se retrasa como una media.
+ */
+export function trendAt(points: WeightPoint[], idx: number, windowDays: number = CHECKIN.trendWindowDays): TrendPoint {
+  const cur = points[idx];
+  const win = points.slice(0, idx + 1).filter((c) => daysBetween(c.date, cur.date) <= windowDays);
+  const xs = win.map((c) => daysBetween(cur.date, c.date)); // ≤ 0, hoy = 0
+  const span = -Math.min(...xs);
+  if (win.length < 2 || span < 7) return { ...cur, trend: cur.weightKg, weeklyKg: null };
+  const mx = xs.reduce((a, b) => a + b, 0) / xs.length;
+  const my = win.reduce((a, c) => a + c.weightKg, 0) / win.length;
+  let num = 0;
+  let den = 0;
+  win.forEach((c, i) => {
+    num += (xs[i] - mx) * (c.weightKg - my);
+    den += (xs[i] - mx) ** 2;
+  });
+  const slope = den > 0 ? num / den : 0; // kg por día
+  return { ...cur, trend: my - slope * mx, weeklyKg: slope * 7 };
+}
+
+/** Tendencia de todos los pesajes (ordenados por fecha). */
+export function weightTrend(points: WeightPoint[]): TrendPoint[] {
+  const sorted = [...points].sort((a, b) => a.date.localeCompare(b.date));
+  return sorted.map((_, i) => trendAt(sorted, i));
+}
 
 /**
  * Revisión semanal (spec, "Adaptación continua"). Compara el ritmo real de
@@ -33,11 +74,14 @@ export function suggestAdjustment(p: Profile, history: CheckIn[], now: Omit<Chec
       reasons.push('Energía muy baja en los entrenos: subimos un poco las calorías.');
     }
   } else {
-    const weeks = daysBetween(ref.date, now.date) / 7;
-    const rate = ((now.weightKg - ref.weightKg) / ref.weightKg) * 100 / weeks;
+    // ritmo según la tendencia de las últimas semanas (incluido el pesaje de referencia)
+    const series = [...points.filter((c) => c.date < now.date), { date: now.date, weightKg: now.weightKg }];
+    const window = Math.max(CHECKIN.trendWindowDays, daysBetween(ref.date, now.date));
+    const t = trendAt(series, series.length - 1, window);
+    const rate = (((t.weeklyKg ?? 0) / t.trend) * 100);
     const txt = `${rate >= 0 ? '+' : ''}${rate.toFixed(2)} % por semana (objetivo ${target >= 0 ? '+' : ''}${target} %)`;
     if (Math.abs(rate - target) <= CHECKIN.tolerancePct) {
-      reasons.push(`Tu peso va a ${txt}: vas al ritmo previsto. 👍`);
+      reasons.push(`La tendencia de tu peso va a ${txt}: vas al ritmo previsto. 👍`);
       if (now.energy <= 2) {
         kcal += CHECKIN.stepUp;
         reasons.push('Aun así, la energía está baja: subimos un poco las calorías.');
@@ -47,15 +91,15 @@ export function suggestAdjustment(p: Profile, history: CheckIn[], now: Omit<Chec
       kcal += CHECKIN.stepUp;
       reasons.push(
         p.goal === 'ganar'
-          ? `Tu peso va a ${txt}: no estás ganando lo previsto, subimos calorías.`
-          : `Tu peso va a ${txt}: bajas más rápido de lo previsto, subimos calorías.`,
+          ? `La tendencia de tu peso va a ${txt}: no estás ganando lo previsto, subimos calorías.`
+          : `La tendencia de tu peso va a ${txt}: bajas más rápido de lo previsto, subimos calorías.`,
       );
     } else {
       kcal -= p.goal === 'ganar' ? 100 : CHECKIN.stepDown;
       reasons.push(
         p.goal === 'ganar'
-          ? `Tu peso va a ${txt}: ganas más rápido de lo previsto, bajamos un poco.`
-          : `Tu peso va a ${txt}: no está bajando lo previsto, bajamos un poco las calorías.`,
+          ? `La tendencia de tu peso va a ${txt}: ganas más rápido de lo previsto, bajamos un poco.`
+          : `La tendencia de tu peso va a ${txt}: no está bajando lo previsto, bajamos un poco las calorías.`,
       );
       if (now.energy <= 2) {
         kcal = Math.max(kcal, 0);
