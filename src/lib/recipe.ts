@@ -710,3 +710,51 @@ export function buildRecipe(meal: Meal, profile: Profile): Recipe {
     tips,
   };
 }
+
+const WEEKDAY_NAME = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+const listOf = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}` : xs[0] ?? '');
+
+/**
+ * Receta de una comida cocinada por tandas. El día que se cocina, la receta
+ * es para todos los tuppers (gramos × tuppers) y termina repartiéndolos; los
+ * acompañamientos (pan, fruta, yogur…) van aparte cada día. Los días
+ * siguientes solo hay que calentar el tupper.
+ */
+export function buildBatchRecipe(meal: Meal, profile: Profile): Recipe {
+  const b = meal.batch;
+  if (!b || b.of < 2) return buildRecipe(meal, profile);
+  const main = meal.items.filter((i) => !i.extra);
+  const side = meal.items.filter((i) => i.extra && FOOD_BY_ID[i.foodId]);
+  const sideText = side.length ? listOf(side.map(qtyOf)) : '';
+
+  if (b.n === 1) {
+    const r = buildRecipe({ ...meal, items: main.map((i) => ({ ...i, grams: i.grams * b.of })) }, profile);
+    const cold = r.method === 'ensalada';
+    const steps = [
+      ...r.steps,
+      `Reparte en ${b.of} tuppers iguales: uno para hoy y ${b.of - 1 === 1 ? 'otro para mañana' : `${b.of - 1} para los próximos días`}.${
+        cold ? ' Guárdalos en la nevera y aliña cada uno al comerlo.' : ' Deja que se templen y guárdalos en la nevera.'
+      }`,
+    ];
+    const tips = sideText ? [`Cada día, aparte: ${sideText}.`, ...r.tips] : r.tips;
+    return { ...r, steps, tips };
+  }
+
+  const r = buildRecipe({ ...meal, items: main }, profile);
+  const day = WEEKDAY_NAME[(new Date(`${b.cookedOn}T12:00:00`).getDay() + 6) % 7];
+  const cold = r.method === 'ensalada';
+  const steps = [
+    `Es el tupper ${b.n} de ${b.of}: lo cocinaste el ${day}.`,
+    cold
+      ? 'Sácalo de la nevera 10 minutos antes y remuévelo.'
+      : 'Caliéntalo en el microondas 2–3 minutos, removiendo a mitad, hasta que esté bien caliente por dentro.',
+  ];
+  if (sideText) steps.push(`Acompáñalo con ${sideText}.`);
+  return {
+    ...r,
+    minutes: 5,
+    ingredients: meal.items.filter((i) => FOOD_BY_ID[i.foodId]).map((i) => ({ foodId: i.foodId, name: FOOD_BY_ID[i.foodId].name, qty: qtyShort(i) })),
+    steps,
+    tips: [],
+  };
+}

@@ -1,12 +1,12 @@
 import { Preferences } from '@capacitor/preferences';
-import type { CheckIn, DayPlan, FrequentItem, Profile, ShopList } from '../types';
+import type { CheckIn, DayPlan, FrequentItem, Profile, ShopList, WeeklyReminder } from '../types';
 import { migrateProfile } from './training';
 
 /**
  * Todo se guarda en el dispositivo. En el móvil usa el almacenamiento nativo
  * de Capacitor; en el navegador cae a localStorage automáticamente.
  */
-const KEYS = { profile: 'dietapp.profile', plans: 'dietapp.plans', checkins: 'dietapp.checkins' };
+const KEYS = { profile: 'dietapp.profile', plans: 'dietapp.plans', checkins: 'dietapp.checkins', reminder: 'fuel.reminder' };
 /** Las listas de la compra no se borran al reiniciar el perfil. */
 const SHOP_KEYS = { lists: 'fuel.shop.lists', frequent: 'fuel.shop.frequent' };
 
@@ -34,6 +34,8 @@ export const storage = {
   savePlans: (p: Record<string, DayPlan>) => setJSON(KEYS.plans, p),
   loadCheckins: () => getJSON<CheckIn[]>(KEYS.checkins, []),
   saveCheckins: (c: CheckIn[]) => setJSON(KEYS.checkins, c),
+  loadReminder: () => getJSON<WeeklyReminder | null>(KEYS.reminder, null),
+  saveReminder: (r: WeeklyReminder) => setJSON(KEYS.reminder, r),
   loadLists: () => getJSON<ShopList[]>(SHOP_KEYS.lists, []),
   saveLists: (l: ShopList[]) => setJSON(SHOP_KEYS.lists, l),
   loadFrequent: () => getJSON<FrequentItem[]>(SHOP_KEYS.frequent, []),

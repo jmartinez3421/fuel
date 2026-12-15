@@ -55,6 +55,10 @@ export interface Profile {
   simpleDiet?: boolean;
   /** Presupuesto: «ajustado» prioriza los alimentos baratos; sin valor = «libre» (como antes). */
   budget?: Budget;
+  /** Cocinar por tandas: comida y cena se repiten igual estos días seguidos (1 = cada día). */
+  batchDays?: number;
+  /** Comidas valoradas: las favoritas vuelven a salir y las que no gustan no se proponen. */
+  mealRatings?: Record<string, MealRating>;
   /** Ajuste acumulado de kcal/día que proponen las revisiones semanales. */
   kcalAdjust: number;
   createdAt: string;
@@ -139,8 +143,34 @@ export interface Macros {
   f: number;
 }
 
+export type Rating = 'favorita' | 'no_gusta';
+
+/** Valoración de una comida (se guarda con sus alimentos para poder repetirla). */
+export interface MealRating {
+  rating: Rating;
+  slot: MealSlot;
+  templateId?: string;
+  /** alimentos principales (sin acompañamientos) y su hueco del plato */
+  foods: string[];
+  holes: (number | undefined)[];
+  /** nombre para mostrarla */
+  label: string;
+  at: string;
+}
+
+/** Comida cocinada por tandas: el mismo tupper varios días seguidos. */
+export interface MealBatch {
+  /** día en que se cocina (YYYY-MM-DD) */
+  cookedOn: string;
+  /** nº de tupper (1 = el día que se cocina) */
+  n: number;
+  /** tuppers de la tanda */
+  of: number;
+}
+
 export interface Meal {
   slot: MealSlot;
+  batch?: MealBatch;
   templateId?: string;
   /** marcada como comida hecha (para el progreso del día) */
   done?: boolean;
@@ -158,6 +188,15 @@ export interface DayPlan {
   /** generado = se puede rehacer solo; editado = el usuario lo tocó y nunca se rehace solo */
   edited: boolean;
   generatedAt: string;
+}
+
+/** Aviso semanal para pesarse y hacer la revisión. */
+export interface WeeklyReminder {
+  enabled: boolean;
+  /** 0 = lunes … 6 = domingo */
+  weekday: number;
+  hour: number;
+  minute: number;
 }
 
 export interface CheckIn {

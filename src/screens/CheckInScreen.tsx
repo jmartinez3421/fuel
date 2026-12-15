@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useBackHandler } from '../lib/backButton';
 import { FOOD_BY_ID } from '../data/foods';
-import { suggestAdjustment, type Suggestion } from '../lib/checkin';
+import { suggestAdjustment, weightTrend, type Suggestion, type TrendPoint } from '../lib/checkin';
 import { addDays, fromISO, prettyDate, toISO } from '../lib/dates';
 import type { CheckIn, DayPlan, Profile } from '../types';
 
@@ -96,7 +96,7 @@ export function CheckInScreen({ profile, plans, history, onApply }: Props) {
 
       <div className="question">
         <h3>1. ¿Cuánto pesas esta semana?</h3>
-        <p className="muted small">Pésate 3 mañanas o más en ayunas y pon la media.</p>
+        <p className="muted small">Pésate en ayunas, nada más levantarte. Con una vez a la semana basta: la tendencia suaviza los días con más agua.</p>
         <div className="input-row">
           <input type="number" inputMode="decimal" value={weight} onChange={(e) => setWeight(parseFloat(e.target.value))} />
           <em>kg</em>
@@ -159,15 +159,17 @@ export function CheckInScreen({ profile, plans, history, onApply }: Props) {
         Ver resultado
       </button>
 
+      {history.length > 0 && <TrendCard history={history} />}
+
       {history.length > 0 && (
         <section className="card">
           <h2>Historial de peso</h2>
-          <ul className="shopping">
+          <ul className="weight-history">
             {[...history].reverse().map((h) => (
               <li key={h.date}>
                 <span>{prettyDate(h.date)}</span>
-                <span className="qty">
-                  {h.weightKg} kg {h.kcalChange ? `· ${h.kcalChange > 0 ? '+' : ''}${h.kcalChange} kcal` : ''}
+                <span className="num">
+                  {kg(h.weightKg)} kg {h.kcalChange ? `· ${h.kcalChange > 0 ? '+' : ''}${h.kcalChange} kcal` : ''}
                 </span>
               </li>
             ))}
@@ -175,5 +177,51 @@ export function CheckInScreen({ profile, plans, history, onApply }: Props) {
         </section>
       )}
     </div>
+  );
+}
+
+const kg = (n: number, d = 1) => n.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+/** Pesajes (puntos) y su tendencia (línea), con el ritmo por semana. */
+function TrendCard({ history }: { history: CheckIn[] }) {
+  const pts: TrendPoint[] = useMemo(() => weightTrend(history), [history]);
+  const last = pts[pts.length - 1];
+  const W = 300;
+  const H = 120;
+  const PAD = 8;
+  const vals = pts.flatMap((p) => [p.weightKg, p.trend]);
+  const lo = Math.min(...vals) - 0.3;
+  const hi = Math.max(...vals) + 0.3;
+  const t0 = fromISO(pts[0].date).getTime();
+  const span = Math.max(1, fromISO(last.date).getTime() - t0);
+  const x = (d: string) => (pts.length === 1 ? W / 2 : PAD + ((fromISO(d).getTime() - t0) / span) * (W - 2 * PAD));
+  const y = (v: number) => PAD + ((hi - v) / (hi - lo)) * (H - 2 * PAD);
+  const line = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.date).toFixed(1)},${y(p.trend).toFixed(1)}`).join(' ');
+  return (
+    <section className="card trend">
+      <h2>Tendencia</h2>
+      <p className="trend-main">
+        <span className="num trend-value">{kg(last.trend)}</span> <span className="unit">kg</span>
+        {last.weeklyKg !== null && (
+          <span className="muted small">
+            {' '}
+            · <span className="num">{last.weeklyKg > 0 ? '+' : last.weeklyKg < 0 ? '−' : ''}{kg(Math.abs(last.weeklyKg), 2)}</span> kg/semana
+          </span>
+        )}
+      </p>
+      {pts.length > 1 && (
+        <svg className="trend-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Pesajes y tendencia de peso">
+          <path d={line} className="trend-line" />
+          {pts.map((p) => (
+            <circle key={p.date} cx={x(p.date)} cy={y(p.weightKg)} r={3.5} className="trend-dot" />
+          ))}
+        </svg>
+      )}
+      <p className="muted small">
+        {last.weeklyKg === null
+          ? 'Con una semana más de pesajes verás hacia dónde va tu peso.'
+          : 'Los puntos son tus pesajes; la línea, la tendencia de las últimas 4 semanas. Es la que usa la revisión para ajustar las calorías.'}
+      </p>
+    </section>
   );
 }

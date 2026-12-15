@@ -78,3 +78,18 @@ export const IconClock = () => (
     <path d="M12 8v4l2.5 2" />
   </svg>
 );
+export const IconHeart = ({ filled }: { filled?: boolean }) => (
+  <svg {...base} fill={filled ? 'currentColor' : 'none'}>
+    <path d="M12 19.5s-7-4.3-7-9.6A3.9 3.9 0 0 1 12 7.6a3.9 3.9 0 0 1 7 2.3c0 5.3-7 9.6-7 9.6z" />
+  </svg>
+);
+export const IconThumbDown = () => (
+  <svg {...base}>
+    <path d="M17 4v10M17 14h2.2a.8.8 0 0 0 .8-.8V4.8a.8.8 0 0 0-.8-.8H8.6a2 2 0 0 0-2 1.6l-1.5 7A2 2 0 0 0 7 15h4l-.8 3.6a1.6 1.6 0 0 0 3 1L17 14" />
+  </svg>
+);
+export const IconBell = () => (
+  <svg {...base}>
+    <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16zM10 20a2 2 0 0 0 4 0" />
+  </svg>
+);

@@ -1,11 +1,13 @@
 import { FOOD_BY_ID, FOODS } from '../data/foods';
 import raw from '../data/alimentos.json';
 import { PLATOS, type Hole, type MealTemplate } from '../data/platos';
-import type { DayPlan, Food, Macros, Meal, MealSlot, Moment, PlanItem, Profile, Role } from '../types';
+import type { DayPlan, Food, Macros, Meal, MealRating, MealSlot, Moment, PlanItem, Profile, Role } from '../types';
 import { allowedFoods, maxGrams } from './foodFilter';
 import {
+  BATCH_MAX_DAYS,
   BIG_MEAL,
   COOKING_OIL,
+  FAVORITE_MEAL,
   LACTOSE_MAX_PER_MEAL,
   LEFTOVER_WEIGHT,
   PERISHABLE_DAYS,
@@ -16,7 +18,7 @@ import { dayTargets, ZERO } from './nutrition';
 import { sessionsOn } from './training';
 import type { TrainingTime } from '../types';
 import { lactoseGrade } from './tolerance';
-import { addDays, toISO, weekdayIndex } from './dates';
+import { addDays, fromISO, toISO, weekdayIndex } from './dates';
 import { cheapWeight, mealCostPenalty, reuseWeight } from './cost';
 
 /* ------------------------------------------------------------------ */
@@ -453,9 +455,22 @@ function tryTemplate(tpl: MealTemplate, slot: MealSlot, target: Macros, ctx: Ctx
       holes.push(hi);
     }
   }
-  let items = solveQuantities(buildItems(foods, holes, tpl), target, ctx.profile);
+  const items = solveQuantities(buildItems(foods, holes, tpl), target, ctx.profile);
+  return { slot, templateId: tpl.id, items: withExtras(tpl, slot, foods, holes, items, target, ctx), target };
+}
 
-  // Si con raciones normales no llega, se añade un acompañamiento en vez de inflar gramos.
+/** Si con raciones normales no llega, se añade un acompañamiento del plato en vez de inflar gramos. */
+function withExtras(
+  tpl: MealTemplate,
+  slot: MealSlot,
+  foods: Food[],
+  holes: number[],
+  start: PlanItem[],
+  target: Macros,
+  ctx: Ctx,
+): PlanItem[] {
+  const moment = SLOT_MOMENT[slot];
+  let items = start;
   for (let hi = 0; hi < tpl.huecos.length; hi++) {
     const h = tpl.huecos[hi];
     if (!h.extra) continue;
@@ -471,7 +486,70 @@ function tryTemplate(tpl: MealTemplate, slot: MealSlot, target: Macros, ctx: Ctx
     holes.push(hi);
     items = solveQuantities(buildItems(foods, holes, tpl), target, ctx.profile);
   }
-  return { slot, templateId: tpl.id, items, target };
+  return items;
+}
+
+/* ------------------------------------------------------------------ */
+/* Comidas valoradas                                                   */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Clave de una comida para valorarla: el plato y sus proteínas e hidratos
+ * principales. Las verduras, grasas y acompañamientos pueden variar.
+ */
+export function mealKey(meal: Pick<Meal, 'templateId' | 'items'>): string {
+  const core = meal.items.filter((it) => !it.extra && (it.role === 'p' || it.role === 'c')).map((it) => it.foodId);
+  const ids = core.length ? core : meal.items.filter((it) => !it.extra).map((it) => it.foodId);
+  return `${meal.templateId ?? 'propia'}:${[...new Set(ids)].sort().join('+')}`;
+}
+
+export function ratingOf(p: Profile, meal: Meal): MealRating | undefined {
+  return meal.items.length ? p.mealRatings?.[mealKey(meal)] : undefined;
+}
+
+/** Guarda (o quita, con `null`) la valoración de una comida. */
+export function rateMeal(p: Profile, meal: Meal, rating: MealRating['rating'] | null, label: string): Profile {
+  const key = mealKey(meal);
+  const mealRatings = { ...(p.mealRatings ?? {}) };
+  if (rating === null) delete mealRatings[key];
+  else {
+    const main = meal.items.filter((it) => !it.extra);
+    mealRatings[key] = {
+      rating,
+      slot: meal.slot,
+      templateId: meal.templateId,
+      foods: main.map((it) => it.foodId),
+      holes: main.map((it) => it.hole),
+      label,
+      at: new Date().toISOString(),
+    };
+  }
+  return { ...p, mealRatings };
+}
+
+const favUsageKey = (key: string) => `fav:${key}`;
+
+/** Rehace una comida favorita con los gramos que pide este objetivo. */
+function buildFavorite(r: MealRating, slot: MealSlot, target: Macros, ctx: Ctx, forceTemplate?: string): Meal | null {
+  if (SLOT_MOMENT[r.slot] !== SLOT_MOMENT[slot]) return null;
+  if (forceTemplate && r.templateId !== forceTemplate) return null;
+  const allowed = new Set(ctx.allowed.map((f) => f.id));
+  if (!r.foods.length || !r.foods.every((id) => allowed.has(id))) return null;
+  const tpl = r.templateId ? TEMPLATE_BY_ID[r.templateId] : undefined;
+  if (r.templateId && (!tpl || !TEMPLATES.includes(tpl))) return null;
+  const foods = r.foods.map((id) => FOOD_BY_ID[id]);
+  // misma proteína principal máx. 1 vez al día y 3 a la semana
+  if (isMainSlot(slot)) {
+    const prot = foods.find((f) => f.role === 'proteina');
+    if (prot && (ctx.usedToday.has(prot.id) || (ctx.weekly[prot.id] ?? 0) >= 3)) return null;
+  }
+  // en dieta básica, solo si lleva el hidrato base de esa toma
+  const baseId = ctx.base?.[slot];
+  if (baseId && allowed.has(baseId) && !r.foods.includes(baseId)) return null;
+  const holes = r.holes.map((h) => h ?? -1);
+  const start = solveQuantities(buildItems(foods, holes, tpl), target, ctx.profile);
+  const items = tpl ? withExtras(tpl, slot, foods, holes, start, target, ctx) : start;
+  return items.length ? { slot, templateId: r.templateId, items, target } : null;
 }
 
 /**
@@ -522,16 +600,40 @@ export function buildMeal(slot: MealSlot, target: Macros, ctx: Ctx, forceTemplat
       if (m && m.items.length) candidates.push(m);
     }
   }
-  if (!candidates.length) return { slot, items: [], target };
-  const scored = candidates.map((m) => ({ m, e: mealError(m, ctx.profile) })).sort((a, b) => a.e - b.e);
+  // las comidas que no gustan no se proponen (si queda alguna otra)
+  const ratings = ctx.profile.mealRatings ?? {};
+  const liked = candidates.filter((m) => ratings[mealKey(m)]?.rating !== 'no_gusta');
+  const pool = liked.length ? liked : candidates;
+  if (!pool.length) return { slot, items: [], target };
+  const scored = pool.map((m) => ({ m, e: mealError(m, ctx.profile) })).sort((a, b) => a.e - b.e);
   const good = scored.filter((x) => x.e <= scored[0].e + 0.06);
-  const chosen = good[Math.floor(Math.random() * good.length)].m;
+  let chosen = good[Math.floor(Math.random() * good.length)].m;
+
+  // las favoritas vuelven a salir, sin pasar de 2 veces por semana ni romper los macros
+  const favs = Object.entries(ratings)
+    .filter(([key, r]) => r.rating === 'favorita' && (ctx.weekly[favUsageKey(key)] ?? 0) < FAVORITE_MEAL.maxPerWeek)
+    .map(([, r]) => buildFavorite(r, slot, target, ctx, forceTemplate))
+    .filter((m): m is Meal => !!m)
+    .map((m) => ({ m, e: mealError(m, ctx.profile) }))
+    .filter((x) => x.e <= scored[0].e + FAVORITE_MEAL.maxExtraError);
+  if (favs.length && Math.random() < FAVORITE_MEAL.chance) {
+    chosen = favs[Math.floor(Math.random() * favs.length)].m;
+  }
+  countMeal(chosen, ctx);
+  return chosen;
+}
+
+/** Apunta lo que usa una comida (variedad de la semana, favoritas, compra). */
+function countMeal(chosen: Meal, ctx: Ctx): void {
+  if (ctx.profile.mealRatings?.[mealKey(chosen)]?.rating === 'favorita') {
+    const k = favUsageKey(mealKey(chosen));
+    ctx.weekly[k] = (ctx.weekly[k] ?? 0) + 1;
+  }
   for (const it of chosen.items) {
     if (it.role === 'p') ctx.weekly[it.foodId] = (ctx.weekly[it.foodId] ?? 0) + 1;
     if (it.role !== 'f') ctx.usedToday.add(it.foodId);
     ctx.basket.add(it.foodId);
   }
-  return chosen;
 }
 
 /**
@@ -548,7 +650,7 @@ function balanceDay(p: Profile, meals: Meal[], target: Macros): Meal[] {
   for (const m of out) for (const i of m.items) scaleOf.set(i, portionScale(m.target.kcal));
   const cap = (i: PlanItem) => capOf(i, p, scaleOf.get(i));
   const adjust = (key: Key, roles: Role[], amount: number) => {
-    const list = out.flatMap((m) => m.items.filter((i) => roles.includes(i.role)));
+    const list = out.filter((m) => !isCooked(m)).flatMap((m) => m.items.filter((i) => roles.includes(i.role)));
     const per = (i: PlanItem) => FOOD_BY_ID[i.foodId][key] / 100;
     const room = (i: PlanItem) => {
       const f = FOOD_BY_ID[i.foodId];
@@ -606,6 +708,7 @@ function topUpDay(p: Profile, meals: Meal[], target: Macros, ctx: Ctx): Meal[] {
     let added = false;
     for (const { i } of order) {
       const m = out[i];
+      if (isCooked(m)) continue;
       const tpl = m.templateId ? TEMPLATE_BY_ID[m.templateId] : undefined;
       if (!tpl || !TEMPLATES.includes(tpl)) continue;
       const moment = SLOT_MOMENT[m.slot];
@@ -720,19 +823,72 @@ function withExtraKcal(t: Macros, kcal: number): Macros {
   return { kcal: t.kcal + kcal, p: t.p, c: t.c + (kcal * share) / 4, f: t.f + (kcal * (1 - share)) / 9 };
 }
 
+/* ------------------------------------------------------------------ */
+/* Cocinar por tandas (tuppers)                                        */
+/* ------------------------------------------------------------------ */
+
+/** Tupper ya cocinado otro día: sus gramos no se tocan, el resto del día se ajusta a él. */
+export const isCooked = (m: Meal) => !!m.batch && m.batch.n > 1;
+
+export const batchDaysOf = (p: Profile) => Math.min(BATCH_MAX_DAYS, Math.max(1, Math.round(p.batchDays ?? 1)));
+
+/**
+ * Tandas fijas en el calendario (p. ej. de 2 en 2 días), para que no se muevan
+ * al rehacer la semana. Devuelve en qué día de su tanda cae una fecha (0 = el
+ * día que se cocina) y cuántos días tiene la tanda.
+ */
+export function batchPosition(p: Profile, date: Date): { pos: number; size: number } {
+  const size = batchDaysOf(p);
+  return { pos: ((dayNumber(date) % size) + size) % size, size };
+}
+
+/**
+ * Tuppers que vienen del día anterior: comida y cena que se cocinaron ayer (o
+ * antes) para más días. Si ayer no hay plan o la tanda ya terminó, no hay.
+ */
+export function batchSources(p: Profile, date: Date, prev?: DayPlan): Partial<Record<MealSlot, Meal>> {
+  const out: Partial<Record<MealSlot, Meal>> = {};
+  if (batchDaysOf(p) < 2 || !prev) return out;
+  if (batchPosition(p, date).pos === 0) return out;
+  for (const m of prev.meals)
+    if (isMainSlot(m.slot) && m.batch && m.batch.n < m.batch.of && m.items.length) out[m.slot] = m;
+  return out;
+}
+
 /**
  * Construye las tomas en orden. Si una no llega a su objetivo con raciones
  * realistas (p. ej. un desayuno con la avena ya en su tope), lo que le falta
  * pasa a las tomas siguientes, repartido según su peso en el día.
  */
-function buildMealsWithCarry(slots: Array<[MealSlot, number]>, targets: Macros[], ctx: Ctx): Meal[] {
+function buildMealsWithCarry(
+  slots: Array<[MealSlot, number]>,
+  targets: Macros[],
+  ctx: Ctx,
+  batch: { from: Partial<Record<MealSlot, Meal>>; cookedOn: string; daysLeft: number },
+): Meal[] {
   const meals: Meal[] = [];
   let carry = 0;
   for (let i = 0; i < slots.length; i++) {
+    const slot = slots[i][0];
     const restW = slots.slice(i).reduce((a, [, w]) => a + w, 0) || 1;
     const add = carry > 0 ? (carry * slots[i][1]) / restW : 0;
     const t = add > 0 ? withExtraKcal(targets[i], add) : targets[i];
-    const m = buildMeal(slots[i][0], t, ctx);
+    const src = batch.from[slot];
+    let m: Meal;
+    if (src?.batch) {
+      // el tupper de la tanda: mismos alimentos y gramos que el día que se cocinó
+      m = {
+        slot,
+        templateId: src.templateId,
+        items: src.items.map((it) => ({ ...it })),
+        target: t,
+        batch: { ...src.batch, n: src.batch.n + 1 },
+      };
+      countMeal(m, ctx);
+    } else {
+      m = buildMeal(slot, t, ctx);
+      if (batch.daysLeft > 1 && isMainSlot(slot) && m.items.length) m.batch = { cookedOn: batch.cookedOn, n: 1, of: batch.daysLeft };
+    }
     meals.push(m);
     const gap = t.kcal - sumItems(m.items).kcal;
     carry = Math.max(0, carry - add + (gap > t.kcal * 0.03 ? gap : 0));
@@ -747,6 +903,8 @@ export function generateDay(
   base?: CarbBase,
   basket = new Set<string>(),
   pantry: Pantry = new Map(),
+  /** plan del día anterior, para seguir con sus tuppers si se cocina por tandas */
+  prev?: DayPlan,
 ): DayPlan {
   const day = dayNumber(date);
   expirePantry(pantry, day);
@@ -756,7 +914,12 @@ export function generateDay(
   const slots = slotsForDay(p, date);
   const targets = splitTargets(target, slots, sessions);
   const ctx = makeCtx(p, weekly, new Set(), p.simpleDiet ? base ?? chooseCarbBase(p) : undefined, basket, pantry, day);
-  const built = buildMealsWithCarry(slots, targets, ctx);
+  const { pos, size } = batchPosition(p, date);
+  const built = buildMealsWithCarry(slots, targets, ctx, {
+    from: batchSources(p, date, prev),
+    cookedOn: toISO(date),
+    daysLeft: size - pos,
+  });
   const meals = topUpDay(p, balanceDay(p, built, target), target, ctx);
   // lo que de verdad se come ese día (ya con los gramos finales) gasta los envases abiertos
   for (const m of meals) for (const it of m.items) consume(pantry, it.foodId, it.grams, day);
@@ -773,6 +936,9 @@ export function regenerateMeal(p: Profile, day: DayPlan, index: number): DayPlan
   // en dieta básica se mantiene el hidrato base y cambian proteína y grasa
   const carb = p.simpleDiet ? mainCarb(day.meals[index]) : undefined;
   meals[index] = buildMeal(slot, day.meals[index].target, makeCtx(p, weekly, used, carb ? { [slot]: carb } : undefined));
+  // si era el día de cocinar la tanda, la nueva comida sigue siendo para varios tuppers
+  const batch = day.meals[index].batch;
+  if (batch && batch.n === 1) meals[index] = { ...meals[index], batch };
   return { ...day, meals, edited: true };
 }
 
@@ -798,11 +964,16 @@ export function ensureWeek(
   const basket = new Set<string>();
   for (const k of keys)
     if (next[k] && !toCreate.includes(k))
-      for (const m of next[k].meals)
+      for (const m of next[k].meals) {
+        if (p.mealRatings?.[mealKey(m)]?.rating === 'favorita') {
+          const fk = favUsageKey(mealKey(m));
+          weekly[fk] = (weekly[fk] ?? 0) + 1;
+        }
         for (const it of m.items) {
           if (it.role === 'p') weekly[it.foodId] = (weekly[it.foodId] ?? 0) + 1;
           basket.add(it.foodId);
         }
+      }
 
   const base = p.simpleDiet ? chooseCarbBase(p, keys.filter((k) => next[k] && !toCreate.includes(k)).map((k) => next[k])) : undefined;
   // Se recorren los días en orden (desde unos días antes de hoy) para saber qué
@@ -812,7 +983,7 @@ export function ensureWeek(
     const date = addDays(today, i);
     const k = toISO(date);
     if (i >= 0 && toCreate.includes(k)) {
-      next[k] = generateDay(p, date, weekly, base, basket, pantry);
+      next[k] = generateDay(p, date, weekly, base, basket, pantry, next[toISO(addDays(date, -1))]);
     } else if (next[k]) {
       const day = dayNumber(date);
       expirePantry(pantry, day);
@@ -820,6 +991,35 @@ export function ensureWeek(
     }
   }
   return { plans: next, created: toCreate.length };
+}
+
+/**
+ * Tras cambiar un día, los tuppers de su tanda en los días siguientes pasan a
+ * ser iguales que lo que se cocina ese día, y el resto de esas jornadas se
+ * reajusta a ellos. Los días editados no se tocan.
+ */
+export function syncBatches(p: Profile, plans: Record<string, DayPlan>, fromIso: string): Record<string, DayPlan> {
+  const next = { ...plans };
+  const start = fromISO(fromIso);
+  for (let i = 1; i < BATCH_MAX_DAYS; i++) {
+    const prev = next[toISO(addDays(start, i - 1))];
+    const k = toISO(addDays(start, i));
+    const d = next[k];
+    if (!prev || !d || d.edited) break;
+    let changed = false;
+    const meals = d.meals.map((m) => {
+      if (!isCooked(m)) return m;
+      const src = prev.meals.find((x) => x.slot === m.slot && x.batch?.cookedOn === m.batch!.cookedOn);
+      if (!src) return m;
+      const same = src.templateId === m.templateId && JSON.stringify(src.items) === JSON.stringify(m.items);
+      if (same) return m;
+      changed = true;
+      return { ...m, templateId: src.templateId, items: src.items.map((it) => ({ ...it })) };
+    });
+    if (!changed) break;
+    next[k] = { ...d, meals: balanceDay(p, meals, d.target) };
+  }
+  return next;
 }
 
 /** Días futuros que se rehacerían al cambiar el perfil. */

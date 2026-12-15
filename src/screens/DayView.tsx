@@ -7,6 +7,8 @@ import {
   alternativesFor,
   generateDay,
   itemMacros,
+  rateMeal,
+  ratingOf,
   regenerateMeal,
   sumItems,
   swapItem,
@@ -16,7 +18,7 @@ import { success, tap } from '../lib/haptics';
 import type { DayPlan, Food, Meal, PlanItem, Profile } from '../types';
 import { AnimatedNumber } from '../components/ui/AnimatedNumber';
 import { BottomSheet } from '../components/ui/BottomSheet';
-import { IconCheck, IconLock, IconPlus, IconRecipe, IconShuffle } from '../components/ui/Icons';
+import { IconCheck, IconHeart, IconLock, IconPlus, IconRecipe, IconShuffle, IconThumbDown } from '../components/ui/Icons';
 import { RecipeSheet } from '../components/RecipeSheet';
 import { MacroBar, MacroPills } from '../components/ui/MacroBar';
 import { PullToRefresh } from '../components/ui/PullToRefresh';
@@ -30,6 +32,16 @@ interface Props {
   selected: string;
   onSelect: (iso: string) => void;
   onSaveDay: (d: DayPlan) => void;
+  /** guarda el perfil sin rehacer el plan (valoraciones de comidas) */
+  onSaveProfile: (p: Profile) => void;
+}
+
+/** Nombre corto de una comida para recordarla: sus proteínas e hidratos. */
+function mealLabel(meal: Meal): string {
+  const tpl = meal.templateId ? TEMPLATE_BY_ID[meal.templateId] : undefined;
+  const core = meal.items.filter((it) => !it.extra && (it.role === 'p' || it.role === 'c'));
+  const names = (core.length ? core : meal.items).map((it) => FOOD_BY_ID[it.foodId]?.name).filter(Boolean);
+  return [tpl?.nombre, names.join(', ')].filter(Boolean).join(' · ');
 }
 
 const WEEKDAY_LONG = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
@@ -44,7 +56,7 @@ export function gramsLabel(item: PlanItem) {
   return { main: `${item.grams}`, unit: ml ? 'ml' : 'g' };
 }
 
-export function DayView({ profile, plans, selected, onSelect, onSaveDay }: Props) {
+export function DayView({ profile, plans, selected, onSelect, onSaveDay, onSaveProfile }: Props) {
   const day = plans[selected];
   const toast = useToast();
   const [editing, setEditing] = useState<{ meal: number; item: number } | null>(null);
@@ -113,6 +125,27 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay }: Props
     saveMeals(meals, false);
   };
 
+  const toggleFavorite = (mi: number) => {
+    tap();
+    const meal = day.meals[mi];
+    const before = profile;
+    const on = ratingOf(profile, meal)?.rating === 'favorita';
+    onSaveProfile(rateMeal(profile, meal, on ? null : 'favorita', mealLabel(meal)));
+    toast(on ? 'Quitada de favoritas' : 'Favorita: volverá a salir en tus planes', () => onSaveProfile(before));
+  };
+  const dislike = (mi: number) => {
+    tap();
+    const beforeDay = day;
+    const beforeProfile = profile;
+    const p = rateMeal(profile, day.meals[mi], 'no_gusta', mealLabel(day.meals[mi]));
+    onSaveProfile(p);
+    onSaveDay(regenerateMeal(p, day, mi));
+    toast('No volverá a salir. Aquí tienes otra', () => {
+      onSaveProfile(beforeProfile);
+      onSaveDay(beforeDay);
+    });
+  };
+
   const kcalProgress = shown.kcal / day.target.kcal;
   const kcalComplete = anyDone && eaten.kcal >= day.target.kcal * 0.95;
 
@@ -125,7 +158,7 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay }: Props
           return;
         }
         const before = day;
-        onSaveDay(generateDay(profile, date));
+        onSaveDay(generateDay(profile, date, undefined, undefined, undefined, undefined, plans[toISO(addDays(date, -1))]));
         toast('Nueva propuesta para el día', () => onSaveDay(before));
       }}
     >
@@ -168,6 +201,8 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay }: Props
         {day.meals.map((meal, mi) => {
           const mt = sumItems(meal.items);
           const tpl = meal.templateId ? TEMPLATE_BY_ID[meal.templateId] : undefined;
+          const fav = ratingOf(profile, meal)?.rating === 'favorita';
+          const batch = meal.batch && meal.batch.of > 1 ? meal.batch : undefined;
           return (
             <section key={mi} className={`card meal ${meal.done ? 'done' : ''}`} style={{ animationDelay: `${mi * 40}ms` }}>
               <div className="meal-head">
@@ -176,14 +211,39 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay }: Props
                   <p className="meal-sub">
                     {tpl ? tpl.nombre : 'Personalizada'} · <span className="num">{Math.round(mt.kcal)}</span> kcal
                   </p>
+                  {batch && (
+                    <span className="tag accent meal-batch">
+                      {batch.n === 1 ? (
+                        <>
+                          Cocina <span className="num">{batch.of}</span> tuppers
+                        </>
+                      ) : (
+                        <>
+                          Tupper <span className="num">{batch.n}</span> de <span className="num">{batch.of}</span>
+                        </>
+                      )}
+                    </span>
+                  )}
                 </div>
-                <button
-                  className={`check pressable ${meal.done ? 'on' : ''}`}
-                  aria-label={meal.done ? 'Marcar como no hecha' : 'Marcar como hecha'}
-                  onClick={() => toggleDone(mi)}
-                >
-                  <IconCheck />
-                </button>
+                <div className="meal-head-actions">
+                  {meal.items.length > 0 && (
+                    <button
+                      className={`check fav pressable ${fav ? 'on' : ''}`}
+                      aria-label={fav ? 'Quitar de favoritas' : 'Marcar como favorita'}
+                      aria-pressed={fav}
+                      onClick={() => toggleFavorite(mi)}
+                    >
+                      <IconHeart filled={fav} />
+                    </button>
+                  )}
+                  <button
+                    className={`check pressable ${meal.done ? 'on' : ''}`}
+                    aria-label={meal.done ? 'Marcar como no hecha' : 'Marcar como hecha'}
+                    onClick={() => toggleDone(mi)}
+                  >
+                    <IconCheck />
+                  </button>
+                </div>
               </div>
 
               {meal.items.length === 0 ? (
@@ -230,6 +290,11 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay }: Props
                     }}
                   >
                     <IconRecipe /> Receta
+                  </button>
+                )}
+                {meal.items.length > 0 && (
+                  <button className="btn ghost pressable icon-only" aria-label="No me gusta: no volver a proponerla" onClick={() => dislike(mi)}>
+                    <IconThumbDown />
                   </button>
                 )}
                 <button
