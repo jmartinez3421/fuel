@@ -10,7 +10,7 @@ Calorías y macros calculados para ti, un plan de 7 días que se monta solo,
 la receta de cada comida y la lista de la compra con precios de Mercadona.
 Sin cuentas, sin anuncios y sin conexión: todo se queda en tu móvil.
 
-[![Descargar APK](https://img.shields.io/badge/Descargar-APK%20v1.4.1-0e7a5f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/jmartinez3421/fuel/releases/latest)
+[![Descargar APK](https://img.shields.io/badge/Descargar-APK%20v1.5.0-0e7a5f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/jmartinez3421/fuel/releases/latest)
 
 Android · Español · 100 % local
 
@@ -56,7 +56,7 @@ Toca **Receta** y Fuel escribe los pasos con tus gramos reales: qué cocer, cuá
 Elige cada cuántos días cocinas y Fuel repite la comida y la cena en **tuppers**: el día de cocinar la receta es para toda la tanda y los días siguientes ves qué tupper toca.
 
 ### Edítalo todo en segundos
-Cambia gramos, cambia un alimento por otro del mismo hueco (recalcula las cantidades), pide **otra opción**, añade, mueve o elimina con deshacer, y bloquea días para que no se rehagan. Marca comidas como **favoritas** para que vuelvan a salir o con 👎 para no verlas más.
+**Mantén pulsada** una comida o un alimento: la tarjeta se llena de luz y, cuando está llena, la **arrastras** para cambiar el orden de las comidas (la merienda arriba pasa a ser el desayuno) o llevar un alimento a otra comida. Cambia gramos, cambia un alimento por otro del mismo hueco (recalcula las cantidades), pide **otra opción**, añade, mueve o elimina con deshacer, y bloquea días para que no se rehagan. Marca comidas como **favoritas** para que vuelvan a salir o con 👎 para no verlas más.
 
 ### Lista de la compra con precios
 Fuel junta lo que necesitas para la semana, en envases de **Mercadona** y con su precio, y lo pasas a tus listas con un toque. Puedes tener varias listas, añadir lo que quieras a mano e **importar tus listas de Kesta**. Con el presupuesto **«Ajustado»** el plan prioriza los alimentos más baratos.
@@ -79,17 +79,18 @@ Modo claro y oscuro automático, **icono temático** de Android, gesto atrás de
 
 ## Descarga
 
-1. Abre la [última versión en Releases](https://github.com/jmartinez3421/fuel/releases/latest) (ahora mismo **v1.4.0**).
-2. Descarga `fuel-1.4.0.apk` en el móvil Android.
+1. Abre la [última versión en Releases](https://github.com/jmartinez3421/fuel/releases/latest) (ahora mismo **v1.5.0**).
+2. Descarga `fuel-1.5.0.apk` en el móvil Android.
 3. Ábrelo y permite instalar apps de esta fuente si te lo pide.
 
 Para actualizar, instala el APK nuevo encima: tus datos se mantienen.
 
-## Novedades de la v1.4.0
+## Novedades de la v1.5.0
 
-- Pesaje semanal con tendencia y aviso por notificación.
-- Comidas favoritas y descartadas.
-- Cocinar por tandas en tuppers.
+- Arrastrar y soltar: mantén pulsada una comida o un alimento hasta que se llene de luz y arrástralo.
+- Reordena las comidas del día y mueve alimentos entre comidas, con deshacer.
+
+Anteriores: pesaje semanal con tendencia y aviso (v1.4), comidas favoritas y descartadas, cocinar por tandas en tuppers.
 
 ---
 
