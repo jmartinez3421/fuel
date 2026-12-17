@@ -86,7 +86,7 @@ const SWEET = new Set(['miel', 'sirope_arce', 'azucar']);
 /** verduras que se comen crudas en una guarnición fresca */
 const RAW_VEG = new Set(['lechuga', 'canonigos', 'pepino', 'rucula', 'endivia', 'remolacha']);
 /** verduras que van mejor al vapor o cocidas que a la plancha */
-const STEAM_VEG = new Set(['brocoli', 'judia_verde', 'zanahoria', 'calabaza', 'alcachofa', 'coliflor', 'guisantes', 'acelga', 'edamame']);
+const STEAM_VEG = new Set(['brocoli', 'judia_verde', 'zanahoria', 'calabaza', 'alcachofa', 'coliflor', 'guisantes', 'acelga']);
 /** hojas que se ablandan en 1–2 min */
 const LEAFY = new Set(['espinaca', 'espinaca_congelada', 'kale', 'acelga', 'rucula']);
 
@@ -498,6 +498,9 @@ function leftovers(b: Builder) {
 
 function savoryMain(b: Builder, method: Method) {
   const prots = () => b.take((id) => COOK_PROTEIN.has(id));
+  // Mercadona vende el edamame en vaina: primero se cuece y se desgrana
+  const eda = b.peek((id) => id === 'edamame');
+  if (eda.length) b.step(`Cuece las vainas de edamame 4–5 min en agua hirviendo con sal y desgránalas: necesitas ${eda[0].grams} g de habitas.`);
   switch (method) {
     case 'salteado': {
       carbSteps(b, method);
@@ -596,7 +599,7 @@ function savoryMain(b: Builder, method: Method) {
       carbSteps(b, method);
       const eggs = boiledEggs(b);
       const ps = prots();
-      const cookVeg = b.take((id) => isVeg(id) && !RAW_VEG.has(id) && !SAUCE.has(id) && !['tomate', 'tomate_cherry', 'zanahoria', 'espinaca', 'kale'].includes(id));
+      const cookVeg = b.take((id) => isVeg(id) && !RAW_VEG.has(id) && !SAUCE.has(id) && !['tomate', 'tomate_cherry', 'zanahoria', 'espinaca', 'kale', 'edamame'].includes(id));
       if (cookVeg.length) b.step(`Haz ${qtys(cookVeg)} a la plancha o al vapor y déjalo templar.`);
       for (const it of ps) {
         b.time(15);

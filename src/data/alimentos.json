@@ -4686,9 +4686,9 @@
    "grupo": "carnes",
    "rol": "proteina",
    "por100g": {
-    "kcal": 105,
-    "proteina_g": 20,
-    "carbohidratos_g": 1,
+    "kcal": 101,
+    "proteina_g": 18.6,
+    "carbohidratos_g": 0.9,
     "grasa_g": 2.5,
     "fibra_g": 0
    },
@@ -4712,14 +4712,14 @@
     "desayuno",
     "snack"
    ],
-   "nota": "El extra no lleva leche; los «sándwich» o «jugoso» pueden llevar lactosa: mira la etiqueta",
+   "nota": "El extra de Hacendado no lleva leche; los «sándwich» o «jugoso» pueden llevar lactosa: mira la etiqueta",
    "mercadona": {
     "producto": "Jamón cocido extra Hacendado finas lonchas",
     "formato": "Paquete 200 g",
     "envase_g": 200,
     "seccion": "Charcutería y quesos"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 10.0,
    "precio_envase_eur": 2.0,
    "precio_origen": "mercadona"
@@ -4730,10 +4730,10 @@
    "grupo": "carnes",
    "rol": "proteina",
    "por100g": {
-    "kcal": 230,
-    "proteina_g": 39,
-    "carbohidratos_g": 1,
-    "grasa_g": 8,
+    "kcal": 199,
+    "proteina_g": 38,
+    "carbohidratos_g": 0.5,
+    "grasa_g": 5,
     "fibra_g": 0
    },
    "racion_tipica_g": 40,
@@ -4758,14 +4758,15 @@
    ],
    "mercadona": {
     "producto": "Lomo embuchado Hacendado lonchas",
-    "formato": "Paquete 150 g",
-    "envase_g": 150,
+    "formato": "Paquete 125 g",
+    "envase_g": 125,
     "seccion": "Charcutería y quesos"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 17.0,
-   "precio_envase_eur": 2.55,
-   "precio_origen": "mercadona"
+   "precio_envase_eur": 2.12,
+   "precio_origen": "mercadona",
+   "nota": "Lleva una pizca de ajo en el adobo"
   },
   {
    "id": "lubina",
@@ -4864,10 +4865,10 @@
    "grupo": "pescados",
    "rol": "proteina",
    "por100g": {
-    "kcal": 120,
-    "proteina_g": 19.8,
+    "kcal": 108,
+    "proteina_g": 18,
     "carbohidratos_g": 0,
-    "grasa_g": 4,
+    "grasa_g": 3.5,
     "fibra_g": 0
    },
    "racion_tipica_g": 160,
@@ -4899,7 +4900,7 @@
     "envase_g": 900,
     "seccion": "Congelados"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 12.17,
    "precio_envase_eur": 10.95,
    "precio_origen": "mercadona"
@@ -4955,10 +4956,10 @@
    "grupo": "pescados",
    "rol": "proteina",
    "por100g": {
-    "kcal": 92,
-    "proteina_g": 15.6,
-    "carbohidratos_g": 3.1,
-    "grasa_g": 1.4,
+    "kcal": 57,
+    "proteina_g": 12,
+    "carbohidratos_g": 0,
+    "grasa_g": 0.5,
     "fibra_g": 0
    },
    "racion_tipica_g": 200,
@@ -4989,7 +4990,7 @@
     "envase_g": 475,
     "seccion": "Congelados"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 12.0,
    "precio_envase_eur": 5.7,
    "precio_origen": "mercadona"
@@ -5000,10 +5001,10 @@
    "grupo": "pescados",
    "rol": "proteina",
    "por100g": {
-    "kcal": 120,
-    "proteina_g": 18,
-    "carbohidratos_g": 4,
-    "grasa_g": 3,
+    "kcal": 95,
+    "proteina_g": 14,
+    "carbohidratos_g": 3.2,
+    "grasa_g": 2.7,
     "fibra_g": 0
    },
    "racion_tipica_g": 150,
@@ -5035,7 +5036,7 @@
     "envase_g": 270,
     "seccion": "Congelados"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 9.26,
    "precio_envase_eur": 2.5,
    "precio_origen": "mercadona"
@@ -5046,10 +5047,10 @@
    "grupo": "pescados",
    "rol": "proteina",
    "por100g": {
-    "kcal": 95,
-    "proteina_g": 21,
-    "carbohidratos_g": 0.5,
-    "grasa_g": 1,
+    "kcal": 77,
+    "proteina_g": 17.2,
+    "carbohidratos_g": 0,
+    "grasa_g": 0.9,
     "fibra_g": 0
    },
    "racion_tipica_g": 150,
@@ -5081,7 +5082,7 @@
     "envase_g": 220,
     "seccion": "Congelados"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 22.73,
    "precio_envase_eur": 5.0,
    "precio_origen": "mercadona"
@@ -5092,9 +5093,9 @@
    "grupo": "pescados",
    "rol": "proteina",
    "por100g": {
-    "kcal": 180,
+    "kcal": 182,
     "proteina_g": 22,
-    "carbohidratos_g": 0,
+    "carbohidratos_g": 0.5,
     "grasa_g": 10,
     "fibra_g": 0
    },
@@ -5128,7 +5129,7 @@
     "envase_g": 100,
     "seccion": "Charcutería y quesos"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 37.0,
    "precio_envase_eur": 3.7,
    "precio_origen": "mercadona"
@@ -5235,11 +5236,11 @@
    "grupo": "proteina_vegetal",
    "rol": "proteina",
    "por100g": {
-    "kcal": 330,
+    "kcal": 361,
     "proteina_g": 50,
-    "carbohidratos_g": 15,
-    "grasa_g": 1.5,
-    "fibra_g": 17
+    "carbohidratos_g": 13,
+    "grasa_g": 8.8,
+    "fibra_g": 15
    },
    "racion_tipica_g": 50,
    "lactosa": {
@@ -5269,22 +5270,22 @@
     "envase_g": 200,
     "seccion": "Arroz, legumbres y pasta"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 13.5,
    "precio_envase_eur": 2.7,
    "precio_origen": "mercadona"
   },
   {
    "id": "edamame",
-   "nombre": "Edamame pelado",
+   "nombre": "Edamame",
    "grupo": "proteina_vegetal",
    "rol": "proteina",
    "por100g": {
-    "kcal": 125,
-    "proteina_g": 11.5,
-    "carbohidratos_g": 7,
-    "grasa_g": 5.5,
-    "fibra_g": 5
+    "kcal": 130,
+    "proteina_g": 11,
+    "carbohidratos_g": 10,
+    "grasa_g": 4,
+    "fibra_g": 5.2
    },
    "racion_tipica_g": 100,
    "lactosa": {
@@ -5305,15 +5306,15 @@
     "comida",
     "cena"
    ],
-   "nota": "Bajo en FODMAP en raciones normales",
+   "nota": "Mercadona lo vende en vaina: los gramos son de habitas ya desgranadas (500 g de vainas dan unos 250 g)",
    "mercadona": {
-    "producto": "Edamame pelado Hacendado ultracongelado",
-    "formato": "Bolsa 400 g",
-    "envase_g": 400,
+    "producto": "Edamame soja verde Hacendado ultracongelado (en vaina)",
+    "formato": "Bolsa 500 g (≈250 g desgranado)",
+    "envase_g": 250,
     "seccion": "Congelados"
    },
-   "valores": "estimado",
-   "precio_eur_kg": 6.0,
+   "valores": "etiqueta",
+   "precio_eur_kg": 9.6,
    "precio_envase_eur": 2.4,
    "precio_origen": "estimado"
   },
@@ -5323,11 +5324,11 @@
    "grupo": "legumbres",
    "rol": "proteina",
    "por100g": {
-    "kcal": 100,
-    "proteina_g": 6.5,
-    "carbohidratos_g": 13,
-    "grasa_g": 0.5,
-    "fibra_g": 6
+    "kcal": 83,
+    "proteina_g": 5.8,
+    "carbohidratos_g": 10.7,
+    "grasa_g": 0.4,
+    "fibra_g": 5
    },
    "racion_tipica_g": 150,
    "lactosa": {
@@ -5357,7 +5358,7 @@
     "envase_g": 400,
     "seccion": "Arroz, legumbres y pasta"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 2.4,
    "precio_envase_eur": 0.95,
    "precio_origen": "estimado"
@@ -5368,11 +5369,11 @@
    "grupo": "legumbres",
    "rol": "proteina",
    "por100g": {
-    "kcal": 95,
-    "proteina_g": 7,
-    "carbohidratos_g": 12,
-    "grasa_g": 0.5,
-    "fibra_g": 6.5
+    "kcal": 89,
+    "proteina_g": 6.3,
+    "carbohidratos_g": 11.5,
+    "grasa_g": 0.4,
+    "fibra_g": 5.5
    },
    "racion_tipica_g": 150,
    "lactosa": {
@@ -5402,7 +5403,7 @@
     "envase_g": 400,
     "seccion": "Arroz, legumbres y pasta"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 2.4,
    "precio_envase_eur": 0.95,
    "precio_origen": "estimado"
@@ -5413,10 +5414,10 @@
    "grupo": "lacteos",
    "rol": "grasa",
    "por100g": {
-    "kcal": 380,
-    "proteina_g": 28,
-    "carbohidratos_g": 0,
-    "grasa_g": 30,
+    "kcal": 370,
+    "proteina_g": 27,
+    "carbohidratos_g": 0.5,
+    "grasa_g": 29,
     "fibra_g": 0
    },
    "racion_tipica_g": 40,
@@ -5451,7 +5452,7 @@
     "envase_g": 200,
     "seccion": "Charcutería y quesos"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 10.0,
    "precio_envase_eur": 2.0,
    "precio_origen": "mercadona"
@@ -5462,11 +5463,11 @@
    "grupo": "bebidas_vegetales",
    "rol": "lacteo",
    "por100g": {
-    "kcal": 38,
-    "proteina_g": 0.6,
-    "carbohidratos_g": 6,
-    "grasa_g": 1.3,
-    "fibra_g": 0.8
+    "kcal": 35,
+    "proteina_g": 0.7,
+    "carbohidratos_g": 4.7,
+    "grasa_g": 1.4,
+    "fibra_g": 0.5
    },
    "racion_tipica_g": 250,
    "lactosa": {
@@ -5495,7 +5496,7 @@
     "envase_g": 1000,
     "seccion": "Huevos, leche y mantequilla"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 0.75,
    "precio_envase_eur": 0.75,
    "precio_origen": "mercadona"
@@ -5506,11 +5507,11 @@
    "grupo": "cereales",
    "rol": "carbohidrato",
    "por100g": {
-    "kcal": 360,
-    "proteina_g": 12.5,
-    "carbohidratos_g": 72,
-    "grasa_g": 1.5,
-    "fibra_g": 5
+    "kcal": 346,
+    "proteina_g": 12,
+    "carbohidratos_g": 69,
+    "grasa_g": 1.6,
+    "fibra_g": 3.9
    },
    "racion_tipica_g": 80,
    "lactosa": {
@@ -5541,7 +5542,7 @@
     "envase_g": 1000,
     "seccion": "Arroz, legumbres y pasta"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 2.2,
    "precio_envase_eur": 2.2,
    "precio_origen": "estimado"
@@ -5552,11 +5553,11 @@
    "grupo": "cereales",
    "rol": "carbohidrato",
    "por100g": {
-    "kcal": 360,
-    "proteina_g": 6,
-    "carbohidratos_g": 80,
-    "grasa_g": 0.6,
-    "fibra_g": 1.5
+    "kcal": 347,
+    "proteina_g": 5.3,
+    "carbohidratos_g": 79,
+    "grasa_g": 0.7,
+    "fibra_g": 1.3
    },
    "racion_tipica_g": 90,
    "lactosa": {
@@ -5577,13 +5578,13 @@
    ],
    "nota": "Sin gluten y bajos en FODMAP",
    "mercadona": {
-    "producto": "Fideos de arroz Hacendado",
-    "formato": "Paquete 400 g",
-    "envase_g": 400,
+    "producto": "Noodles de arroz Hacendado",
+    "formato": "Paquete 200 g",
+    "envase_g": 200,
     "seccion": "Arroz, legumbres y pasta"
    },
-   "valores": "estimado",
-   "precio_eur_kg": 3.75,
+   "valores": "etiqueta",
+   "precio_eur_kg": 7.5,
    "precio_envase_eur": 1.5,
    "precio_origen": "estimado"
   },
@@ -5593,11 +5594,11 @@
    "grupo": "cereales",
    "rol": "carbohidrato",
    "por100g": {
-    "kcal": 350,
-    "proteina_g": 13,
-    "carbohidratos_g": 64,
-    "grasa_g": 2.5,
-    "fibra_g": 8
+    "kcal": 345,
+    "proteina_g": 13.5,
+    "carbohidratos_g": 62,
+    "grasa_g": 2.4,
+    "fibra_g": 10
    },
    "racion_tipica_g": 90,
    "lactosa": {
@@ -5622,12 +5623,12 @@
     "cena"
    ],
    "mercadona": {
-    "producto": "Macarrón integral Hacendado",
+    "producto": "Macarrón penne rigate integral Hacendado",
     "formato": "Paquete 500 g",
     "envase_g": 500,
     "seccion": "Arroz, legumbres y pasta"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 1.9,
    "precio_envase_eur": 0.95,
    "precio_origen": "estimado"
@@ -5638,11 +5639,11 @@
    "grupo": "cereales",
    "rol": "carbohidrato",
    "por100g": {
-    "kcal": 150,
-    "proteina_g": 3.2,
-    "carbohidratos_g": 32,
+    "kcal": 174,
+    "proteina_g": 4.5,
+    "carbohidratos_g": 37.6,
     "grasa_g": 0.4,
-    "fibra_g": 2
+    "fibra_g": 1.5
    },
    "racion_tipica_g": 250,
    "lactosa": {
@@ -5666,14 +5667,14 @@
     "comida",
     "cena"
    ],
-   "nota": "Llevan algo de harina de trigo. Mira la etiqueta: algunas marcas añaden leche",
+   "nota": "Llevan algo de harina de trigo; los de Mercadona no llevan leche",
    "mercadona": {
     "producto": "Ñoquis de patata Hacendado",
     "formato": "Paquete 500 g",
     "envase_g": 500,
     "seccion": "Pizzas y platos preparados"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 3.0,
    "precio_envase_eur": 1.5,
    "precio_origen": "estimado"
@@ -5684,11 +5685,11 @@
    "grupo": "cereales",
    "rol": "carbohidrato",
    "por100g": {
-    "kcal": 310,
-    "proteina_g": 8.5,
+    "kcal": 293,
+    "proteina_g": 8.3,
     "carbohidratos_g": 50,
-    "grasa_g": 7.5,
-    "fibra_g": 2.5
+    "grasa_g": 5.8,
+    "fibra_g": 4.2
    },
    "racion_tipica_g": 90,
    "unidad": {
@@ -5723,10 +5724,11 @@
     "envase_g": 360,
     "seccion": "Panadería y pastelería"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 3.19,
    "precio_envase_eur": 1.15,
-   "precio_origen": "mercadona"
+   "precio_origen": "mercadona",
+   "nota": "Sin leche (solo trazas de mostaza y soja)"
   },
   {
    "id": "champinon",
@@ -5818,9 +5820,9 @@
    "grupo": "verduras",
    "rol": "verdura",
    "por100g": {
-    "kcal": 77,
-    "proteina_g": 5.4,
-    "carbohidratos_g": 9.5,
+    "kcal": 82,
+    "proteina_g": 6,
+    "carbohidratos_g": 11,
     "grasa_g": 0.4,
     "fibra_g": 5
    },
@@ -5850,7 +5852,7 @@
     "envase_g": 1000,
     "seccion": "Congelados"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 1.55,
    "precio_envase_eur": 1.55,
    "precio_origen": "mercadona"
@@ -6026,9 +6028,9 @@
    "por100g": {
     "kcal": 17,
     "proteina_g": 1.2,
-    "carbohidratos_g": 2.5,
+    "carbohidratos_g": 0.8,
     "grasa_g": 0.2,
-    "fibra_g": 3
+    "fibra_g": 3.1
    },
    "racion_tipica_g": 100,
    "lactosa": {
@@ -6118,7 +6120,7 @@
     "g_por_100g": 0
    },
    "fructosa": {
-    "nivel": "apto"
+    "nivel": "limitado"
    },
    "etiquetas": [],
    "alergenos": [],
@@ -6129,7 +6131,7 @@
     "comida",
     "cena"
    ],
-   "nota": "Sin cebolla ni ajo, a diferencia del tomate frito",
+   "nota": "Mira la etiqueta: hay tomate triturado Hacendado con fructosa añadida (2,5 %). Elige uno que solo lleve tomate y sal",
    "mercadona": {
     "producto": "Tomate triturado Hacendado",
     "formato": "Lata 400 g",
@@ -6139,7 +6141,8 @@
    "valores": "estimado",
    "precio_eur_kg": 1.38,
    "precio_envase_eur": 0.55,
-   "precio_origen": "mercadona"
+   "precio_origen": "mercadona",
+   "racion_max_g": 100
   },
   {
    "id": "remolacha",
@@ -6189,11 +6192,11 @@
    "grupo": "frutos_secos",
    "rol": "grasa",
    "por100g": {
-    "kcal": 590,
-    "proteina_g": 26,
-    "carbohidratos_g": 11,
-    "grasa_g": 49,
-    "fibra_g": 8
+    "kcal": 618,
+    "proteina_g": 24,
+    "carbohidratos_g": 10,
+    "grasa_g": 50.4,
+    "fibra_g": 10.8
    },
    "racion_tipica_g": 20,
    "lactosa": {
@@ -6222,7 +6225,7 @@
     "envase_g": 200,
     "seccion": "Aperitivos"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 7.0,
    "precio_envase_eur": 1.4,
    "precio_origen": "estimado"
@@ -6233,11 +6236,11 @@
    "grupo": "frutos_secos",
    "rol": "grasa",
    "por100g": {
-    "kcal": 580,
-    "proteina_g": 18,
-    "carbohidratos_g": 27,
-    "grasa_g": 46,
-    "fibra_g": 3.3
+    "kcal": 604,
+    "proteina_g": 22,
+    "carbohidratos_g": 19,
+    "grasa_g": 48.2,
+    "fibra_g": 3.6
    },
    "racion_tipica_g": 20,
    "lactosa": {
@@ -6270,7 +6273,7 @@
     "envase_g": 200,
     "seccion": "Aperitivos"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 13.5,
    "precio_envase_eur": 2.7,
    "precio_origen": "mercadona"
@@ -6281,11 +6284,11 @@
    "grupo": "frutos_secos",
    "rol": "grasa",
    "por100g": {
-    "kcal": 580,
-    "proteina_g": 20,
-    "carbohidratos_g": 18,
-    "grasa_g": 46,
-    "fibra_g": 10
+    "kcal": 607,
+    "proteina_g": 25,
+    "carbohidratos_g": 11.5,
+    "grasa_g": 49.6,
+    "fibra_g": 7.4
    },
    "racion_tipica_g": 20,
    "lactosa": {
@@ -6318,7 +6321,7 @@
     "envase_g": 100,
     "seccion": "Aperitivos"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 29.5,
    "precio_envase_eur": 2.95,
    "precio_origen": "mercadona"
@@ -6329,11 +6332,11 @@
    "grupo": "frutos_secos",
    "rol": "grasa",
    "por100g": {
-    "kcal": 650,
-    "proteina_g": 15,
-    "carbohidratos_g": 7,
-    "grasa_g": 61,
-    "fibra_g": 10
+    "kcal": 710,
+    "proteina_g": 18,
+    "carbohidratos_g": 3,
+    "grasa_g": 68,
+    "fibra_g": 9.4
    },
    "racion_tipica_g": 15,
    "lactosa": {
@@ -6362,7 +6365,7 @@
     "envase_g": 200,
     "seccion": "Aperitivos"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 21.5,
    "precio_envase_eur": 4.3,
    "precio_origen": "mercadona"
@@ -6373,11 +6376,11 @@
    "grupo": "frutos_secos",
    "rol": "grasa",
    "por100g": {
-    "kcal": 490,
-    "proteina_g": 17,
-    "carbohidratos_g": 8,
-    "grasa_g": 31,
-    "fibra_g": 34
+    "kcal": 464,
+    "proteina_g": 22,
+    "carbohidratos_g": 2.6,
+    "grasa_g": 34,
+    "fibra_g": 30
    },
    "racion_tipica_g": 10,
    "lactosa": {
@@ -6402,7 +6405,7 @@
     "envase_g": 250,
     "seccion": "Aperitivos"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 8.2,
    "precio_envase_eur": 2.05,
    "precio_origen": "mercadona"
@@ -6413,11 +6416,11 @@
    "grupo": "frutos_secos",
    "rol": "grasa",
    "por100g": {
-    "kcal": 570,
-    "proteina_g": 30,
-    "carbohidratos_g": 8,
-    "grasa_g": 49,
-    "fibra_g": 6
+    "kcal": 582,
+    "proteina_g": 35.3,
+    "carbohidratos_g": 3,
+    "grasa_g": 47.9,
+    "fibra_g": 5.5
    },
    "racion_tipica_g": 15,
    "lactosa": {
@@ -6444,7 +6447,7 @@
     "envase_g": 200,
     "seccion": "Aperitivos"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 11.0,
    "precio_envase_eur": 2.2,
    "precio_origen": "mercadona"
@@ -6455,10 +6458,10 @@
    "grupo": "grasas",
    "rol": "grasa",
    "por100g": {
-    "kcal": 145,
-    "proteina_g": 1,
+    "kcal": 128,
+    "proteina_g": 1.7,
     "carbohidratos_g": 0.5,
-    "grasa_g": 15,
+    "grasa_g": 12.6,
     "fibra_g": 3
    },
    "racion_tipica_g": 30,
@@ -6486,7 +6489,7 @@
     "envase_g": 150,
     "seccion": "Conservas, caldos y cremas"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 14.67,
    "precio_envase_eur": 2.2,
    "precio_origen": "mercadona"
@@ -6497,16 +6500,16 @@
    "grupo": "dulces",
    "rol": "grasa",
    "por100g": {
-    "kcal": 570,
-    "proteina_g": 9,
-    "carbohidratos_g": 32,
-    "grasa_g": 42,
+    "kcal": 574,
+    "proteina_g": 7.4,
+    "carbohidratos_g": 33,
+    "grasa_g": 44,
     "fibra_g": 11
    },
    "racion_tipica_g": 20,
    "lactosa": {
     "nivel": "apto",
-    "g_por_100g": 0.5
+    "g_por_100g": 0
    },
    "fructosa": {
     "nivel": "apto"
@@ -6519,14 +6522,14 @@
    "momentos": [
     "snack"
    ],
-   "nota": "El chocolate con leche no es apto para lactosa",
+   "nota": "No lleva leche (solo trazas). El chocolate con leche no es apto para lactosa",
    "mercadona": {
     "producto": "Chocolate negro 72 % de cacao Hacendado",
     "formato": "Tableta 100 g",
     "envase_g": 100,
     "seccion": "Azúcar, caramelos y chocolate"
    },
-   "valores": "estimado",
+   "valores": "etiqueta",
    "precio_eur_kg": 16.5,
    "precio_envase_eur": 1.65,
    "precio_origen": "mercadona"
