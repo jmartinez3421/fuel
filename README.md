@@ -10,7 +10,7 @@ Calorías y macros calculados para ti, un plan de 7 días que se monta solo,
 la receta de cada comida y la lista de la compra con precios de Mercadona.
 Sin cuentas, sin anuncios y sin conexión: todo se queda en tu móvil.
 
-[![Descargar APK](https://img.shields.io/badge/Descargar-APK%20v1.5.0-0e7a5f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/jmartinez3421/fuel/releases/latest)
+[![Descargar APK](https://img.shields.io/badge/Descargar-APK%20v1.6.0-0e7a5f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/jmartinez3421/fuel/releases/latest)
 
 Android · Español · 100 % local
 
@@ -84,18 +84,18 @@ Modo claro y oscuro automático, **icono temático** de Android, gesto atrás de
 
 ## Descarga
 
-1. Abre la [última versión en Releases](https://github.com/jmartinez3421/fuel/releases/latest) (ahora mismo **v1.5.0**).
-2. Descarga `fuel-1.5.0.apk` en el móvil Android.
+1. Abre la [última versión en Releases](https://github.com/jmartinez3421/fuel/releases/latest) (ahora mismo **v1.6.0**).
+2. Descarga `fuel-1.6.0.apk` en el móvil Android.
 3. Ábrelo y permite instalar apps de esta fuente si te lo pide.
 
 Para actualizar, instala el APK nuevo encima: tus datos se mantienen.
 
-## Novedades de la v1.5.0
+## Novedades de la v1.6.0
 
-- Arrastrar y soltar: mantén pulsada una comida o un alimento hasta que se llene de luz y arrástralo.
-- Reordena las comidas del día y mueve alimentos entre comidas, con deshacer.
+- «Otra opción» abre un panel con varias alternativas para la comida, cada una con sus gramos, macros y precio; eliges la que quieras o dejas que salga una al azar.
+- Muchos más alimentos de Mercadona (más de 150) con los macros contrastados con la etiqueta, y platos nuevos: paella, wok de fideos, fajitas, cuscús, poke, chili, tostadas, wraps y más.
 
-Anteriores: pesaje semanal con tendencia y aviso (v1.4), comidas favoritas y descartadas, cocinar por tandas en tuppers.
+Anteriores: arrastrar comidas y alimentos para reordenarlos (v1.5), pesaje semanal con tendencia y aviso (v1.4), comidas favoritas y descartadas, cocinar por tandas en tuppers.
 
 ---
 
