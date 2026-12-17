@@ -55,6 +55,7 @@ export const ALLERGEN_LABEL: Record<Allergen, string> = {
   huevo: 'Huevo',
   pescado: 'Pescado',
   crustaceos: 'Crustáceos',
+  moluscos: 'Moluscos',
   frutos_cascara: 'Frutos secos',
   cacahuete: 'Cacahuete',
   soja: 'Soja',

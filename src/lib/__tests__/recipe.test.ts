@@ -61,4 +61,30 @@ describe('recetas', () => {
     expect(r.steps.join(' ')).toContain('185 g de pollo');
     expect(r.steps.join(' ')).toContain('300 g de patata');
   });
+
+  it('platos nuevos (paella, wok, fajitas, cuscús, poke, chili, wrap): receta propia con todos sus alimentos', () => {
+    // sin intolerancias, para que salgan todos los alimentos nuevos
+    const p: Profile = { ...jordi(), hasLactoseIntolerance: false, hasFructoseIntolerance: false, answers: defaultProfile().answers };
+    const expected: Record<string, string> = {
+      paella: 'paella',
+      wok_fideos: 'wok',
+      fajitas: 'wrap',
+      wrap: 'wrap',
+      cuscus: 'salteado',
+      poke: 'poke',
+      chili: 'guiso',
+    };
+    const seen = new Set<string>();
+    for (const m of meals({ ...p, mealsPerDay: Array(7).fill(5) }, 25)) {
+      if (!m.templateId || !(m.templateId in expected)) continue;
+      seen.add(m.templateId);
+      const r = buildRecipe(m, p);
+      const text = r.steps.join(' ').toLowerCase();
+      expect(r.method, m.templateId).toBe(expected[m.templateId]);
+      expect(text).not.toContain('§');
+      for (const it of m.items) expect(text, `${r.title}: ${it.foodId}\n${r.steps.join('\n')}`).toContain(shortName(it.foodId).toLowerCase());
+      if (m.templateId === 'chili') expect(r.title).toMatch(/^Chili de /);
+    }
+    expect([...seen].sort()).toEqual(Object.keys(expected).sort());
+  });
 });

@@ -26,6 +26,7 @@ Android · Español · 100 % local
 
 - 🎯 **Comer para rendir.** Más hidratos los días de entreno y alrededor de la sesión, proteína suficiente para ganar o mantener músculo.
 - 🥗 **Sin recetas que seguir al pie de la letra.** Cada comida son alimentos y gramos que combinan bien; Fuel te dice cómo cocinarlos.
+- 🧺 **Mucha variedad con lo de Mercadona.** Más de 150 alimentos del súper y platos de todo tipo: salteados, pasta, plancha, horno, legumbres, paella, wok de fideos, fajitas, cuscús, poke, chili, tostadas, wraps…
 - 🌿 **Pensada para intolerancias.** La lactosa y la fructosa se controlan por grado, comida a comida.
 - 🛒 **Del plan al carrito en un toque.** La compra de la semana sale sola, con lo que cuesta.
 - 🔒 **Tus datos son tuyos.** Nada sale del teléfono.

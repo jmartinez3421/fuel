@@ -6,7 +6,7 @@ export type TrainingType = 'fuerza' | 'cardio' | 'mixto' | 'deporte';
 export type TrainingTime = 'manana' | 'mediodia' | 'tarde' | 'noche';
 export type DietStyle = 'omnivoro' | 'sin_cerdo' | 'pescetariano' | 'vegetariano' | 'vegano';
 export type Grade = 'leve' | 'moderada' | 'estricta';
-export type Allergen = 'leche' | 'huevo' | 'pescado' | 'crustaceos' | 'frutos_cascara' | 'cacahuete' | 'soja' | 'gluten';
+export type Allergen = 'leche' | 'huevo' | 'pescado' | 'crustaceos' | 'moluscos' | 'frutos_cascara' | 'cacahuete' | 'soja' | 'gluten';
 
 /** Presupuesto de la compra: cuánto pesa el precio al elegir alimentos. */
 export type Budget = 'ajustado' | 'normal' | 'libre';
