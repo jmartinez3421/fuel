@@ -144,6 +144,32 @@ export const MEAL_MAX_BY_ID: Record<string, number> = {
   naranja: 300,
   datiles: 40,
   azucar: 10,
+  // alimentos añadidos en la v5 de la base
+  conejo: 300,
+  emperador: 200,
+  salmon_ahumado: 80,
+  sardinas_aceite: 120,
+  atun_lata_aceite: 120,
+  jamon_cocido: 100,
+  lomo_embuchado: 60,
+  langostino_cocido: 200,
+  mejillon: 200,
+  soja_texturizada: 80,
+  edamame: 150,
+  queso_emmental: 40,
+  cuscus: 120,
+  fideos_arroz: 150,
+  pasta_integral: 175,
+  noquis: 350,
+  tortilla_trigo: 180,
+  rucula: 80,
+  kale: 100,
+  puerro: 100,
+  guisantes: 120,
+  remolacha: 100,
+  tomate_triturado: 200,
+  semillas_chia: 20,
+  aceitunas: 50,
 };
 
 /** Aceite de cocinar: siempre algo en cada plato cocinado y nunca más de este tope por comida. */
@@ -199,6 +225,14 @@ export const PERISHABLE_DAYS: Record<string, number> = {
   leche_sin_lactosa: 4,
   leche_entera_sin_lactosa: 4,
   leche_entera: 4,
+  rucula: 3,
+  kale: 4,
+  endivia: 5,
+  champinon: 4,
+  acelga: 4,
+  tomate_cherry: 6,
+  jamon_cocido: 4,
+  bebida_avena: 5,
 };
 
 /** Cuánto más se prefiere un alimento con un envase abierto que hay que gastar. */
