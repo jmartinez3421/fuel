@@ -56,7 +56,11 @@ Toca **Receta** y Fuel escribe los pasos con tus gramos reales: qué cocer, cuá
 Elige cada cuántos días cocinas y Fuel repite la comida y la cena en **tuppers**: el día de cocinar la receta es para toda la tanda y los días siguientes ves qué tupper toca.
 
 ### Edítalo todo en segundos
-**Mantén pulsada** una comida o un alimento: la tarjeta se llena de luz y, cuando está llena, la **arrastras** para cambiar el orden de las comidas (la merienda arriba pasa a ser el desayuno) o llevar un alimento a otra comida. Cambia gramos, cambia un alimento por otro del mismo hueco (recalcula las cantidades), pide **otra opción**, añade, mueve o elimina con deshacer, y bloquea días para que no se rehagan. Marca comidas como **favoritas** para que vuelvan a salir o con 👎 para no verlas más.
+**Mantén pulsada** una comida o un alimento: la tarjeta se llena de luz y, cuando está llena, la **arrastras** para cambiar el orden de las comidas (la merienda arriba pasa a ser el desayuno) o llevar un alimento a otra comida. Cambia gramos, cambia un alimento por otro del mismo hueco (recalcula las cantidades), pide **otra opción** (eliges entre varias alternativas con sus gramos, macros y precio, o dejas que salga una al azar), añade, mueve o elimina con deshacer, y bloquea días para que no se rehagan. Marca comidas como **favoritas** para que vuelvan a salir o con 👎 para no verlas más.
+
+<p align="center">
+  <img src="docs/img/otra-opcion.png" width="230" alt="Alternativas para cambiar una comida" />
+</p>
 
 ### Lista de la compra con precios
 Fuel junta lo que necesitas para la semana, en envases de **Mercadona** y con su precio, y lo pasas a tus listas con un toque. Puedes tener varias listas, añadir lo que quieras a mano e **importar tus listas de Kesta**. Con el presupuesto **«Ajustado»** el plan prioriza los alimentos más baratos.

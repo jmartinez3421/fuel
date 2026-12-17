@@ -62,7 +62,7 @@ Las imágenes de `docs/img/` salen de la app real con `scripts/capturas.mjs` (Pl
 npm run capturas
 ```
 
-Guarda un perfil de ejemplo en `localStorage`, recorre la app a 390×844 (escala 1,5) en claro y en oscuro y monta `hero.png` con tres móviles. El plan se genera de nuevo en cada pasada, así que las comidas cambian; para revisarlas antes de sustituirlas: `OUT=/tmp/capturas/ npm run capturas`. Si la app no está en el puerto 5173: `npm run capturas -- http://localhost:5174/`.
+Guarda un perfil de ejemplo en `localStorage`, recorre la app a 390×844 (escala 1,5) en claro y en oscuro y monta `hero.png` con tres móviles. El plan se genera de nuevo en cada pasada, así que las comidas cambian; para revisarlas antes de sustituirlas: `OUT=/tmp/capturas/ npm run capturas`. Si la app no está en el puerto 5173: `npm run capturas -- http://localhost:5174/`. Sin Chrome instalado (p. ej. en Linux con Chromium): `CHROME=/ruta/a/chromium npm run capturas`.
 
 ## Icono y splash
 

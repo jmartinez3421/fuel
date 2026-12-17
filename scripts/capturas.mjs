@@ -76,7 +76,7 @@ const seed = {
 };
 
 /* ---------- recorrido de la app ---------- */
-const browser = await chromium.launch({ channel: 'chrome' });
+const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' });
 
 async function open(colorScheme) {
   const ctx = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: SCALE, colorScheme, reducedMotion: 'reduce', locale: 'es-ES' });
@@ -119,6 +119,13 @@ await shot(page, 'comida');
 await mealCard(page, 'Comida').getByRole('button', { name: /Receta/ }).click();
 await settle(page, 900);
 await shot(page, 'receta');
+await page.reload();
+await page.waitForSelector('.meal-head');
+await scrollTo(page, mealCard(page, 'Comida'), 12);
+await mealCard(page, 'Comida').getByRole('button', { name: /Otra opción/ }).click();
+await page.waitForSelector('.option-card');
+await settle(page, 900);
+await shot(page, 'otra-opcion');
 await page.reload();
 await page.waitForSelector('.meal-head');
 await tab(page, 'Perfil');
@@ -166,7 +173,7 @@ const dataUrl = async (name) => `data:image/png;base64,${(await readFile(join(RA
 const framer = await (await browser.newContext({ deviceScaleFactor: SCALE })).newPage();
 
 await mkdir(OUT, { recursive: true });
-for (const name of ['dia', 'comida', 'receta', 'perfil', 'lista-dieta', 'tendencia', 'dia-oscuro', 'semana', 'compra']) {
+for (const name of ['dia', 'comida', 'receta', 'otra-opcion', 'perfil', 'lista-dieta', 'tendencia', 'dia-oscuro', 'semana', 'compra']) {
   await framer.setContent(
     `<style>body{margin:0;background:transparent}img{display:block;width:${VIEWPORT.width}px;border-radius:30px}</style><img src="${await dataUrl(name)}">`,
   );
