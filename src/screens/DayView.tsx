@@ -7,13 +7,16 @@ import {
   alternativesFor,
   generateDay,
   itemMacros,
+  mealLabel,
   rateMeal,
   ratingOf,
   regenerateMeal,
+  replaceMeal,
   sumItems,
   swapItem,
   TEMPLATE_BY_ID,
 } from '../lib/planner';
+import { gramsLabel } from '../lib/portions';
 import { success, tap } from '../lib/haptics';
 import { moveFood, reorderMeals } from '../lib/reorder';
 import { useDayDrag, type DragView } from './useDayDrag';
@@ -21,6 +24,7 @@ import type { DayPlan, Food, Meal, PlanItem, Profile } from '../types';
 import { AnimatedNumber } from '../components/ui/AnimatedNumber';
 import { BottomSheet } from '../components/ui/BottomSheet';
 import { IconCheck, IconHeart, IconLock, IconPlus, IconRecipe, IconShuffle, IconThumbDown } from '../components/ui/Icons';
+import { MealOptionsSheet } from '../components/MealOptionsSheet';
 import { RecipeSheet } from '../components/RecipeSheet';
 import { MacroBar, MacroPills } from '../components/ui/MacroBar';
 import { PullToRefresh } from '../components/ui/PullToRefresh';
@@ -38,25 +42,7 @@ interface Props {
   onSaveProfile: (p: Profile) => void;
 }
 
-/** Nombre corto de una comida para recordarla: sus proteínas e hidratos. */
-function mealLabel(meal: Meal): string {
-  const tpl = meal.templateId ? TEMPLATE_BY_ID[meal.templateId] : undefined;
-  const core = meal.items.filter((it) => !it.extra && (it.role === 'p' || it.role === 'c'));
-  const names = (core.length ? core : meal.items).map((it) => FOOD_BY_ID[it.foodId]?.name).filter(Boolean);
-  return [tpl?.nombre, names.join(', ')].filter(Boolean).join(' · ');
-}
-
 const WEEKDAY_LONG = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
-
-export function gramsLabel(item: PlanItem) {
-  const f = FOOD_BY_ID[item.foodId];
-  if (f?.unit) {
-    const n = Math.round((item.grams / f.unit.g) * 10) / 10;
-    return { main: `${n}`, unit: `${f.unit.name}${n === 1 ? '' : 's'} · ${item.grams} g` };
-  }
-  const ml = f && (f.id.startsWith('leche') || f.id.startsWith('bebida') || f.id === 'kefir' || f.id.startsWith('zumo'));
-  return { main: `${item.grams}`, unit: ml ? 'ml' : 'g' };
-}
 
 export function DayView({ profile, plans, selected, onSelect, onSaveDay, onSaveProfile }: Props) {
   const day = plans[selected];
@@ -66,6 +52,7 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay, onSaveP
   const [moving, setMoving] = useState<{ meal: number; item: number } | null>(null);
   const [detail, setDetail] = useState(false);
   const [recipeOf, setRecipeOf] = useState<number | null>(null);
+  const [optionsOf, setOptionsOf] = useState<number | null>(null);
   const screenRef = useRef<HTMLDivElement>(null);
   const drag = useDayDrag(screenRef, {
     onDropMeal: (from, to) => {
@@ -333,9 +320,7 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay, onSaveP
                   className="btn ghost pressable"
                   onClick={() => {
                     tap();
-                    const before = day;
-                    onSaveDay(regenerateMeal(profile, day, mi));
-                    toast('Otra opción', () => onSaveDay(before));
+                    setOptionsOf(mi);
                   }}
                 >
                   <IconShuffle /> Otra opción
@@ -395,6 +380,20 @@ export function DayView({ profile, plans, selected, onSelect, onSaveDay, onSaveP
         meal={recipeOf !== null ? day.meals[recipeOf] : undefined}
         onClose={() => setRecipeOf(null)}
         onToggleDone={() => recipeOf !== null && toggleDone(recipeOf)}
+      />
+
+      <MealOptionsSheet
+        profile={profile}
+        day={day}
+        index={optionsOf}
+        onClose={() => setOptionsOf(null)}
+        onPick={(meal) => {
+          if (optionsOf === null) return;
+          const before = day;
+          onSaveDay(meal ? replaceMeal(day, optionsOf, meal) : regenerateMeal(profile, day, optionsOf));
+          toast(meal ? 'Comida cambiada' : 'Otra opción al azar', () => onSaveDay(before));
+          setOptionsOf(null);
+        }}
       />
 
       <AddSheet

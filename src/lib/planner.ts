@@ -926,20 +926,61 @@ export function generateDay(
   return { date: toISO(date), training, sessions: sessions.length, target, meals, edited: false, generatedAt: new Date().toISOString() };
 }
 
-/** Rehace una sola toma manteniendo su objetivo (la marca como editada). */
-export function regenerateMeal(p: Profile, day: DayPlan, index: number): DayPlan {
+/** Propone otra comida para la toma `index`, sin repetir lo que lleva `avoid`. */
+function proposeMeal(p: Profile, day: DayPlan, index: number, avoid: Usage): Meal {
   const used = new Set(day.meals.flatMap((m, i) => (i === index ? [] : m.items.map((x) => x.foodId))));
-  const weekly: Usage = {};
-  for (const it of day.meals[index].items) weekly[it.foodId] = 5; // evita repetir lo mismo
-  const meals = day.meals.slice();
   const slot = day.meals[index].slot;
   // en dieta básica se mantiene el hidrato base y cambian proteína y grasa
   const carb = p.simpleDiet ? mainCarb(day.meals[index]) : undefined;
-  meals[index] = buildMeal(slot, day.meals[index].target, makeCtx(p, weekly, used, carb ? { [slot]: carb } : undefined));
+  return buildMeal(slot, day.meals[index].target, makeCtx(p, { ...avoid }, used, carb ? { [slot]: carb } : undefined));
+}
+
+/** Pone `meal` en la toma `index` (la marca como editada). */
+export function replaceMeal(day: DayPlan, index: number, meal: Meal): DayPlan {
+  const meals = day.meals.slice();
   // si era el día de cocinar la tanda, la nueva comida sigue siendo para varios tuppers
   const batch = day.meals[index].batch;
-  if (batch && batch.n === 1) meals[index] = { ...meals[index], batch };
+  meals[index] = batch && batch.n === 1 ? { ...meal, batch } : meal;
   return { ...day, meals, edited: true };
+}
+
+/** Rehace una sola toma al azar manteniendo su objetivo (la marca como editada). */
+export function regenerateMeal(p: Profile, day: DayPlan, index: number): DayPlan {
+  const avoid: Usage = {};
+  for (const it of day.meals[index].items) avoid[it.foodId] = 5; // evita repetir lo mismo
+  return replaceMeal(day, index, proposeMeal(p, day, index, avoid));
+}
+
+/**
+ * Varias alternativas distintas para una toma, para elegir una («Otra opción»).
+ * Ninguna repite el plato actual ni otra alternativa, y se intenta que cada
+ * una lleve una proteína distinta; si no hay tantas, se relaja esa condición.
+ */
+export function mealOptions(p: Profile, day: DayPlan, index: number, n = 4): Meal[] {
+  const cur = day.meals[index];
+  const seen = new Set(cur.items.length ? [mealKey(cur)] : []);
+  const base: Usage = {};
+  for (const it of cur.items) base[it.foodId] = 5;
+  const avoid: Usage = { ...base };
+  const out: Meal[] = [];
+  for (let k = 0; k < n * 4 && out.length < n; k++) {
+    // la segunda mitad de intentos ya no evita las proteínas de las otras opciones
+    const m = proposeMeal(p, day, index, k < n * 2 ? avoid : base);
+    const key = mealKey(m);
+    if (!m.items.length || seen.has(key)) continue;
+    seen.add(key);
+    out.push(m);
+    for (const it of m.items) if (it.role === 'p') avoid[it.foodId] = 5;
+  }
+  return out;
+}
+
+/** Nombre corto de una comida para recordarla: el plato y sus proteínas e hidratos. */
+export function mealLabel(meal: Meal): string {
+  const tpl = meal.templateId ? TEMPLATE_BY_ID[meal.templateId] : undefined;
+  const core = meal.items.filter((it) => !it.extra && (it.role === 'p' || it.role === 'c'));
+  const names = (core.length ? core : meal.items).map((it) => FOOD_BY_ID[it.foodId]?.name).filter(Boolean);
+  return [tpl?.nombre, names.join(', ')].filter(Boolean).join(' · ');
 }
 
 /**

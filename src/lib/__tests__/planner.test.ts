@@ -4,7 +4,7 @@ import { FOOD_BY_ID } from '../../data/foods';
 import { checkFood } from '../foodFilter';
 import { computeTargets } from '../nutrition';
 import { COOKING_OIL } from '../nutritionConfig';
-import { ensureWeek, fitsHole, generateDay, mainCarb, mealLactose, regenerateMeal, SLOT_MOMENT, solveQuantities, sumItems, swapItem, TEMPLATE_BY_ID } from '../planner';
+import { ensureWeek, fitsHole, generateDay, mainCarb, mealKey, mealLactose, mealOptions, regenerateMeal, replaceMeal, SLOT_MOMENT, solveQuantities, sumItems, swapItem, TEMPLATE_BY_ID } from '../planner';
 import type { Profile } from '../../types';
 
 const jordi = (): Profile => ({
@@ -238,6 +238,33 @@ describe('dieta básica', () => {
     const i = day.meals.findIndex((m) => m.slot === 'comida');
     const carb = mainCarb(day.meals[i]);
     for (let k = 0; k < 10; k++) expect(mainCarb(regenerateMeal(p, day, i).meals[i])).toBe(carb);
+  });
+
+  it('«Otra opción» propone varias alternativas distintas para elegir', () => {
+    const p = jordi();
+    const day = generateDay(p, new Date());
+    const i = day.meals.findIndex((m) => m.slot === 'comida');
+    const opts = mealOptions(p, day, i);
+    expect(opts.length).toBeGreaterThanOrEqual(3);
+    const keys = opts.map(mealKey);
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(keys).not.toContain(mealKey(day.meals[i]));
+    for (const m of opts) {
+      expect(m.slot).toBe('comida');
+      expect(Math.abs(sumItems(m.items).kcal - m.target.kcal)).toBeLessThan(m.target.kcal * 0.35);
+    }
+    const next = replaceMeal(day, i, opts[1]);
+    expect(next.meals[i]).toBe(opts[1]);
+    expect(next.edited).toBe(true);
+    expect(next.meals.filter((_, j) => j !== i)).toEqual(day.meals.filter((_, j) => j !== i));
+  });
+
+  it('en dieta básica las alternativas mantienen el hidrato', () => {
+    const p = basic();
+    const day = generateDay(p, new Date());
+    const i = day.meals.findIndex((m) => m.slot === 'comida');
+    const carb = mainCarb(day.meals[i]);
+    for (const m of mealOptions(p, day, i)) expect(mainCarb(m)).toBe(carb);
   });
 
   it('sin la opción, los hidratos de la comida varían', () => {
